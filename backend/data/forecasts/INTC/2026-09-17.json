@@ -1,0 +1,352 @@
+{
+  "success": true,
+  "symbol": "INTC",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 98,
+  "final_article_count": 98,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 104.7,
+      "high": 111.37,
+      "low": 104.7,
+      "previousClose": 101.050003,
+      "change": 7.75,
+      "changePercent": 7.66947,
+      "volume": 148929100,
+      "averageVolume": 104893200,
+      "marketCap": 534160933000,
+      "forwardPE": 52.63,
+      "pegRatio": 0.501,
+      "priceToSales": 9.37,
+      "priceToBook": 5.87,
+      "revenue": 33028000000,
+      "netIncome": -14761000000,
+      "profitMargin": -0.198,
+      "operatingMargin": 0.122,
+      "returnOnEquity": -0.107,
+      "totalCash": 12874000000,
+      "totalDebt": 46585000000,
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "SEMICONDUCTORS"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "trailingPE",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 108.8,
+    "sma20": 95.04450010000002,
+    "sma50": 97.17239998,
+    "sma200": 76.81295001799998,
+    "ema9": 100.66702804013853,
+    "ema21": 98.15935796871779,
+    "rsi14": 67.97934736211296,
+    "macd": {
+      "macdLine": 1.5942347630736862,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 108.3126719763516,
+      "middle": 95.04450010000002,
+      "lower": 81.77632822364845
+    },
+    "atr14": 5.635713571428573,
+    "volatility": 0.596485343415293,
+    "momentum": 0.21605007265005027,
+    "volumeRatio": 1.5943584228891858
+  },
+  "numerical_evidence": {
+    "news_volume": 98,
+    "current_price": 108.8,
+    "current_volatility": 0.596485343415293,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 1.5943584228891858
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "INTC",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "bullish",
+      "news_summary": {
+        "weighted_sentiment": 0.5,
+        "material_events": [
+          "Intel-SK Hynix deal",
+          "AI inference advancements"
+        ]
+      },
+      "market_context": {
+        "daily_change": 7.75,
+        "daily_change_percent": 7.66947,
+        "volume": 148929100,
+        "volume_vs_average": 1.419816537201649
+      },
+      "technical_context": {
+        "sma20": 95.04450010000002,
+        "sma50": 97.17239998,
+        "sma200": 76.81295001799998,
+        "rsi14": 67.97934736211296,
+        "bollinger_bands": {
+          "upper": 108.3126719763516,
+          "middle": 95.04450010000002,
+          "lower": 81.77632822364845
+        }
+      },
+      "fundamental_context": {
+        "market_cap": 534160933000,
+        "forward_pe": 52.63,
+        "peg_ratio": 0.501,
+        "price_to_sales": 9.37,
+        "price_to_book": 5.87,
+        "revenue": 33028000000,
+        "net_income": -14761000000,
+        "profit_margin": -0.198,
+        "operating_margin": 0.122,
+        "return_on_equity": -0.107
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0.5,
+        "materiality": 0.5,
+        "impact": 0.5
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.6,
+            "neutral_case": 0.3,
+            "bear_case": 0.1
+          },
+          "expected_price": 112.5,
+          "expected_return_percent": 3.5,
+          "scenarios": {
+            "bull": {
+              "target": 115,
+              "drivers": [
+                "Intel-SK Hynix deal",
+                "AI inference advancements"
+              ],
+              "evidence_ids": [
+                "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+                "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+              ]
+            },
+            "base": {
+              "target": 110,
+              "drivers": [
+                "Market momentum"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 105,
+              "drivers": [
+                "Volatility"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Intel-SK Hynix deal",
+            "AI inference advancements"
+          ],
+          "risk_flags": [
+            "Volatility"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+            "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.55,
+            "neutral_case": 0.35,
+            "bear_case": 0.1
+          },
+          "expected_price": 115,
+          "expected_return_percent": 5.5,
+          "scenarios": {
+            "bull": {
+              "target": 120,
+              "drivers": [
+                "Intel-SK Hynix deal",
+                "AI inference advancements"
+              ],
+              "evidence_ids": [
+                "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+                "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+              ]
+            },
+            "base": {
+              "target": 112,
+              "drivers": [
+                "Market momentum"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 105,
+              "drivers": [
+                "Volatility"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Intel-SK Hynix deal",
+            "AI inference advancements"
+          ],
+          "risk_flags": [
+            "Volatility"
+          ],
+          "confidence": 0.75,
+          "evidence_ids": [
+            "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+            "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.5,
+            "neutral_case": 0.4,
+            "bear_case": 0.1
+          },
+          "expected_price": 117.5,
+          "expected_return_percent": 7.5,
+          "scenarios": {
+            "bull": {
+              "target": 125,
+              "drivers": [
+                "Intel-SK Hynix deal",
+                "AI inference advancements"
+              ],
+              "evidence_ids": [
+                "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+                "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+              ]
+            },
+            "base": {
+              "target": 115,
+              "drivers": [
+                "Market momentum"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 105,
+              "drivers": [
+                "Volatility"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Intel-SK Hynix deal",
+            "AI inference advancements"
+          ],
+          "risk_flags": [
+            "Volatility"
+          ],
+          "confidence": 0.7,
+          "evidence_ids": [
+            "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+            "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "INTC is expected to continue its bullish trend driven by the Intel-SK Hynix deal and AI inference advancements."
+      },
+      "evidence": [
+        {
+          "evidence_id": "25b9f141f2cd8783481754c36c8f3e0e75b745221957616d921b539c2cf97b93",
+          "event_cluster_id": "e31a83193f7f371d",
+          "date": "2026-09-17",
+          "publisher": "CNBC",
+          "title": "Final Trade: INTC, HD, DELL, NET - CNBC"
+        },
+        {
+          "evidence_id": "805546b361b79911f2e232e0027c16a5e9da8103dfc63a37575e794bc84490cd",
+          "event_cluster_id": "3777b87f56edf8e7",
+          "date": "2026-09-17",
+          "publisher": "fxleaders.com",
+          "title": "INTC Stock Soars Above $110 as Intel-SK Hynix Deal Offers Fresh Turnaround Catalyst - fxleaders.com"
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 108.8,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 2,
+    "forecast_generated_at": "2026-09-18T06:54:14.185Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 23
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 98
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 89346,
+        "inputTokens": 3622,
+        "outputTokens": 1531,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:54:14.185Z"
+}

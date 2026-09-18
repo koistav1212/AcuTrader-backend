@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 76.91,
+    "high": 76.96,
+    "low": 75.3,
+    "previousClose": 76.41,
+    "change": -1.10001,
+    "changePercent": -1.43961,
+    "volume": 28090300,
+    "averageVolume": 27556740,
+    "marketCap": 318166630000,
+    "forwardPE": 20.41,
+    "trailingPE": 24.49,
+    "pegRatio": 1.44,
+    "priceToSales": 6.58,
+    "priceToBook": 10.76,
+    "revenue": 24809695000,
+    "netIncome": 8684205000,
+    "profitMargin": 0.282,
+    "operatingMargin": 0.334,
+    "returnOnEquity": 0.495,
+    "totalCash": 9099232000,
+    "totalDebt": 20535734000,
+    "debtToEquity": null,
+    "sector": "COMMUNICATION SERVICES",
+    "industry": "ENTERTAINMENT"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

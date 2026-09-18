@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 682.44,
+    "high": 683.20001,
+    "low": 667.049988,
+    "previousClose": 673.31,
+    "change": 9,
+    "changePercent": 1.33668,
+    "volume": 15888400,
+    "averageVolume": 20091190,
+    "marketCap": 1715261407000,
+    "forwardPE": 19.88,
+    "trailingPE": 25.26,
+    "pegRatio": 0.887,
+    "priceToSales": 7.51,
+    "priceToBook": 6.54,
+    "revenue": 38924000000,
+    "netIncome": 42621000000,
+    "profitMargin": 0.298,
+    "operatingMargin": 0.348,
+    "returnOnEquity": 0.298,
+    "totalCash": 15462000000,
+    "totalDebt": 83664000000,
+    "debtToEquity": null,
+    "sector": "COMMUNICATION SERVICES",
+    "industry": "INTERNET CONTENT & INFORMATION"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

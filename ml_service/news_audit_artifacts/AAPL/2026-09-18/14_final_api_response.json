@@ -1,0 +1,522 @@
+{
+  "success": true,
+  "symbol": "AAPL",
+  "raw_article_count": 218,
+  "valid_article_count": 100,
+  "deduplicated_count": 1,
+  "relevant_count": 99,
+  "final_article_count": 99,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 334.76999,
+      "high": 338.34,
+      "low": 330.17999,
+      "previousClose": 332.41,
+      "change": 4.59,
+      "changePercent": 1.38082,
+      "volume": 36632800,
+      "averageVolume": 44230970,
+      "marketCap": 4851251544000,
+      "forwardPE": 34.6,
+      "trailingPE": 38.03,
+      "pegRatio": 2.66,
+      "priceToSales": 10.39,
+      "priceToBook": 44.97,
+      "revenue": 265595000000,
+      "netIncome": 101464000000,
+      "profitMargin": 0.276,
+      "operatingMargin": 0.326,
+      "returnOnEquity": 1.488,
+      "totalCash": 39544000000,
+      "totalDebt": 82300000000,
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "CONSUMER ELECTRONICS"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 337,
+    "sma20": 321.39849885,
+    "sma50": 319.74399883999996,
+    "sma200": 286.07604929499985,
+    "ema9": 329.2063471936284,
+    "ema21": 323.5249932926217,
+    "rsi14": 69.43482681964677,
+    "macd": {
+      "macdLine": 5.200056893839246,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 338.82461874659344,
+      "middle": 321.39849885,
+      "lower": 303.9723789534066
+    },
+    "atr14": 7.8314283571428644,
+    "volatility": 0.22469520649783978,
+    "momentum": 0.054113198182258355,
+    "volumeRatio": 0.8891794069362101
+  },
+  "numerical_evidence": {
+    "news_volume": 99,
+    "current_price": 337,
+    "current_volatility": 0.22469520649783978,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.8891794069362101
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "AAPL",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": [
+          "Apple (AAPL) Challenges Secret UK Order For An iPhone Backdoor",
+          "Apple (AAPL) Outperforms Broader Market: What You Need to Know",
+          "YieldMax AAPL Option Income Strategy ETF declares $0.0694 dividend",
+          "Apple Shares Trade 16.41% Above GF Value as AI Agreement Faces Disclosure",
+          "Apple Stock (AAPL) Opinions on iPhone Launch Event",
+          "Apple (AAPL) Faces a $2.7 Billion UK Lawsuit over its App Tracking Rules",
+          "Apple's iPhone 18 lineup keeps Bank of America bullish",
+          "Apple (AAPL) Builds Secret Enterprise AI Server Push Beyond Consumer Hardware",
+          "What Happens To Apple Stock If Its Margin Keeps Slipping?",
+          "Large, Unusual Volume in Long-Dated Apple Put Options Shows Investors Bullish in AAPL"
+        ]
+      },
+      "market_context": {
+        "daily_change": 4.59,
+        "daily_change_percent": 1.38082,
+        "volume": 36632800,
+        "volume_vs_average": 0.8282160667062015
+      },
+      "technical_context": {
+        "sma20": 321.39849885,
+        "sma50": 319.74399883999996,
+        "sma200": 286.07604929499985,
+        "ema9": 329.2063471936284,
+        "ema21": 323.5249932926217,
+        "rsi14": 69.43482681964677,
+        "bollingerBands": {
+          "upper": 338.82461874659344,
+          "middle": 321.39849885,
+          "lower": 303.9723789534066
+        },
+        "atr14": 7.8314283571428644,
+        "volatility": 0.22469520649783978
+      },
+      "fundamental_context": {
+        "open": 334.76999,
+        "high": 338.34,
+        "low": 330.17999,
+        "previousClose": 332.41,
+        "change": 4.59,
+        "changePercent": 1.38082,
+        "volume": 36632800,
+        "averageVolume": 44230970,
+        "marketCap": 4851251544000,
+        "forwardPE": 34.6,
+        "trailingPE": 38.03,
+        "pegRatio": 2.66,
+        "priceToSales": 10.39,
+        "priceToBook": 44.97,
+        "revenue": 265595000000,
+        "netIncome": 101464000000,
+        "profitMargin": 0.276,
+        "operatingMargin": 0.326,
+        "returnOnEquity": 1.488,
+        "totalCash": 39544000000,
+        "totalDebt": 82300000000
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.55,
+            "bear_case": 0
+          },
+          "expected_price": 339,
+          "expected_return_percent": 0.59,
+          "scenarios": {
+            "bull": {
+              "target": 342,
+              "drivers": [
+                "AAPL's strong brand loyalty",
+                "Increasing demand for iPhones"
+              ],
+              "evidence_ids": [
+                "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+                "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e"
+              ]
+            },
+            "base": {
+              "target": 339,
+              "drivers": [
+                "Stable market conditions",
+                "AAPL's diversified product portfolio"
+              ],
+              "evidence_ids": [
+                "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+                "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114"
+              ]
+            },
+            "bear": {
+              "target": 335,
+              "drivers": [
+                "Potential regulatory challenges",
+                "Increasing competition in the tech industry"
+              ],
+              "evidence_ids": [
+                "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+                "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AAPL's strong brand loyalty",
+            "Stable market conditions",
+            "Potential regulatory challenges"
+          ],
+          "risk_flags": [
+            "Regulatory challenges",
+            "Increasing competition"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+            "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e",
+            "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+            "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114",
+            "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+            "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.6,
+            "bear_case": 0
+          },
+          "expected_price": 340,
+          "expected_return_percent": 0.89,
+          "scenarios": {
+            "bull": {
+              "target": 343,
+              "drivers": [
+                "AAPL's strong brand loyalty",
+                "Increasing demand for iPhones"
+              ],
+              "evidence_ids": [
+                "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+                "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e"
+              ]
+            },
+            "base": {
+              "target": 340,
+              "drivers": [
+                "Stable market conditions",
+                "AAPL's diversified product portfolio"
+              ],
+              "evidence_ids": [
+                "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+                "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114"
+              ]
+            },
+            "bear": {
+              "target": 336,
+              "drivers": [
+                "Potential regulatory challenges",
+                "Increasing competition in the tech industry"
+              ],
+              "evidence_ids": [
+                "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+                "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AAPL's strong brand loyalty",
+            "Stable market conditions",
+            "Potential regulatory challenges"
+          ],
+          "risk_flags": [
+            "Regulatory challenges",
+            "Increasing competition"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+            "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e",
+            "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+            "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114",
+            "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+            "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.65,
+            "bear_case": 0
+          },
+          "expected_price": 341,
+          "expected_return_percent": 1.18,
+          "scenarios": {
+            "bull": {
+              "target": 344,
+              "drivers": [
+                "AAPL's strong brand loyalty",
+                "Increasing demand for iPhones"
+              ],
+              "evidence_ids": [
+                "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+                "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e"
+              ]
+            },
+            "base": {
+              "target": 341,
+              "drivers": [
+                "Stable market conditions",
+                "AAPL's diversified product portfolio"
+              ],
+              "evidence_ids": [
+                "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+                "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114"
+              ]
+            },
+            "bear": {
+              "target": 337,
+              "drivers": [
+                "Potential regulatory challenges",
+                "Increasing competition in the tech industry"
+              ],
+              "evidence_ids": [
+                "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+                "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AAPL's strong brand loyalty",
+            "Stable market conditions",
+            "Potential regulatory challenges"
+          ],
+          "risk_flags": [
+            "Regulatory challenges",
+            "Increasing competition"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+            "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e",
+            "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+            "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114",
+            "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+            "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "AAPL's stock is expected to remain stable with a neutral direction, driven by its strong brand loyalty and stable market conditions. However, potential regulatory challenges and increasing competition in the tech industry pose risks to the stock's performance."
+      },
+      "evidence": [
+        {
+          "evidence_id": "b6f0b528993171b9015b1edcc761abb3cb58990e9c731253d1946041f1948c09",
+          "event_cluster_id": "fc0888cc61725e1a",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Apple (AAPL) Challenges Secret UK Order For An iPhone Backdoor - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "493c4adbb7b328cc6313338902887e26bb70c4843232aa8990c722901c206b5e",
+          "event_cluster_id": "41630735e825519c",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Apple (AAPL) Outperforms Broader Market: What You Need to Know - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "efaf57404b3a50873539a9ab1cc5b8f734f41e474200f80953846bad70b11f33",
+          "event_cluster_id": "03e3e738623697f3",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "YieldMax AAPL Option Income Strategy ETF declares $0.0694 dividend - TradingView",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "b1ae72800bb2c33e1ce5bbf5d9b488e4a27792e6f3ac3d5294a1ab0b757eb0f2",
+          "event_cluster_id": "5be5ee007b6e02d8",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "Apple Shares Trade 16.41% Above GF Value as AI Agreement Faces Disclosure - TradingView",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "60988d9657359ce50cd50f5f1f12ec9c4e2790d2c2e7a9888a86f1c37b5409cd",
+          "event_cluster_id": "1550db69a3dddc13",
+          "date": "2026-09-17",
+          "publisher": "Quiver Quantitative",
+          "title": "Apple Stock (AAPL) Opinions on iPhone Launch Event - Quiver Quantitative",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "6b4438d640bfc07251bd88557bd9a22fa5706125c45579e69757614add9810f3",
+          "event_cluster_id": "752560cb88ac4d98",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Apple (AAPL) Faces a $2.7 Billion UK Lawsuit over its App Tracking Rules - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "c7512d5ad799cafe4703e103c6513a604e1a170f5776f6be9287bff9e4df4114",
+          "event_cluster_id": "64da35cdfe2fb04d",
+          "date": "2026-09-17",
+          "publisher": "Proactive financial news",
+          "title": "Apple's iPhone 18 lineup keeps Bank of America bullish | NASDAQ:AAPL, XETRA:APC - Proactive financial news",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "f7e35617a8b27afbf3bbbc30bb05f7eb58434478d267257f8615e9de3e43ff84",
+          "event_cluster_id": "a08a6461026a101b",
+          "date": "2026-09-16",
+          "publisher": "simplywall.st",
+          "title": "Apple (AAPL) Builds Secret Enterprise AI Server Push Beyond Consumer Hardware - simplywall.st",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "1c27ed4b84332589d5ecdfed879906d3f8b2ad7ebeeb259766bc5c07c4c1acc8",
+          "event_cluster_id": "144251c20fa89b15",
+          "date": "2026-09-16",
+          "publisher": "Trefis",
+          "title": "What Happens To Apple Stock If Its Margin Keeps Slipping? - Trefis",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "246f7d0aa1fab8bd312060f00e56836b7ddb88bdd8899cf1d381710aeb00ae52",
+          "event_cluster_id": "69e7358c54f4494c",
+          "date": "2026-09-16",
+          "publisher": "Barchart.com",
+          "title": "Large, Unusual Volume in Long-Dated Apple Put Options Shows Investors Bullish in AAPL - Barchart.com",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 337,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 10,
+    "forecast_generated_at": "2026-09-18T06:08:11.081Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 172770,
+        "inputTokens": 3644,
+        "outputTokens": 3176,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:08:11.081Z"
+}

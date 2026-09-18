@@ -1,0 +1,36 @@
+{
+  "testMetadata": {
+    "symbol": "TSLA",
+    "executedAt": "2026-09-18T06:47:51.781Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 97
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 17400,
+        "inputTokens": 3646,
+        "outputTokens": 1545,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}

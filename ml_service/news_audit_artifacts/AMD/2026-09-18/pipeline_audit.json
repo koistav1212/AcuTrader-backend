@@ -1,0 +1,36 @@
+{
+  "testMetadata": {
+    "symbol": "AMD",
+    "executedAt": "2026-09-18T06:48:16.713Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 69308,
+        "inputTokens": 3696,
+        "outputTokens": 2052,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}

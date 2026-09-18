@@ -1,0 +1,344 @@
+{
+  "success": true,
+  "symbol": "META",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 99,
+  "final_article_count": 99,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 682.44,
+      "high": 683.20001,
+      "low": 667.049988,
+      "previousClose": 673.31,
+      "change": 9,
+      "changePercent": 1.33668,
+      "volume": 15888400,
+      "averageVolume": 20091190,
+      "marketCap": 1715261407000,
+      "forwardPE": 19.88,
+      "trailingPE": 25.26,
+      "pegRatio": 0.887,
+      "priceToSales": 7.51,
+      "priceToBook": 6.54,
+      "revenue": 38924000000,
+      "netIncome": 42621000000,
+      "profitMargin": 0.298,
+      "operatingMargin": 0.348,
+      "returnOnEquity": 0.298,
+      "totalCash": 15462000000,
+      "totalDebt": 83664000000,
+      "debtToEquity": null,
+      "sector": "COMMUNICATION SERVICES",
+      "industry": "INTERNET CONTENT & INFORMATION"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 682.31,
+    "sma20": 608.6140016499999,
+    "sma50": 606.6935964200003,
+    "sma200": 624.03409747,
+    "ema9": 652.3857612608374,
+    "ema21": 624.5223806491891,
+    "rsi14": 87.62941083528099,
+    "macd": {
+      "macdLine": 23.97897033526283,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 696.7315265934778,
+      "middle": 608.6140016499999,
+      "lower": 520.4964767065219
+    },
+    "atr14": 20.991429785714292,
+    "volatility": 0.2716262684151464,
+    "momentum": 0.18042624198379822,
+    "volumeRatio": 0.8831665347897877
+  },
+  "numerical_evidence": {
+    "news_volume": 99,
+    "current_price": 682.31,
+    "current_volatility": 0.2716262684151464,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.8831665347897877
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "META",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": [
+          "Meta Muse May Be Biggest AI Launch Since ChatGPT",
+          "Centre questions Meta's 'intermediary' status over Facebook, Instagram ads",
+          "Manus Eyes $4 Billion Value in First Round Since Meta Breakup"
+        ]
+      },
+      "market_context": {
+        "daily_change": 9,
+        "daily_change_percent": 1.33668,
+        "volume": 15888400,
+        "volume_vs_average": 0.7908142822799445
+      },
+      "technical_context": {
+        "sma20": 608.6140016499999,
+        "sma50": 606.6935964200003,
+        "sma200": 624.03409747,
+        "rsi14": 87.62941083528099,
+        "bollingerBands": {
+          "upper": 696.7315265934778,
+          "middle": 608.6140016499999,
+          "lower": 520.4964767065219
+        },
+        "volatility": 0.2716262684151464
+      },
+      "fundamental_context": {
+        "marketCap": 1715261407000,
+        "forwardPE": 19.88,
+        "trailingPE": 25.26,
+        "pegRatio": 0.887,
+        "priceToSales": 7.51,
+        "priceToBook": 6.54,
+        "profitMargin": 0.298,
+        "operatingMargin": 0.348,
+        "returnOnEquity": 0.298
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.55,
+            "bear_case": 0
+          },
+          "expected_price": 685,
+          "expected_return_percent": 0.39,
+          "scenarios": {
+            "bull": {
+              "target": 700,
+              "drivers": [
+                "Meta Muse AI launch"
+              ],
+              "evidence_ids": [
+                "d3cd2c8a0791609eeeeb83d42f9569a95dea61c4ac87495ab818cf8c2702d7d0"
+              ]
+            },
+            "base": {
+              "target": 680,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 660,
+              "drivers": [
+                "regulatory risks"
+              ],
+              "evidence_ids": [
+                "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Meta Muse AI launch",
+            "regulatory risks"
+          ],
+          "risk_flags": [
+            "regulatory risks"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "d3cd2c8a0791609eeeeb83d42f9569a95dea61c4ac87495ab818cf8c2702d7d0",
+            "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.6,
+            "bear_case": 0
+          },
+          "expected_price": 682,
+          "expected_return_percent": -0.01,
+          "scenarios": {
+            "bull": {
+              "target": 705,
+              "drivers": [
+                "positive earnings report"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 680,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 655,
+              "drivers": [
+                "regulatory risks"
+              ],
+              "evidence_ids": [
+                "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+              ]
+            }
+          },
+          "key_drivers": [
+            "regulatory risks"
+          ],
+          "risk_flags": [
+            "regulatory risks"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.6,
+            "bear_case": 0
+          },
+          "expected_price": 680,
+          "expected_return_percent": -0.31,
+          "scenarios": {
+            "bull": {
+              "target": 710,
+              "drivers": [
+                "positive earnings report"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 675,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 650,
+              "drivers": [
+                "regulatory risks"
+              ],
+              "evidence_ids": [
+                "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+              ]
+            }
+          },
+          "key_drivers": [
+            "regulatory risks"
+          ],
+          "risk_flags": [
+            "regulatory risks"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": [
+            "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "outlook": "neutral"
+      },
+      "evidence": [
+        {
+          "evidence_id": "d3cd2c8a0791609eeeeb83d42f9569a95dea61c4ac87495ab818cf8c2702d7d0",
+          "event_cluster_id": "602bf793b8901b2e",
+          "date": "2026-09-17",
+          "publisher": "Barron's",
+          "title": "Meta Muse May Be Biggest AI Launch Since ChatGPT. It’s Just One of Many Catalysts for Meta Stock. - Barron's"
+        },
+        {
+          "evidence_id": "96c0766bc7854bdbd488f9ce2f87dbe5faf9005d917eb5d8f0d8fce9768d3a6e",
+          "event_cluster_id": "b28039a8edba6760",
+          "date": "2026-09-17",
+          "publisher": "Hindustan Times",
+          "title": "Centre questions Meta's 'intermediary' status over Facebook, Instagram ads | India News - Hindustan Times"
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 682.31,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 2,
+    "forecast_generated_at": "2026-09-18T06:44:41.441Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 130756,
+        "inputTokens": 3679,
+        "outputTokens": 1330,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:44:41.441Z"
+}

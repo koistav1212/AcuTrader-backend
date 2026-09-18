@@ -1,0 +1,36 @@
+{
+  "testMetadata": {
+    "symbol": "GOOGL",
+    "executedAt": "2026-09-18T06:46:59.471Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 100
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 41505,
+        "inputTokens": 3689,
+        "outputTokens": 2806,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}

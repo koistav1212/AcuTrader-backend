@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 334.76999,
+    "high": 338.34,
+    "low": 330.17999,
+    "previousClose": 332.41,
+    "change": 4.59,
+    "changePercent": 1.38082,
+    "volume": 36632800,
+    "averageVolume": 44230970,
+    "marketCap": 4851251544000,
+    "forwardPE": 34.6,
+    "trailingPE": 38.03,
+    "pegRatio": 2.66,
+    "priceToSales": 10.39,
+    "priceToBook": 44.97,
+    "revenue": 265595000000,
+    "netIncome": 101464000000,
+    "profitMargin": 0.276,
+    "operatingMargin": 0.326,
+    "returnOnEquity": 1.488,
+    "totalCash": 39544000000,
+    "totalDebt": 82300000000,
+    "debtToEquity": null,
+    "sector": "TECHNOLOGY",
+    "industry": "CONSUMER ELECTRONICS"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

@@ -1,0 +1,36 @@
+{
+  "testMetadata": {
+    "symbol": "NFLX",
+    "executedAt": "2026-09-18T06:49:33.516Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 274028,
+        "inputTokens": 3630,
+        "outputTokens": 1386,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}

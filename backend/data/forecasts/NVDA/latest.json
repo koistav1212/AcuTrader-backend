@@ -1,83 +1,83 @@
 {
   "success": true,
   "symbol": "NVDA",
-  "raw_article_count": 214,
+  "raw_article_count": 220,
   "valid_article_count": 100,
   "deduplicated_count": 0,
-  "relevant_count": 95,
-  "final_article_count": 95,
+  "relevant_count": 99,
+  "final_article_count": 99,
   "market_context": {
     "AVAILABLE": {
-      "open": 231.089996,
-      "high": 234.75999,
-      "low": 229.63,
-      "previousClose": 228.45,
-      "change": 1.91,
-      "changePercent": 0.83607078,
-      "volume": 134946800,
-      "averageVolume": 159261450,
+      "open": 218.38,
+      "high": 219.91,
+      "low": 217.14999,
+      "previousClose": 213.89999,
+      "change": 5.44,
+      "changePercent": 2.54325,
+      "volume": 93960500,
+      "averageVolume": 108163420,
+      "marketCap": 5165043155000,
+      "forwardPE": 23.42,
+      "trailingPE": 26.8,
+      "pegRatio": 0.451,
+      "priceToSales": 17.05,
+      "priceToBook": 22.37,
       "revenue": 177837000000,
       "netIncome": 118010000000,
-      "profitMargin": 0.6636,
+      "profitMargin": 0.637,
+      "operatingMargin": 0.662,
+      "returnOnEquity": 1.172,
       "totalCash": 22443000000,
       "totalDebt": 33366000000,
-      "debtToEquity": null
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "SEMICONDUCTORS"
     },
     "MISSING": [
       "currentPrice",
-      "marketCap",
       "pe",
-      "forwardPE",
-      "trailingPE",
-      "pegRatio",
-      "priceToSales",
-      "priceToBook",
-      "evToEBITDA",
-      "operatingMargin",
-      "returnOnEquity",
-      "sector",
-      "industry"
+      "evToEBITDA"
     ],
     "DERIVED": {},
     "NOT_APPLICABLE": [],
     "STALE": []
   },
   "technical_context": {
-    "currentPrice": 230.36,
-    "sma20": 220.08200067499996,
-    "sma50": 210.56639939000007,
-    "sma200": 196.6794500025,
-    "ema9": 222.88834447573302,
-    "ema21": 219.0416011952059,
-    "rsi14": 53.67799083130764,
+    "currentPrice": 219.34,
+    "sma20": 218.60750015,
+    "sma50": 213.88279947000007,
+    "sma200": 198.16639995250006,
+    "ema9": 217.63383147151782,
+    "ema21": 218.03992972334316,
+    "rsi14": 42.512995671748946,
     "macd": {
-      "macdLine": 3.83123305903581,
+      "macdLine": 0.49095328357731205,
       "signalLine": 0,
       "histogram": 0
     },
     "bollingerBands": {
-      "upper": 232.04391791310394,
-      "middle": 220.08200067499996,
-      "lower": 208.12008343689598
+      "upper": 231.21356895875562,
+      "middle": 218.60750015,
+      "lower": 206.00143134124437
     },
-    "atr14": 7.619283892857147,
-    "volatility": 0.4438388610966118,
-    "momentum": 0.0483297966537819,
-    "volumeRatio": 1.0469122454942141
+    "atr14": 6.490709285714282,
+    "volatility": 0.4517430598812516,
+    "momentum": 0.008227993564697734,
+    "volumeRatio": 0.7239016395791809
   },
   "numerical_evidence": {
-    "news_volume": 95,
-    "current_price": 230.36,
-    "current_volatility": 0.4438388610966118,
+    "news_volume": 99,
+    "current_price": 219.34,
+    "current_volatility": 0.4517430598812516,
     "trend_regime": "Bullish",
-    "volume_anomaly": 1.0469122454942141
+    "volume_anomaly": 0.7239016395791809
   },
   "models": {
     "xgboost": null,
     "newsLstm": null,
     "llmSynthesis": {
       "symbol": "NVDA",
-      "asOf": "2026-09-04",
+      "asOf": "2026-09-17",
       "status": "ready",
       "data_validation": {
         "issues": []
@@ -85,44 +85,36 @@
       "news_regime": "neutral",
       "news_summary": {
         "weighted_sentiment": 0,
-        "material_events": [
-          "AWS Plans 2 Million More NVIDIA GPUs",
-          "Nvidia stock moves closer to all-time high",
-          "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab"
-        ]
+        "material_events": []
       },
       "market_context": {
-        "daily_change": 1.91,
-        "daily_change_percent": 0.83607078,
-        "volume": 134946800,
-        "volume_vs_average": 0.847328716396843
+        "daily_change": 5.44,
+        "daily_change_percent": 2.54325,
+        "volume": 93960500,
+        "volume_vs_average": 0.8686901727034888
       },
       "technical_context": {
-        "sma20": 220.08200067499996,
-        "sma50": 210.56639939000007,
-        "sma200": 196.6794500025,
-        "rsi14": 53.67799083130764,
+        "sma20": 218.60750015,
+        "sma50": 213.88279947000007,
+        "sma200": 198.16639995250006,
+        "rsi14": 42.512995671748946,
         "bollingerBands": {
-          "upper": 232.04391791310394,
-          "middle": 220.08200067499996,
-          "lower": 208.12008343689598
+          "upper": 231.21356895875562,
+          "middle": 218.60750015,
+          "lower": 206.00143134124437
         },
-        "volatility": 0.4438388610966118
+        "volatility": 0.4517430598812516
       },
       "fundamental_context": {
-        "open": 231.089996,
-        "high": 234.75999,
-        "low": 229.63,
-        "previousClose": 228.45,
-        "change": 1.91,
-        "changePercent": 0.83607078,
-        "volume": 134946800,
-        "averageVolume": 159261450,
-        "revenue": 177837000000,
-        "netIncome": 118010000000,
-        "profitMargin": 0.6636,
-        "totalCash": 22443000000,
-        "totalDebt": 33366000000
+        "marketCap": 5165043155000,
+        "forwardPE": 23.42,
+        "trailingPE": 26.8,
+        "pegRatio": 0.451,
+        "priceToSales": 17.05,
+        "priceToBook": 22.37,
+        "profitMargin": 0.637,
+        "operatingMargin": 0.662,
+        "returnOnEquity": 1.172
       },
       "model_context": {
         "xgboost": {
@@ -142,209 +134,227 @@
       },
       "forecast": {
         "day_1": {
-          "date": "2026-09-07",
+          "date": "2026-09-18",
           "direction": "bullish",
           "probabilities": {
             "bull_case": 0.55,
             "neutral_case": 0.3,
             "bear_case": 0.15
           },
-          "expected_price": 233.19,
-          "expected_return_percent": 1.23,
+          "expected_price": 223.19,
+          "expected_return_percent": 1.75,
           "scenarios": {
             "bull": {
-              "target": 236.5,
+              "target": 226.12,
               "drivers": [
-                "AWS Plans 2 Million More NVIDIA GPUs",
-                "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab"
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year"
               ],
               "evidence_ids": [
-                "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-                "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07"
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36"
               ]
             },
             "base": {
-              "target": 231.5,
+              "target": 221.45,
               "drivers": [
-                "Nvidia stock moves closer to all-time high"
-              ],
-              "evidence_ids": [
-                "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
-              ]
-            },
-            "bear": {
-              "target": 228.5,
-              "drivers": [
-                "No significant bearish news"
+                "Current market trends",
+                "Technical indicators"
               ],
               "evidence_ids": []
+            },
+            "bear": {
+              "target": 218.51,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
             }
           },
           "key_drivers": [
-            "AWS Plans 2 Million More NVIDIA GPUs",
-            "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab",
-            "Nvidia stock moves closer to all-time high"
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Current market trends"
           ],
           "risk_flags": [
-            "High volatility"
+            "Potential competition from Huawei's AI chips"
           ],
           "confidence": 0.8,
           "evidence_ids": [
-            "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-            "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07",
-            "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
           ]
         },
         "day_2": {
-          "date": "2026-09-08",
+          "date": "2026-09-21",
           "direction": "bullish",
           "probabilities": {
             "bull_case": 0.6,
             "neutral_case": 0.25,
             "bear_case": 0.15
           },
-          "expected_price": 235.19,
-          "expected_return_percent": 2.13,
+          "expected_price": 225.51,
+          "expected_return_percent": 2.87,
           "scenarios": {
             "bull": {
-              "target": 238.5,
+              "target": 229.35,
               "drivers": [
-                "AWS Plans 2 Million More NVIDIA GPUs",
-                "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab"
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year",
+                "Trump-Xi dinner"
               ],
               "evidence_ids": [
-                "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-                "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07"
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+                "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845"
               ]
             },
             "base": {
-              "target": 232.5,
+              "target": 223.59,
               "drivers": [
-                "Nvidia stock moves closer to all-time high"
-              ],
-              "evidence_ids": [
-                "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
-              ]
-            },
-            "bear": {
-              "target": 229.5,
-              "drivers": [
-                "No significant bearish news"
+                "Current market trends",
+                "Technical indicators"
               ],
               "evidence_ids": []
+            },
+            "bear": {
+              "target": 220.29,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
             }
           },
           "key_drivers": [
-            "AWS Plans 2 Million More NVIDIA GPUs",
-            "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab",
-            "Nvidia stock moves closer to all-time high"
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Trump-Xi dinner"
           ],
           "risk_flags": [
-            "High volatility"
+            "Potential competition from Huawei's AI chips"
           ],
-          "confidence": 0.8,
+          "confidence": 0.85,
           "evidence_ids": [
-            "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-            "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07",
-            "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
           ]
         },
         "day_3": {
-          "date": "2026-09-09",
+          "date": "2026-09-22",
           "direction": "bullish",
           "probabilities": {
             "bull_case": 0.65,
             "neutral_case": 0.2,
             "bear_case": 0.15
           },
-          "expected_price": 237.19,
-          "expected_return_percent": 2.93,
+          "expected_price": 227.83,
+          "expected_return_percent": 4.01,
           "scenarios": {
             "bull": {
-              "target": 240.5,
+              "target": 232.19,
               "drivers": [
-                "AWS Plans 2 Million More NVIDIA GPUs",
-                "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab"
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year",
+                "Trump-Xi dinner",
+                "Nvidia's strong financials"
               ],
               "evidence_ids": [
-                "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-                "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07"
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+                "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845"
               ]
             },
             "base": {
-              "target": 234.5,
+              "target": 225.91,
               "drivers": [
-                "Nvidia stock moves closer to all-time high"
-              ],
-              "evidence_ids": [
-                "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
-              ]
-            },
-            "bear": {
-              "target": 230.5,
-              "drivers": [
-                "No significant bearish news"
+                "Current market trends",
+                "Technical indicators"
               ],
               "evidence_ids": []
+            },
+            "bear": {
+              "target": 222.41,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
             }
           },
           "key_drivers": [
-            "AWS Plans 2 Million More NVIDIA GPUs",
-            "Nvidia Buys Hugging Face for $13B in Open-Source Power Grab",
-            "Nvidia stock moves closer to all-time high"
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Trump-Xi dinner",
+            "Nvidia's strong financials"
           ],
           "risk_flags": [
-            "High volatility"
+            "Potential competition from Huawei's AI chips"
           ],
-          "confidence": 0.8,
+          "confidence": 0.9,
           "evidence_ids": [
-            "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-            "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07",
-            "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c"
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
           ]
         }
       },
       "overall_assessment": {
-        "summary": "The forecast is bullish for the next three days, driven by positive news and technical indicators."
+        "summary": "Nvidia's stock is expected to rise in the next three days due to its expanding presence in Neoclouds, expected doubling of chip sales, and strong financials."
       },
       "evidence": [
         {
-          "evidence_id": "6ec248ef47e9329bc5170aebe40090775cef19da519f22388f11e660218922ee",
-          "event_cluster_id": "5d58b6a9ed319e9e",
-          "date": "2026-09-04",
-          "publisher": "Yahoo Finance",
-          "title": "AWS Plans 2 Million More NVIDIA GPUs. Is This Better News for AMZN’s Cloud Growth or NVDA’s Backlog? - Yahoo Finance"
+          "evidence_id": "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+          "event_cluster_id": "085d196c0b09e9e4",
+          "date": "2026-09-17",
+          "publisher": "simplywall.st",
+          "title": "Nvidia (NVDA) Expands Into Neoclouds And Takes On A Bank Of AI Role - simplywall.st"
         },
         {
-          "evidence_id": "e24eba40ba747513e569ea307d2fa6d984ac8b15bc69ccbfbec982cf0b760f07",
-          "event_cluster_id": "4e82d3ae2b86fcd7",
-          "date": "2026-09-04",
+          "evidence_id": "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+          "event_cluster_id": "887ded63b447f1ea",
+          "date": "2026-09-17",
           "publisher": "TradingView",
-          "title": "NVDA: Nvidia Buys Hugging Face for $13B in Open-Source Power Grab. It’s a Slam Dunk for Durant - TradingView"
+          "title": "NVDA Stock Gains 2% — Jensen Huang Expects Chip Sales To Double Next Year - TradingView"
         },
         {
-          "evidence_id": "d63bb0afe59b0ce866f55a375abdf153acfc28d8f7e6ebc899bfd8917e55961c",
-          "event_cluster_id": "457c1250543f4731",
-          "date": "2026-09-04",
-          "publisher": "Yahoo Finance",
-          "title": "Nvidia stock moves closer to all-time high - Yahoo Finance"
+          "evidence_id": "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+          "event_cluster_id": "b14c28cfbb1d64c3",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "Trump-Xi Dinner Next Week Brings AI Titans To The Table — OpenAI, NVDA, and QCOM CEOs To Attend, Says Report - TradingView"
+        },
+        {
+          "evidence_id": "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95",
+          "event_cluster_id": "d9f55efaec5d8b59",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "NVDA Stock In Focus As Huawei Announces 2 Advanced AI Chips For 2027 - TradingView"
         }
       ]
     }
   },
   "forecast_metadata": {
-    "reference_price": 230.36,
-    "reference_date": "2026-09-04",
+    "reference_price": 219.34,
+    "reference_date": "2026-09-17",
     "forecast_horizon": "3_trading_days",
-    "news_evidence_count": 3,
-    "forecast_generated_at": "2026-09-06T16:51:13.776Z",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-09-18T06:06:58.329Z",
     "llm_model": "meta-llama/llama-3.3-70b-instruct",
     "validation_status": "passed"
   },
   "pipelineStatus": {
     "market": {
       "status": "ready",
-      "featureCount": 14
+      "featureCount": 24
     },
     "ohlcv": {
       "status": "ready",
@@ -356,7 +366,7 @@
     },
     "news": {
       "status": "ready",
-      "recordCount": 95
+      "recordCount": 99
     },
     "forecast": {
       "status": "ready"
@@ -364,12 +374,12 @@
     "llm": {
       "status": "ready",
       "metadata": {
-        "durationMs": 153906,
-        "inputTokens": 3598,
-        "outputTokens": 1790,
+        "durationMs": 62930,
+        "inputTokens": 3649,
+        "outputTokens": 1874,
         "model": "meta-llama/llama-3.3-70b-instruct"
       }
     }
   },
-  "generatedAt": "2026-09-06T16:51:13.776Z"
+  "generatedAt": "2026-09-18T06:06:58.329Z"
 }

@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 497.79999,
+    "high": 501.47,
+    "low": 493.17001,
+    "previousClose": 490.29999,
+    "change": 7.45001,
+    "changePercent": 1.51948,
+    "volume": 17819200,
+    "averageVolume": 17992490,
+    "marketCap": 3640745001000,
+    "forwardPE": 25.06,
+    "trailingPE": 27.7,
+    "pegRatio": 1.614,
+    "priceToSales": 10.97,
+    "priceToBook": 8.34,
+    "revenue": 36148000000,
+    "netIncome": 133749000000,
+    "profitMargin": 0.403,
+    "operatingMargin": 0.451,
+    "returnOnEquity": 0.34,
+    "totalCash": 20935000000,
+    "totalDebt": 40294000000,
+    "debtToEquity": null,
+    "sector": "TECHNOLOGY",
+    "industry": "SOFTWARE - INFRASTRUCTURE"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

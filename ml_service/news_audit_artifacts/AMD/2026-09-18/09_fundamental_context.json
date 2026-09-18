@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 533.59998,
+    "high": 551.41998,
+    "low": 527.59998,
+    "previousClose": 512.5,
+    "change": 32.59003,
+    "changePercent": 6.35903,
+    "volume": 28380800,
+    "averageVolume": 21254000,
+    "marketCap": 836643455000,
+    "forwardPE": 32.36,
+    "trailingPE": 128.12,
+    "pegRatio": 0.513,
+    "priceToSales": 20.26,
+    "priceToBook": 12.24,
+    "revenue": 3913000000,
+    "netIncome": 3680000000,
+    "profitMargin": 0.156,
+    "operatingMargin": 0.172,
+    "returnOnEquity": 0.102,
+    "totalCash": 5086000000,
+    "totalDebt": 1000000,
+    "debtToEquity": null,
+    "sector": "TECHNOLOGY",
+    "industry": "SEMICONDUCTORS"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

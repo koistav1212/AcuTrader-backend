@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 251.070007,
+    "high": 252.73,
+    "low": 249.24001,
+    "previousClose": 245.96001,
+    "change": 5.23,
+    "changePercent": 2.12636,
+    "volume": 30336700,
+    "averageVolume": 30675720,
+    "marketCap": 2653001613000,
+    "forwardPE": 23.26,
+    "trailingPE": 20,
+    "pegRatio": 1.454,
+    "priceToSales": 3.42,
+    "priceToBook": 4.858,
+    "revenue": 103928000000,
+    "netIncome": 135281000000,
+    "profitMargin": 0.174,
+    "operatingMargin": 0.137,
+    "returnOnEquity": 0.306,
+    "totalCash": 78213000000,
+    "totalDebt": 132995000000,
+    "debtToEquity": null,
+    "sector": "CONSUMER CYCLICAL",
+    "industry": "INTERNET RETAIL"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

@@ -1,0 +1,385 @@
+{
+  "success": true,
+  "symbol": "AMZN",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 100,
+  "final_article_count": 100,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 251.070007,
+      "high": 252.73,
+      "low": 249.24001,
+      "previousClose": 245.96001,
+      "change": 5.23,
+      "changePercent": 2.12636,
+      "volume": 30336700,
+      "averageVolume": 30675720,
+      "marketCap": 2653001613000,
+      "forwardPE": 23.26,
+      "trailingPE": 20,
+      "pegRatio": 1.454,
+      "priceToSales": 3.42,
+      "priceToBook": 4.858,
+      "revenue": 103928000000,
+      "netIncome": 135281000000,
+      "profitMargin": 0.174,
+      "operatingMargin": 0.137,
+      "returnOnEquity": 0.306,
+      "totalCash": 78213000000,
+      "totalDebt": 132995000000,
+      "debtToEquity": null,
+      "sector": "CONSUMER CYCLICAL",
+      "industry": "INTERNET RETAIL"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 251.19,
+    "sma20": 256.45349875,
+    "sma50": 255.70639966000007,
+    "sma200": 240.2015998849999,
+    "ema9": 252.352688678857,
+    "ema21": 255.32216306448134,
+    "rsi14": 45.271389087805154,
+    "macd": {
+      "macdLine": -2.28627502450351,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 266.03777435137874,
+      "middle": 256.45349875,
+      "lower": 246.86922314862124
+    },
+    "atr14": 6.077139999999992,
+    "volatility": 0.2615186814698889,
+    "momentum": -0.057200730293162486,
+    "volumeRatio": 0.958079615160022
+  },
+  "numerical_evidence": {
+    "news_volume": 100,
+    "current_price": 251.19,
+    "current_volatility": 0.2615186814698889,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.958079615160022
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "AMZN",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": 5.23,
+        "daily_change_percent": 2.12636,
+        "volume": 30336700,
+        "volume_vs_average": 0.9889482626650654
+      },
+      "technical_context": {
+        "sma20": 256.45349875,
+        "sma50": 255.70639966000007,
+        "sma200": 240.2015998849999,
+        "rsi14": 45.271389087805154,
+        "bollinger_bands": {
+          "upper": 266.03777435137874,
+          "middle": 256.45349875,
+          "lower": 246.86922314862124
+        },
+        "volatility": 0.2615186814698889
+      },
+      "fundamental_context": {
+        "market_cap": 2653001613000,
+        "forward_pe": 23.26,
+        "trailing_pe": 20,
+        "peg_ratio": 1.454,
+        "price_to_sales": 3.42,
+        "price_to_book": 4.858,
+        "revenue": 103928000000,
+        "net_income": 135281000000,
+        "profit_margin": 0.174,
+        "operating_margin": 0.137,
+        "return_on_equity": 0.306
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.45,
+            "bear_case": 0.1
+          },
+          "expected_price": 252.5,
+          "expected_return_percent": 0.53,
+          "scenarios": {
+            "bull": {
+              "target": 255,
+              "drivers": [
+                "increased demand",
+                "strong earnings"
+              ],
+              "evidence_ids": [
+                "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+                "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932"
+              ]
+            },
+            "base": {
+              "target": 251.5,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 249,
+              "drivers": [
+                "increased competition"
+              ],
+              "evidence_ids": [
+                "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "earnings reports"
+          ],
+          "risk_flags": [
+            "increased competition",
+            "market volatility"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+            "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932",
+            "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.5,
+            "bear_case": 0.1
+          },
+          "expected_price": 253,
+          "expected_return_percent": 0.65,
+          "scenarios": {
+            "bull": {
+              "target": 256,
+              "drivers": [
+                "increased demand",
+                "strong earnings"
+              ],
+              "evidence_ids": [
+                "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+                "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932"
+              ]
+            },
+            "base": {
+              "target": 252,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 250,
+              "drivers": [
+                "increased competition"
+              ],
+              "evidence_ids": [
+                "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "earnings reports"
+          ],
+          "risk_flags": [
+            "increased competition",
+            "market volatility"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+            "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932",
+            "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.55,
+            "bear_case": 0.1
+          },
+          "expected_price": 253.5,
+          "expected_return_percent": 0.75,
+          "scenarios": {
+            "bull": {
+              "target": 257,
+              "drivers": [
+                "increased demand",
+                "strong earnings"
+              ],
+              "evidence_ids": [
+                "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+                "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932"
+              ]
+            },
+            "base": {
+              "target": 253,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 251,
+              "drivers": [
+                "increased competition"
+              ],
+              "evidence_ids": [
+                "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "earnings reports"
+          ],
+          "risk_flags": [
+            "increased competition",
+            "market volatility"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": [
+            "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+            "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932",
+            "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "market_sentiment": "neutral",
+        "earnings_reports": "strong"
+      },
+      "evidence": [
+        {
+          "evidence_id": "50d72b1c0e755971316e550be6f61147cc63811782bc0cef0072d83b5e6bfec7",
+          "event_cluster_id": "b10def68d4891fef",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "Is Amazon Stock a Buy After Its Best Quarter in Years? - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "7d6b61cf746687787e7a8962032a4fa908daaa07660f6592630b917be2d11932",
+          "event_cluster_id": "54895f7755cab8ee",
+          "date": "2026-09-16",
+          "publisher": "simplywall.st",
+          "title": "Amazon.com (AMZN) Reaches $1 Billion In India Quick Commerce Sales - simplywall.st",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "a02ffb5b104c029d82def24d3c54e04d343c52c4d7b46133068f7787963a48ca",
+          "event_cluster_id": "f844e9e3176b2af7",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "Amazon Stock in Spotlight After AWS Reports Irrecoverable Data Loss - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 251.19,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 3,
+    "forecast_generated_at": "2026-09-18T06:43:44.436Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 100
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 50208,
+        "inputTokens": 3700,
+        "outputTokens": 1657,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:43:44.436Z"
+}

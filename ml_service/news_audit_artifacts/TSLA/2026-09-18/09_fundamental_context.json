@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 367.48001,
+    "high": 374.12,
+    "low": 363.22,
+    "previousClose": 358.079987,
+    "change": 8.12003,
+    "changePercent": 2.26766,
+    "volume": 38828500,
+    "averageVolume": 40588330,
+    "marketCap": 1414253904000,
+    "forwardPE": 149.25,
+    "trailingPE": 334.65,
+    "pegRatio": 4.263,
+    "priceToSales": 13.65,
+    "priceToBook": 16.21,
+    "revenue": 50623000000,
+    "netIncome": 1591000000,
+    "profitMargin": 0.0367,
+    "operatingMargin": 0.0141,
+    "returnOnEquity": 0.0467,
+    "totalCash": 15219000000,
+    "totalDebt": 7721000000,
+    "debtToEquity": null,
+    "sector": "CONSUMER CYCLICAL",
+    "industry": "AUTO MANUFACTURERS"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

@@ -1,0 +1,51 @@
+{
+  "analysisDate": "2026-09-18",
+  "tickerCount": 10,
+  "completed": 10,
+  "successful": 10,
+  "partial": 0,
+  "insufficientData": 0,
+  "failed": 0,
+  "tickers": {
+    "NVDA": {
+      "status": "SUCCESS",
+      "durationMs": 0
+    },
+    "AAPL": {
+      "status": "SUCCESS",
+      "durationMs": 0
+    },
+    "MSFT": {
+      "status": "SUCCESS",
+      "durationMs": 31319
+    },
+    "AMZN": {
+      "status": "SUCCESS",
+      "durationMs": 57000
+    },
+    "META": {
+      "status": "SUCCESS",
+      "durationMs": 138036
+    },
+    "GOOGL": {
+      "status": "SUCCESS",
+      "durationMs": 52299
+    },
+    "TSLA": {
+      "status": "SUCCESS",
+      "durationMs": 24945
+    },
+    "AMD": {
+      "status": "SUCCESS",
+      "durationMs": 76794
+    },
+    "NFLX": {
+      "status": "SUCCESS",
+      "durationMs": 280662
+    },
+    "INTC": {
+      "status": "SUCCESS",
+      "durationMs": 96389
+    }
+  }
+}

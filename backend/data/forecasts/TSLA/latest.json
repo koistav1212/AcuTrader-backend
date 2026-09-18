@@ -3,117 +3,120 @@
   "symbol": "TSLA",
   "raw_article_count": 220,
   "valid_article_count": 100,
-  "deduplicated_count": 2,
-  "relevant_count": 93,
-  "final_article_count": 93,
+  "deduplicated_count": 0,
+  "relevant_count": 97,
+  "final_article_count": 97,
   "market_context": {
     "AVAILABLE": {
-      "open": 362.070007,
-      "high": 364.69,
-      "low": 351.32001,
-      "previousClose": 376.37,
-      "change": -22.29001,
-      "changePercent": -5.92237,
-      "volume": 64829000,
-      "averageVolume": 42099670,
+      "open": 367.48001,
+      "high": 374.12,
+      "low": 363.22,
+      "previousClose": 358.079987,
+      "change": 8.12003,
+      "changePercent": 2.26766,
+      "volume": 38828500,
+      "averageVolume": 40588330,
+      "marketCap": 1414253904000,
+      "forwardPE": 149.25,
+      "trailingPE": 334.65,
+      "pegRatio": 4.263,
+      "priceToSales": 13.65,
+      "priceToBook": 16.21,
       "revenue": 50623000000,
       "netIncome": 1591000000,
-      "profitMargin": 0.0314,
+      "profitMargin": 0.0367,
+      "operatingMargin": 0.0141,
+      "returnOnEquity": 0.0467,
       "totalCash": 15219000000,
       "totalDebt": 7721000000,
-      "debtToEquity": null
+      "debtToEquity": null,
+      "sector": "CONSUMER CYCLICAL",
+      "industry": "AUTO MANUFACTURERS"
     },
     "MISSING": [
       "currentPrice",
-      "marketCap",
       "pe",
-      "forwardPE",
-      "trailingPE",
-      "pegRatio",
-      "priceToSales",
-      "priceToBook",
-      "evToEBITDA",
-      "operatingMargin",
-      "returnOnEquity",
-      "sector",
-      "industry"
+      "evToEBITDA"
     ],
     "DERIVED": {},
     "NOT_APPLICABLE": [],
     "STALE": []
   },
   "technical_context": {
-    "currentPrice": 354.079987,
-    "sma20": 348.4394996500001,
-    "sma50": 357.9477991,
-    "sma200": 399.5584497449998,
-    "ema9": 357.3453229741759,
-    "ema21": 351.66908094322594,
-    "rsi14": 54.969069352494714,
+    "currentPrice": 366.20001,
+    "sma20": 358.6435,
+    "sma50": 351.09119928,
+    "sma200": 397.6549997499998,
+    "ema9": 361.3748628356752,
+    "ema21": 357.51140292078856,
+    "rsi14": 54.796598139356156,
     "macd": {
-      "macdLine": 3.6592913836836374,
+      "macdLine": 3.786858581024717,
       "signalLine": 0,
       "histogram": 0
     },
     "bollingerBands": {
-      "upper": 372.60455613805357,
-      "middle": 348.4394996500001,
-      "lower": 324.2744431619466
+      "upper": 375.2532394315568,
+      "middle": 358.6435,
+      "lower": 342.03376056844326
     },
-    "atr14": 15.337138499999984,
-    "volatility": 0.49507074470796125,
-    "momentum": 0.05108791818802509,
-    "volumeRatio": 1.708392439317929
+    "atr14": 14.455002714285712,
+    "volatility": 0.483665288301823,
+    "momentum": 0.050035870967741994,
+    "volumeRatio": 0.9849444549010934
   },
   "numerical_evidence": {
-    "news_volume": 93,
-    "current_price": 354.079987,
-    "current_volatility": 0.49507074470796125,
+    "news_volume": 97,
+    "current_price": 366.20001,
+    "current_volatility": 0.483665288301823,
     "trend_regime": "Bearish",
-    "volume_anomaly": 1.708392439317929
+    "volume_anomaly": 0.9849444549010934
   },
   "models": {
     "xgboost": null,
     "newsLstm": null,
     "llmSynthesis": {
       "symbol": "TSLA",
-      "asOf": "2026-09-04",
+      "asOf": "2026-09-17",
       "status": "ready",
       "data_validation": {
         "issues": []
       },
-      "news_regime": "bearish",
+      "news_regime": "neutral",
       "news_summary": {
-        "weighted_sentiment": -0.5,
-        "material_events": [
-          "Tesla's stock drops 6% as Cybercab update 'underwhelms' Wall Street",
-          "Tesla shares are falling after Cybercab event. What analysts are saying",
-          "J.P. Morgan Maintains Tesla(TSLA.US) With Hold Rating, Maintains Target Price $445"
-        ]
+        "weighted_sentiment": 0,
+        "material_events": []
       },
       "market_context": {
-        "daily_change": -22.29001,
-        "daily_change_percent": -5.92237,
-        "volume": 64829000,
-        "volume_vs_average": 1.5398933055769797
+        "daily_change": 8.12003,
+        "daily_change_percent": 2.26766,
+        "volume": 38828500,
+        "volume_vs_average": 0.9566419707339523
       },
       "technical_context": {
-        "sma20": 348.4394996500001,
-        "sma50": 357.9477991,
-        "sma200": 399.5584497449998,
-        "rsi14": 54.969069352494714,
-        "bollingerBands": {
-          "upper": 372.60455613805357,
-          "middle": 348.4394996500001,
-          "lower": 324.2744431619466
-        }
+        "sma20": 358.6435,
+        "sma50": 351.09119928,
+        "sma200": 397.6549997499998,
+        "rsi14": 54.796598139356156,
+        "bollinger_bands": {
+          "upper": 375.2532394315568,
+          "middle": 358.6435,
+          "lower": 342.03376056844326
+        },
+        "volatility": 0.483665288301823
       },
       "fundamental_context": {
+        "market_cap": 1414253904000,
+        "forward_pe": 149.25,
+        "trailing_pe": 334.65,
+        "peg_ratio": 4.263,
+        "price_to_sales": 13.65,
+        "price_to_book": 16.21,
         "revenue": 50623000000,
-        "netIncome": 1591000000,
-        "profitMargin": 0.0314,
-        "totalCash": 15219000000,
-        "totalDebt": 7721000000
+        "net_income": 1591000000,
+        "profit_margin": 0.0367,
+        "operating_margin": 0.0141,
+        "return_on_equity": 0.0467
       },
       "model_context": {
         "xgboost": {
@@ -128,213 +131,217 @@
         "model_disagreements": []
       },
       "news_market_interaction": {
-        "sentiment": -0.5,
-        "impact": 0.5
+        "interaction": "neutral"
       },
       "forecast": {
         "day_1": {
-          "date": "2026-09-07",
-          "direction": "bearish",
+          "date": "2026-09-18",
+          "direction": "neutral",
           "probabilities": {
-            "bull_case": 0.2,
-            "neutral_case": 0.3,
-            "bear_case": 0.5
+            "bull_case": 0.45,
+            "neutral_case": 0.45,
+            "bear_case": 0.1
           },
-          "expected_price": 340,
-          "expected_return_percent": -4,
+          "expected_price": 369.23,
+          "expected_return_percent": 1.03,
           "scenarios": {
             "bull": {
-              "target": 360,
+              "target": 373.15,
               "drivers": [
-                "Short covering",
-                "Technical rebound"
+                "increased demand for electric vehicles"
               ],
               "evidence_ids": [
-                "30fc1b7cf73b010e46a9b0bbeb5ef03585ac43736df9cb3b571d1573d9207a28"
+                "7af68db0ee74d96e9136aaa60d73aa110cb5d6984259e2573d026aa716da98c1"
               ]
             },
             "base": {
-              "target": 340,
+              "target": 369.23,
               "drivers": [
-                "Continued selling pressure",
-                "Regulatory scrutiny"
+                "stable market conditions"
               ],
-              "evidence_ids": [
-                "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471"
-              ]
+              "evidence_ids": []
             },
             "bear": {
-              "target": 320,
+              "target": 364.31,
               "drivers": [
-                "Further decline in investor sentiment",
-                "Increased competition"
+                "regulatory risks"
               ],
               "evidence_ids": [
-                "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
+                "34a1bd9f51d82fb69744fb949bd3ab394676878f2cf9efb1d60263ec1de62433"
               ]
             }
           },
           "key_drivers": [
-            "Regulatory scrutiny",
-            "Investor sentiment"
+            "market sentiment",
+            "regulatory environment"
           ],
           "risk_flags": [
-            "High volatility",
-            "Regulatory risks"
+            "regulatory risks",
+            "market volatility"
           ],
           "confidence": 0.6,
           "evidence_ids": [
-            "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471",
-            "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
+            "7af68db0ee74d96e9136aaa60d73aa110cb5d6984259e2573d026aa716da98c1",
+            "34a1bd9f51d82fb69744fb949bd3ab394676878f2cf9efb1d60263ec1de62433"
           ]
         },
         "day_2": {
-          "date": "2026-09-08",
-          "direction": "bearish",
+          "date": "2026-09-21",
+          "direction": "neutral",
           "probabilities": {
-            "bull_case": 0.2,
-            "neutral_case": 0.3,
-            "bear_case": 0.5
+            "bull_case": 0.4,
+            "neutral_case": 0.5,
+            "bear_case": 0.1
           },
-          "expected_price": 335,
-          "expected_return_percent": -5.5,
+          "expected_price": 370.51,
+          "expected_return_percent": 1.19,
           "scenarios": {
             "bull": {
-              "target": 355,
+              "target": 375.29,
               "drivers": [
-                "Short covering",
-                "Technical rebound"
+                "expansion into new markets"
               ],
               "evidence_ids": [
-                "30fc1b7cf73b010e46a9b0bbeb5ef03585ac43736df9cb3b571d1573d9207a28"
+                "5ca507c63e31bf3d97f51ce8e342c5a0858ef28afd1189de645a4d5ff3930061"
               ]
             },
             "base": {
-              "target": 335,
+              "target": 370.51,
               "drivers": [
-                "Continued selling pressure",
-                "Regulatory scrutiny"
+                "stable market conditions"
               ],
-              "evidence_ids": [
-                "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471"
-              ]
+              "evidence_ids": []
             },
             "bear": {
-              "target": 315,
+              "target": 365.73,
               "drivers": [
-                "Further decline in investor sentiment",
-                "Increased competition"
+                "increased competition"
               ],
-              "evidence_ids": [
-                "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
-              ]
+              "evidence_ids": []
             }
           },
           "key_drivers": [
-            "Regulatory scrutiny",
-            "Investor sentiment"
+            "market sentiment",
+            "competitive landscape"
           ],
           "risk_flags": [
-            "High volatility",
-            "Regulatory risks"
+            "regulatory risks",
+            "market volatility"
           ],
           "confidence": 0.55,
           "evidence_ids": [
-            "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471",
-            "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
+            "5ca507c63e31bf3d97f51ce8e342c5a0858ef28afd1189de645a4d5ff3930061"
           ]
         },
         "day_3": {
-          "date": "2026-09-09",
-          "direction": "bearish",
+          "date": "2026-09-22",
+          "direction": "neutral",
           "probabilities": {
-            "bull_case": 0.2,
-            "neutral_case": 0.3,
-            "bear_case": 0.5
+            "bull_case": 0.4,
+            "neutral_case": 0.5,
+            "bear_case": 0.1
           },
-          "expected_price": 330,
-          "expected_return_percent": -7,
+          "expected_price": 371.79,
+          "expected_return_percent": 1.53,
           "scenarios": {
             "bull": {
-              "target": 350,
+              "target": 376.43,
               "drivers": [
-                "Short covering",
-                "Technical rebound"
+                "increased demand for electric vehicles"
               ],
               "evidence_ids": [
-                "30fc1b7cf73b010e46a9b0bbeb5ef03585ac43736df9cb3b571d1573d9207a28"
+                "7af68db0ee74d96e9136aaa60d73aa110cb5d6984259e2573d026aa716da98c1"
               ]
             },
             "base": {
-              "target": 330,
+              "target": 371.79,
               "drivers": [
-                "Continued selling pressure",
-                "Regulatory scrutiny"
+                "stable market conditions"
               ],
-              "evidence_ids": [
-                "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471"
-              ]
+              "evidence_ids": []
             },
             "bear": {
-              "target": 310,
+              "target": 366.95,
               "drivers": [
-                "Further decline in investor sentiment",
-                "Increased competition"
+                "regulatory risks"
               ],
               "evidence_ids": [
-                "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
+                "34a1bd9f51d82fb69744fb949bd3ab394676878f2cf9efb1d60263ec1de62433"
               ]
             }
           },
           "key_drivers": [
-            "Regulatory scrutiny",
-            "Investor sentiment"
+            "market sentiment",
+            "regulatory environment"
           ],
           "risk_flags": [
-            "High volatility",
-            "Regulatory risks"
+            "regulatory risks",
+            "market volatility"
           ],
-          "confidence": 0.5,
+          "confidence": 0.55,
           "evidence_ids": [
-            "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471",
-            "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3"
+            "7af68db0ee74d96e9136aaa60d73aa110cb5d6984259e2573d026aa716da98c1",
+            "34a1bd9f51d82fb69744fb949bd3ab394676878f2cf9efb1d60263ec1de62433"
           ]
         }
       },
       "overall_assessment": {
-        "summary": "Tesla's stock is expected to decline due to regulatory scrutiny and negative investor sentiment."
+        "market_sentiment": "neutral",
+        "regulatory_environment": "stable"
       },
       "evidence": [
         {
-          "evidence_id": "a6afce134b99b5d7bbd981541425ab7d07e7e2676be4f1adb72ca4d754cf0471",
-          "event_cluster_id": "2e848d0d8786720d",
-          "date": "2026-09-04",
-          "publisher": "CNBC",
-          "title": "Tesla's stock drops 6% as Cybercab update 'underwhelms' Wall Street - CNBC"
+          "evidence_id": "7af68db0ee74d96e9136aaa60d73aa110cb5d6984259e2573d026aa716da98c1",
+          "event_cluster_id": "09cabf3be3eb4281",
+          "date": "2026-09-17",
+          "publisher": "Moomoo",
+          "title": "U.S. Stock Market Movement | Tesla (TSLA.US) Rises Over 4% as Optimus Robot Secures 5,000-Unit Order - Moomoo",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
         },
         {
-          "evidence_id": "e0ef7e9637d84809094dbaad4bf1390b35de82a893a2f4e45730096bd842a1e3",
-          "event_cluster_id": "f5153abd57c84956",
-          "date": "2026-09-04",
-          "publisher": "moomoo.com",
-          "title": "U.S. Stock Market Moves | Tesla (TSLA.US) Drops 5% as Cybercab's Steering Wheel-Free Design Triggers Regulatory Scrutiny - moomoo.com"
+          "evidence_id": "34a1bd9f51d82fb69744fb949bd3ab394676878f2cf9efb1d60263ec1de62433",
+          "event_cluster_id": "76508152d3c5644e",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Tesla (TSLA)’s Driverless Cybercab Draws a Federal Safety Probe Right Out of the Gate - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "5ca507c63e31bf3d97f51ce8e342c5a0858ef28afd1189de645a4d5ff3930061",
+          "event_cluster_id": "fcddf146afa90df2",
+          "date": "2026-09-16",
+          "publisher": "Barchart.com",
+          "title": "Tesla Is Expanding Into Vietnam to Capture Growing EV Demand. What This Actually Means for TSLA Stock. - Barchart.com",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
         }
       ]
     }
   },
   "forecast_metadata": {
-    "reference_price": 354.079987,
-    "reference_date": "2026-09-04",
+    "reference_price": 366.20001,
+    "reference_date": "2026-09-17",
     "forecast_horizon": "3_trading_days",
-    "news_evidence_count": 2,
-    "forecast_generated_at": "2026-09-06T17:05:22.013Z",
+    "news_evidence_count": 3,
+    "forecast_generated_at": "2026-09-18T06:47:51.781Z",
     "llm_model": "meta-llama/llama-3.3-70b-instruct",
     "validation_status": "passed"
   },
   "pipelineStatus": {
     "market": {
       "status": "ready",
-      "featureCount": 14
+      "featureCount": 24
     },
     "ohlcv": {
       "status": "ready",
@@ -346,7 +353,7 @@
     },
     "news": {
       "status": "ready",
-      "recordCount": 93
+      "recordCount": 97
     },
     "forecast": {
       "status": "ready"
@@ -354,12 +361,12 @@
     "llm": {
       "status": "ready",
       "metadata": {
-        "durationMs": 334758,
-        "inputTokens": 3563,
-        "outputTokens": 1534,
+        "durationMs": 17400,
+        "inputTokens": 3646,
+        "outputTokens": 1545,
         "model": "meta-llama/llama-3.3-70b-instruct"
       }
     }
   },
-  "generatedAt": "2026-09-06T17:05:22.013Z"
+  "generatedAt": "2026-09-18T06:47:51.781Z"
 }

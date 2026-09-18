@@ -1,0 +1,496 @@
+{
+  "success": true,
+  "symbol": "GOOGL",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 100,
+  "final_article_count": 100,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 348.67999,
+      "high": 349.5,
+      "low": 343.89001,
+      "previousClose": 342.87,
+      "change": 4.45999,
+      "changePercent": 1.30078,
+      "volume": 19203100,
+      "averageVolume": 24421550,
+      "marketCap": 4193277706000,
+      "forwardPE": 22.42,
+      "trailingPE": 17.3,
+      "pegRatio": 1.233,
+      "priceToSales": 9.4,
+      "priceToBook": 6.78,
+      "revenue": 229692000000,
+      "netIncome": 174771000000,
+      "profitMargin": 0.548,
+      "operatingMargin": 0.34,
+      "returnOnEquity": 0.487,
+      "totalCash": 55911000000,
+      "totalDebt": 49085000000,
+      "debtToEquity": null,
+      "sector": "COMMUNICATION SERVICES",
+      "industry": "INTERNET CONTENT & INFORMATION"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 347.32999,
+    "sma20": 341.34299985,
+    "sma50": 345.76419826,
+    "sma200": 337.32264912000005,
+    "ema9": 342.4832294499818,
+    "ema21": 342.52486037939696,
+    "rsi14": 55.021040112367885,
+    "macd": {
+      "macdLine": -0.9859242712412879,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 351.4718116557295,
+      "middle": 341.34299985,
+      "lower": 331.21418804427054
+    },
+    "atr14": 7.932858285714275,
+    "volatility": 0.23011959368696516,
+    "momentum": 0.002135058714908204,
+    "volumeRatio": 0.801463101816753
+  },
+  "numerical_evidence": {
+    "news_volume": 100,
+    "current_price": 347.32999,
+    "current_volatility": 0.23011959368696516,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.801463101816753
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "GOOGL",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": 4.45999,
+        "daily_change_percent": 1.30078,
+        "volume": 19203100,
+        "volume_vs_average": 0.7863178217598801
+      },
+      "technical_context": {
+        "sma20": 341.34299985,
+        "sma50": 345.76419826,
+        "sma200": 337.32264912000005,
+        "rsi14": 55.021040112367885,
+        "bollinger_bands": {
+          "upper": 351.4718116557295,
+          "middle": 341.34299985,
+          "lower": 331.21418804427054
+        },
+        "volatility": 0.23011959368696516
+      },
+      "fundamental_context": {
+        "market_cap": 4193277706000,
+        "forward_pe": 22.42,
+        "trailing_pe": 17.3,
+        "peg_ratio": 1.233,
+        "price_to_sales": 9.4,
+        "price_to_book": 6.78,
+        "revenue": 229692000000,
+        "net_income": 174771000000,
+        "profit_margin": 0.548,
+        "operating_margin": 0.34,
+        "return_on_equity": 0.487
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.45,
+            "bear_case": 0.1
+          },
+          "expected_price": 348.5,
+          "expected_return_percent": 0.33,
+          "scenarios": {
+            "bull": {
+              "target": 352,
+              "drivers": [
+                "increased trading volume",
+                "positive market sentiment"
+              ],
+              "evidence_ids": [
+                "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+                "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf"
+              ]
+            },
+            "base": {
+              "target": 347.5,
+              "drivers": [
+                "stable market conditions",
+                "neutral news sentiment"
+              ],
+              "evidence_ids": [
+                "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+                "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5"
+              ]
+            },
+            "bear": {
+              "target": 345,
+              "drivers": [
+                "decreased trading volume",
+                "negative market sentiment"
+              ],
+              "evidence_ids": [
+                "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+                "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "trading volume"
+          ],
+          "risk_flags": [
+            "increased volatility",
+            "negative news sentiment"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+            "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf",
+            "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+            "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5",
+            "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+            "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.5,
+            "bear_case": 0.1
+          },
+          "expected_price": 349,
+          "expected_return_percent": 0.2,
+          "scenarios": {
+            "bull": {
+              "target": 353,
+              "drivers": [
+                "increased trading volume",
+                "positive market sentiment"
+              ],
+              "evidence_ids": [
+                "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+                "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf"
+              ]
+            },
+            "base": {
+              "target": 348.5,
+              "drivers": [
+                "stable market conditions",
+                "neutral news sentiment"
+              ],
+              "evidence_ids": [
+                "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+                "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5"
+              ]
+            },
+            "bear": {
+              "target": 346,
+              "drivers": [
+                "decreased trading volume",
+                "negative market sentiment"
+              ],
+              "evidence_ids": [
+                "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+                "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "trading volume"
+          ],
+          "risk_flags": [
+            "increased volatility",
+            "negative news sentiment"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+            "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf",
+            "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+            "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5",
+            "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+            "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.55,
+            "bear_case": 0.1
+          },
+          "expected_price": 349.5,
+          "expected_return_percent": 0.1,
+          "scenarios": {
+            "bull": {
+              "target": 354,
+              "drivers": [
+                "increased trading volume",
+                "positive market sentiment"
+              ],
+              "evidence_ids": [
+                "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+                "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf"
+              ]
+            },
+            "base": {
+              "target": 349,
+              "drivers": [
+                "stable market conditions",
+                "neutral news sentiment"
+              ],
+              "evidence_ids": [
+                "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+                "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5"
+              ]
+            },
+            "bear": {
+              "target": 347,
+              "drivers": [
+                "decreased trading volume",
+                "negative market sentiment"
+              ],
+              "evidence_ids": [
+                "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+                "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+              ]
+            }
+          },
+          "key_drivers": [
+            "market sentiment",
+            "trading volume"
+          ],
+          "risk_flags": [
+            "increased volatility",
+            "negative news sentiment"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": [
+            "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+            "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf",
+            "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+            "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5",
+            "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+            "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "market_sentiment": "neutral",
+        "news_sentiment": "neutral"
+      },
+      "evidence": [
+        {
+          "evidence_id": "49efde7492fb8c03586ff2430c43496c11e85b190009a655b5798dd07cc1ed8e",
+          "event_cluster_id": "503c479cbf61bb50",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Alphabet (GOOGL) Rises Higher Than Market: Key Facts - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "ab9ba42199be2d3f185b2bdcfb595b9f93ca701ac0bfffee73d19fcca02d2615",
+          "event_cluster_id": "3cc4212873ab23e5",
+          "date": "2026-09-17",
+          "publisher": "simplywall.st",
+          "title": "Alphabet (GOOGL) Starts Las Vegas Robotaxis And Targets Tokyo By 2027 - simplywall.st",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "67473cf84e22672fa434063f6c0d2ba4a49eb9ee4dd0f636185693d79d085510",
+          "event_cluster_id": "f8934b376643d8e7",
+          "date": "2026-09-17",
+          "publisher": "The Globe and Mail",
+          "title": "GOOGL Down 7% in the Past 3 Months: Buy, Sell or Hold the Stock? - The Globe and Mail",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "7ecb7c6715768cb5c4bcfad63da78d6d587a7180a73baae0484a72c022a9f9fa",
+          "event_cluster_id": "07c3058b400404fa",
+          "date": "2026-09-17",
+          "publisher": "Trefis",
+          "title": "Is GOOGL Stock Amplifying A Risk You Already Own? - Trefis",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "66ad9f2215c381eebc92d275336906019e953552760e67999154003e814428cf",
+          "event_cluster_id": "40e40254fecfcd66",
+          "date": "2026-09-17",
+          "publisher": "Traders Union",
+          "title": "Alphabet stock price forecast: $352.19 resistance level as GOOGL trades sideways - Traders Union",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "2419a49be9a89ab5d53d43ab84b3121b5eec64bd4297ebfd0631635114a22dc5",
+          "event_cluster_id": "cc41b9f9cb0b023d",
+          "date": "2026-09-17",
+          "publisher": "techgraph.co",
+          "title": "GOOGL: Alphabet - Stock Price, Quote and News | NASDAQ - techgraph.co",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "924472415e07c34961dd1d903284560176d9b54b8458d53d528b790af7e63e9a",
+          "event_cluster_id": "76ef828d2762d24c",
+          "date": "2026-09-16",
+          "publisher": "fr.tradingview.com",
+          "title": "GOOGL, BX Stock In Focus — Banking Consortium Reportedly Lines Up $22B AI Chip Financing For Blackstone-Alphabet Venture - fr.tradingview.com",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "122d93ad9afdfbffb98b0f72b8e46c8b3f4f814ead6d561bcae9f51e53428d14",
+          "event_cluster_id": "28d463ea2b031e2f",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "GOOGL, BX Stock In Focus — Banking Consortium Reportedly Lines Up $22B AI Chip Financing For Blackstone-Alphabet Venture - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "b985be962ff1d59a2f8ba71cb820179d8788f1255f9503b9ae6a7a53f22dabe0",
+          "event_cluster_id": "38f718902f793784",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "GOOGL, DeepMind Launch Institute To Examine Artificial General Intelligence, Says Report — Why Its Leaders Say AI Safety Can’t Be Country-Specific - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "029a22718ed1be706f0a066c8429ba6cc6ce2d39d5841660f9df476146bad79b",
+          "event_cluster_id": "5cb9fae71ccc7b18",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "Alphabet (GOOGL) Secures Carbon Credit Deal With Google, Is It Still Overvalued? - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 347.32999,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 10,
+    "forecast_generated_at": "2026-09-18T06:46:59.471Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 100
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 41505,
+        "inputTokens": 3689,
+        "outputTokens": 2806,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:46:59.471Z"
+}

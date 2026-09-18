@@ -1,0 +1,385 @@
+{
+  "success": true,
+  "symbol": "NVDA",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 99,
+  "final_article_count": 99,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 218.38,
+      "high": 219.91,
+      "low": 217.14999,
+      "previousClose": 213.89999,
+      "change": 5.44,
+      "changePercent": 2.54325,
+      "volume": 93960500,
+      "averageVolume": 108163420,
+      "marketCap": 5165043155000,
+      "forwardPE": 23.42,
+      "trailingPE": 26.8,
+      "pegRatio": 0.451,
+      "priceToSales": 17.05,
+      "priceToBook": 22.37,
+      "revenue": 177837000000,
+      "netIncome": 118010000000,
+      "profitMargin": 0.637,
+      "operatingMargin": 0.662,
+      "returnOnEquity": 1.172,
+      "totalCash": 22443000000,
+      "totalDebt": 33366000000,
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "SEMICONDUCTORS"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 219.34,
+    "sma20": 218.60750015,
+    "sma50": 213.88279947000007,
+    "sma200": 198.16639995250006,
+    "ema9": 217.63383147151782,
+    "ema21": 218.03992972334316,
+    "rsi14": 42.512995671748946,
+    "macd": {
+      "macdLine": 0.49095328357731205,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 231.21356895875562,
+      "middle": 218.60750015,
+      "lower": 206.00143134124437
+    },
+    "atr14": 6.490709285714282,
+    "volatility": 0.4517430598812516,
+    "momentum": 0.008227993564697734,
+    "volumeRatio": 0.7239016395791809
+  },
+  "numerical_evidence": {
+    "news_volume": 99,
+    "current_price": 219.34,
+    "current_volatility": 0.4517430598812516,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.7239016395791809
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "NVDA",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": 5.44,
+        "daily_change_percent": 2.54325,
+        "volume": 93960500,
+        "volume_vs_average": 0.8686901727034888
+      },
+      "technical_context": {
+        "sma20": 218.60750015,
+        "sma50": 213.88279947000007,
+        "sma200": 198.16639995250006,
+        "rsi14": 42.512995671748946,
+        "bollingerBands": {
+          "upper": 231.21356895875562,
+          "middle": 218.60750015,
+          "lower": 206.00143134124437
+        },
+        "volatility": 0.4517430598812516
+      },
+      "fundamental_context": {
+        "marketCap": 5165043155000,
+        "forwardPE": 23.42,
+        "trailingPE": 26.8,
+        "pegRatio": 0.451,
+        "priceToSales": 17.05,
+        "priceToBook": 22.37,
+        "profitMargin": 0.637,
+        "operatingMargin": 0.662,
+        "returnOnEquity": 1.172
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.55,
+            "neutral_case": 0.3,
+            "bear_case": 0.15
+          },
+          "expected_price": 223.19,
+          "expected_return_percent": 1.75,
+          "scenarios": {
+            "bull": {
+              "target": 226.12,
+              "drivers": [
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year"
+              ],
+              "evidence_ids": [
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36"
+              ]
+            },
+            "base": {
+              "target": 221.45,
+              "drivers": [
+                "Current market trends",
+                "Technical indicators"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 218.51,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Current market trends"
+          ],
+          "risk_flags": [
+            "Potential competition from Huawei's AI chips"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.6,
+            "neutral_case": 0.25,
+            "bear_case": 0.15
+          },
+          "expected_price": 225.51,
+          "expected_return_percent": 2.87,
+          "scenarios": {
+            "bull": {
+              "target": 229.35,
+              "drivers": [
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year",
+                "Trump-Xi dinner"
+              ],
+              "evidence_ids": [
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+                "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845"
+              ]
+            },
+            "base": {
+              "target": 223.59,
+              "drivers": [
+                "Current market trends",
+                "Technical indicators"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 220.29,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Trump-Xi dinner"
+          ],
+          "risk_flags": [
+            "Potential competition from Huawei's AI chips"
+          ],
+          "confidence": 0.85,
+          "evidence_ids": [
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.65,
+            "neutral_case": 0.2,
+            "bear_case": 0.15
+          },
+          "expected_price": 227.83,
+          "expected_return_percent": 4.01,
+          "scenarios": {
+            "bull": {
+              "target": 232.19,
+              "drivers": [
+                "Expanding into Neoclouds",
+                "Chip sales expected to double next year",
+                "Trump-Xi dinner",
+                "Nvidia's strong financials"
+              ],
+              "evidence_ids": [
+                "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+                "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+                "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845"
+              ]
+            },
+            "base": {
+              "target": 225.91,
+              "drivers": [
+                "Current market trends",
+                "Technical indicators"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 222.41,
+              "drivers": [
+                "Potential competition from Huawei's AI chips"
+              ],
+              "evidence_ids": [
+                "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Expanding into Neoclouds",
+            "Chip sales expected to double next year",
+            "Trump-Xi dinner",
+            "Nvidia's strong financials"
+          ],
+          "risk_flags": [
+            "Potential competition from Huawei's AI chips"
+          ],
+          "confidence": 0.9,
+          "evidence_ids": [
+            "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+            "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+            "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+            "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "Nvidia's stock is expected to rise in the next three days due to its expanding presence in Neoclouds, expected doubling of chip sales, and strong financials."
+      },
+      "evidence": [
+        {
+          "evidence_id": "36e79332e4db05f5a9edd7162ae9af94c2ea15f560c3d83558de8599beae0370",
+          "event_cluster_id": "085d196c0b09e9e4",
+          "date": "2026-09-17",
+          "publisher": "simplywall.st",
+          "title": "Nvidia (NVDA) Expands Into Neoclouds And Takes On A Bank Of AI Role - simplywall.st"
+        },
+        {
+          "evidence_id": "244b52b569440ad7ec39cc83e3e95fbdc13d15db546743b2bbf547130181ac36",
+          "event_cluster_id": "887ded63b447f1ea",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "NVDA Stock Gains 2% — Jensen Huang Expects Chip Sales To Double Next Year - TradingView"
+        },
+        {
+          "evidence_id": "900d983a7f2107fc1ea1f6f1adbf6f6cdaa3dbfda38e21e754a1b1d6b822e845",
+          "event_cluster_id": "b14c28cfbb1d64c3",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "Trump-Xi Dinner Next Week Brings AI Titans To The Table — OpenAI, NVDA, and QCOM CEOs To Attend, Says Report - TradingView"
+        },
+        {
+          "evidence_id": "a2c9c0929d03cdf7734ea0503041a12ae6e08e867dff45db49a552126535cb95",
+          "event_cluster_id": "d9f55efaec5d8b59",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "NVDA Stock In Focus As Huawei Announces 2 Advanced AI Chips For 2027 - TradingView"
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 219.34,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-09-18T06:06:58.329Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 62930,
+        "inputTokens": 3649,
+        "outputTokens": 1874,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:06:58.329Z"
+}

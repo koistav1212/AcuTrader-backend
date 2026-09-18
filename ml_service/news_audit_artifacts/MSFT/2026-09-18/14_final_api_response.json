@@ -1,0 +1,383 @@
+{
+  "success": true,
+  "symbol": "MSFT",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 100,
+  "final_article_count": 100,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 497.79999,
+      "high": 501.47,
+      "low": 493.17001,
+      "previousClose": 490.29999,
+      "change": 7.45001,
+      "changePercent": 1.51948,
+      "volume": 17819200,
+      "averageVolume": 17992490,
+      "marketCap": 3640745001000,
+      "forwardPE": 25.06,
+      "trailingPE": 27.7,
+      "pegRatio": 1.614,
+      "priceToSales": 10.97,
+      "priceToBook": 8.34,
+      "revenue": 36148000000,
+      "netIncome": 133749000000,
+      "profitMargin": 0.403,
+      "operatingMargin": 0.451,
+      "returnOnEquity": 0.34,
+      "totalCash": 20935000000,
+      "totalDebt": 40294000000,
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "SOFTWARE - INFRASTRUCTURE"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 497.75,
+    "sma20": 496.87850035,
+    "sma50": 462.49220010000005,
+    "sma200": 431.56794962,
+    "ema9": 496.73007581865215,
+    "ema21": 492.58909139754354,
+    "rsi14": 46.08127395020409,
+    "macd": {
+      "macdLine": 7.635101384471227,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 513.4859701273197,
+      "middle": 496.87850035,
+      "lower": 480.2710305726804
+    },
+    "atr14": 10.247149214285733,
+    "volatility": 0.21385108113638537,
+    "momentum": -0.030728543762085364,
+    "volumeRatio": 0.8877348592563218
+  },
+  "numerical_evidence": {
+    "news_volume": 100,
+    "current_price": 497.75,
+    "current_volatility": 0.21385108113638537,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.8877348592563218
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "MSFT",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": [
+          "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365",
+          "Nokia Shares Jump as Microsoft Partnership Expands Data Offering",
+          "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+        ]
+      },
+      "market_context": {
+        "daily_change": 7.45001,
+        "daily_change_percent": 1.51948,
+        "volume": 17819200,
+        "volume_vs_average": 0.9903687594101761
+      },
+      "technical_context": {
+        "sma20": 496.87850035,
+        "sma50": 462.49220010000005,
+        "sma200": 431.56794962,
+        "rsi14": 46.08127395020409,
+        "bollinger_bands": {
+          "upper": 513.4859701273197,
+          "middle": 496.87850035,
+          "lower": 480.2710305726804
+        },
+        "volatility": 0.21385108113638537
+      },
+      "fundamental_context": {
+        "market_cap": 3640745001000,
+        "forward_pe": 25.06,
+        "trailing_pe": 27.7,
+        "peg_ratio": 1.614,
+        "price_to_sales": 10.97,
+        "price_to_book": 8.34,
+        "profit_margin": 0.403,
+        "operating_margin": 0.451,
+        "return_on_equity": 0.34
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.45,
+            "bear_case": 0.1
+          },
+          "expected_price": 500,
+          "expected_return_percent": 0.43,
+          "scenarios": {
+            "bull": {
+              "target": 505,
+              "drivers": [
+                "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365"
+              ],
+              "evidence_ids": [
+                "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05"
+              ]
+            },
+            "base": {
+              "target": 500,
+              "drivers": [
+                "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+              ],
+              "evidence_ids": [
+                "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726"
+              ]
+            },
+            "bear": {
+              "target": 495,
+              "drivers": [
+                "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+              ],
+              "evidence_ids": [
+                "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365",
+            "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+          ],
+          "risk_flags": [
+            "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05",
+            "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726",
+            "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.5,
+            "bear_case": 0.1
+          },
+          "expected_price": 502,
+          "expected_return_percent": 0.86,
+          "scenarios": {
+            "bull": {
+              "target": 508,
+              "drivers": [
+                "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365"
+              ],
+              "evidence_ids": [
+                "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05"
+              ]
+            },
+            "base": {
+              "target": 502,
+              "drivers": [
+                "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+              ],
+              "evidence_ids": [
+                "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726"
+              ]
+            },
+            "bear": {
+              "target": 498,
+              "drivers": [
+                "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+              ],
+              "evidence_ids": [
+                "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365",
+            "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+          ],
+          "risk_flags": [
+            "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05",
+            "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726",
+            "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.55,
+            "bear_case": 0.1
+          },
+          "expected_price": 503,
+          "expected_return_percent": 1.05,
+          "scenarios": {
+            "bull": {
+              "target": 510,
+              "drivers": [
+                "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365"
+              ],
+              "evidence_ids": [
+                "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05"
+              ]
+            },
+            "base": {
+              "target": 503,
+              "drivers": [
+                "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+              ],
+              "evidence_ids": [
+                "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726"
+              ]
+            },
+            "bear": {
+              "target": 500,
+              "drivers": [
+                "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+              ],
+              "evidence_ids": [
+                "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365",
+            "Nokia Shares Jump as Microsoft Partnership Expands Data Offering"
+          ],
+          "risk_flags": [
+            "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": [
+            "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05",
+            "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726",
+            "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "The stock is expected to remain neutral with a slight bullish bias due to the recent partnership with Nokia and the introduction of governed scientific research into Copilot and Microsoft 365."
+      },
+      "evidence": [
+        {
+          "evidence_id": "a6d8e68205662689506220039b4e68c66bff47af59f2d5687194e860075d0f05",
+          "event_cluster_id": "b4f413702036ade6",
+          "date": "2026-09-17",
+          "publisher": "simplywall.st",
+          "title": "Microsoft (MSFT) Brings Governed Scientific Research Into Copilot And Microsoft 365 - simplywall.st",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "953cde7a33fd5518af8f67f7b5cc7c0349bd38607c0c8b4aad9975d5e7033726",
+          "event_cluster_id": "d573c15f3683b2d2",
+          "date": "2026-09-17",
+          "publisher": "wsj.com",
+          "title": "Nokia Shares Jump as Microsoft Partnership Expands Data Offering - wsj.com",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        },
+        {
+          "evidence_id": "b8dca27c942efd33c1f32698a300555ac25b0ac17bd013b35cd00c12fc8dcc37",
+          "event_cluster_id": "9f46557983aa09ce",
+          "date": "2026-09-16",
+          "publisher": "Yahoo Finance",
+          "title": "Microsoft (MSFT) Could Be 18% Overvalued On Its Dividend Increase - Yahoo Finance",
+          "summary": "",
+          "relevance": 0,
+          "materiality": 0,
+          "sentiment": 0,
+          "impact": 0
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 497.75,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 3,
+    "forecast_generated_at": "2026-09-18T06:43:13.121Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 100
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 22191,
+        "inputTokens": 3622,
+        "outputTokens": 1946,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:43:13.121Z"
+}

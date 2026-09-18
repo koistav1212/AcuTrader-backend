@@ -1,0 +1,342 @@
+{
+  "success": true,
+  "symbol": "NFLX",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 99,
+  "final_article_count": 99,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 76.91,
+      "high": 76.96,
+      "low": 75.3,
+      "previousClose": 76.41,
+      "change": -1.10001,
+      "changePercent": -1.43961,
+      "volume": 28090300,
+      "averageVolume": 27556740,
+      "marketCap": 318166630000,
+      "forwardPE": 20.41,
+      "trailingPE": 24.49,
+      "pegRatio": 1.44,
+      "priceToSales": 6.58,
+      "priceToBook": 10.76,
+      "revenue": 24809695000,
+      "netIncome": 8684205000,
+      "profitMargin": 0.282,
+      "operatingMargin": 0.334,
+      "returnOnEquity": 0.495,
+      "totalCash": 9099232000,
+      "totalDebt": 20535734000,
+      "debtToEquity": null,
+      "sector": "COMMUNICATION SERVICES",
+      "industry": "ENTERTAINMENT"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 75.31,
+    "sma20": 79.33250030000002,
+    "sma50": 75.79079998,
+    "sma200": 85.66844987999998,
+    "ema9": 77.53682934250094,
+    "ema21": 77.99357775382245,
+    "rsi14": 39.084335245173044,
+    "macd": {
+      "macdLine": -0.04821174831913311,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 84.00237356016493,
+      "middle": 79.33250030000002,
+      "lower": 74.66262703983512
+    },
+    "atr14": 2.2257139999999973,
+    "volatility": 0.33488607341467685,
+    "momentum": -0.07843857072931959,
+    "volumeRatio": 1.0597465840608875
+  },
+  "numerical_evidence": {
+    "news_volume": 99,
+    "current_price": 75.31,
+    "current_volatility": 0.33488607341467685,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 1.0597465840608875
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "NFLX",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -1.10001,
+        "daily_change_percent": -1.43961,
+        "volume": 28090300,
+        "volume_vs_average": 1.0193622322524363
+      },
+      "technical_context": {
+        "sma20": 79.33250030000002,
+        "sma50": 75.79079998,
+        "sma200": 85.66844987999998,
+        "rsi14": 39.084335245173044,
+        "bollinger_bands": {
+          "upper": 84.00237356016493,
+          "middle": 79.33250030000002,
+          "lower": 74.66262703983512
+        },
+        "volatility": 0.33488607341467685
+      },
+      "fundamental_context": {
+        "market_cap": 318166630000,
+        "forward_pe": 20.41,
+        "trailing_pe": 24.49,
+        "peg_ratio": 1.44,
+        "price_to_sales": 6.58,
+        "price_to_book": 10.76,
+        "revenue": 24809695000,
+        "net_income": 8684205000,
+        "profit_margin": 0.282,
+        "operating_margin": 0.334,
+        "return_on_equity": 0.495
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0,
+        "impact": 0
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.55,
+            "bear_case": 0
+          },
+          "expected_price": 75.31,
+          "expected_return_percent": 0,
+          "scenarios": {
+            "bull": {
+              "target": 77,
+              "drivers": [
+                "potential increase in streaming demand"
+              ],
+              "evidence_ids": [
+                "d10e07c75d20ffbabb9c39fa0a8dd2237499c4b73f0b671661b33d3677861161"
+              ]
+            },
+            "base": {
+              "target": 75.31,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 73.62,
+              "drivers": [
+                "potential decrease in subscriber growth"
+              ],
+              "evidence_ids": [
+                "9385758f97cc6b494055803041363b595c0ada90a6804eb3e454130bb3ac3e75"
+              ]
+            }
+          },
+          "key_drivers": [
+            "streaming demand",
+            "market conditions"
+          ],
+          "risk_flags": [
+            "subscriber growth"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "d10e07c75d20ffbabb9c39fa0a8dd2237499c4b73f0b671661b33d3677861161",
+            "9385758f97cc6b494055803041363b595c0ada90a6804eb3e454130bb3ac3e75"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.6,
+            "bear_case": 0
+          },
+          "expected_price": 75.31,
+          "expected_return_percent": 0,
+          "scenarios": {
+            "bull": {
+              "target": 77.5,
+              "drivers": [
+                "potential increase in advertising revenue"
+              ],
+              "evidence_ids": [
+                "e506de7634f0265518c31cdcfaf2482e4429f9770b17b342d62fd1ae9ca53417"
+              ]
+            },
+            "base": {
+              "target": 75.31,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 73,
+              "drivers": [
+                "potential decrease in international growth"
+              ],
+              "evidence_ids": [
+                "370af98b57dd41bb0ece5eabd39c9237d8ec201792f02cb5b8ed39d9ea41c402"
+              ]
+            }
+          },
+          "key_drivers": [
+            "advertising revenue",
+            "international growth"
+          ],
+          "risk_flags": [
+            "market volatility"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "e506de7634f0265518c31cdcfaf2482e4429f9770b17b342d62fd1ae9ca53417",
+            "370af98b57dd41bb0ece5eabd39c9237d8ec201792f02cb5b8ed39d9ea41c402"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.65,
+            "bear_case": 0
+          },
+          "expected_price": 75.31,
+          "expected_return_percent": 0,
+          "scenarios": {
+            "bull": {
+              "target": 78,
+              "drivers": [
+                "potential increase in original content production"
+              ],
+              "evidence_ids": [
+                "aba75160a6f678c77939ffd530d4a25f7b24b530b79d61a5fb94655e7c5b1d65"
+              ]
+            },
+            "base": {
+              "target": 75.31,
+              "drivers": [
+                "stable market conditions"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 72.5,
+              "drivers": [
+                "potential decrease in subscriber retention"
+              ],
+              "evidence_ids": [
+                "97888e9a9b2d25497b2eefbe9b42d2eea97f2ed649b70deec2d1f46fc834af36"
+              ]
+            }
+          },
+          "key_drivers": [
+            "original content production",
+            "subscriber retention"
+          ],
+          "risk_flags": [
+            "competition from other streaming services"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": [
+            "aba75160a6f678c77939ffd530d4a25f7b24b530b79d61a5fb94655e7c5b1d65",
+            "97888e9a9b2d25497b2eefbe9b42d2eea97f2ed649b70deec2d1f46fc834af36"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "The forecast for NFLX is neutral, with a stable market condition and no significant changes in the company's fundamentals."
+      },
+      "evidence": [
+        "d10e07c75d20ffbabb9c39fa0a8dd2237499c4b73f0b671661b33d3677861161",
+        "e506de7634f0265518c31cdcfaf2482e4429f9770b17b342d62fd1ae9ca53417",
+        "9385758f97cc6b494055803041363b595c0ada90a6804eb3e454130bb3ac3e75",
+        "370af98b57dd41bb0ece5eabd39c9237d8ec201792f02cb5b8ed39d9ea41c402",
+        "aba75160a6f678c77939ffd530d4a25f7b24b530b79d61a5fb94655e7c5b1d65",
+        "97888e9a9b2d25497b2eefbe9b42d2eea97f2ed649b70deec2d1f46fc834af36"
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 75.31,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 6,
+    "forecast_generated_at": "2026-09-18T06:49:33.516Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 274028,
+        "inputTokens": 3630,
+        "outputTokens": 1386,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:49:33.516Z"
+}

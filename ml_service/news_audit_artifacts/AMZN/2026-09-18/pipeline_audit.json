@@ -1,0 +1,36 @@
+{
+  "testMetadata": {
+    "symbol": "AMZN",
+    "executedAt": "2026-09-18T06:43:44.436Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 100
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 50208,
+        "inputTokens": 3700,
+        "outputTokens": 1657,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  }
+}

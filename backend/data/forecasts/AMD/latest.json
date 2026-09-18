@@ -1,0 +1,406 @@
+{
+  "success": true,
+  "symbol": "AMD",
+  "raw_article_count": 220,
+  "valid_article_count": 100,
+  "deduplicated_count": 0,
+  "relevant_count": 99,
+  "final_article_count": 99,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 533.59998,
+      "high": 551.41998,
+      "low": 527.59998,
+      "previousClose": 512.5,
+      "change": 32.59003,
+      "changePercent": 6.35903,
+      "volume": 28380800,
+      "averageVolume": 21254000,
+      "marketCap": 836643455000,
+      "forwardPE": 32.36,
+      "trailingPE": 128.12,
+      "pegRatio": 0.513,
+      "priceToSales": 20.26,
+      "priceToBook": 12.24,
+      "revenue": 3913000000,
+      "netIncome": 3680000000,
+      "profitMargin": 0.156,
+      "operatingMargin": 0.172,
+      "returnOnEquity": 0.102,
+      "totalCash": 5086000000,
+      "totalDebt": 1000000,
+      "debtToEquity": null,
+      "sector": "TECHNOLOGY",
+      "industry": "SEMICONDUCTORS"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 545.090027,
+    "sma20": 486.23549905,
+    "sma50": 495.58500158000004,
+    "sma200": 352.92380033,
+    "ema9": 508.4632128039109,
+    "ema21": 496.1243611783215,
+    "rsi14": 67.09133212432383,
+    "macd": {
+      "macdLine": 8.91711984323382,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 535.2559812927753,
+      "middle": 486.23549905,
+      "lower": 437.21501680722463
+    },
+    "atr14": 21.976420285714287,
+    "volatility": 0.4865699200266468,
+    "momentum": 0.17077631923141703,
+    "volumeRatio": 1.5574814073352123
+  },
+  "numerical_evidence": {
+    "news_volume": 99,
+    "current_price": 545.090027,
+    "current_volatility": 0.4865699200266468,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 1.5574814073352123
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "AMD",
+      "asOf": "2026-09-17",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "bullish",
+      "news_summary": {
+        "weighted_sentiment": 0.5,
+        "material_events": [
+          "AMD says India is central to its chip design and R&D ecosystem",
+          "AMD sees no slowdown in AI demand as businesses look for bigger productivity gains",
+          "Jim Cramer on Advanced Micro Devices (AMD): “Buy It”"
+        ]
+      },
+      "market_context": {
+        "daily_change": 32.59003,
+        "daily_change_percent": 6.35903,
+        "volume": 28380800,
+        "volume_vs_average": 1.3353157052790063
+      },
+      "technical_context": {
+        "sma20": 486.23549905,
+        "sma50": 495.58500158000004,
+        "sma200": 352.92380033,
+        "rsi14": 67.09133212432383,
+        "bollingerBands": {
+          "upper": 535.2559812927753,
+          "middle": 486.23549905,
+          "lower": 437.21501680722463
+        }
+      },
+      "fundamental_context": {
+        "marketCap": 836643455000,
+        "forwardPE": 32.36,
+        "trailingPE": 128.12,
+        "pegRatio": 0.513,
+        "priceToSales": 20.26,
+        "priceToBook": 12.24,
+        "revenue": 3913000000,
+        "netIncome": 3680000000,
+        "profitMargin": 0.156,
+        "operatingMargin": 0.172,
+        "returnOnEquity": 0.102
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "sentiment": 0.5,
+        "impact": 0.5
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-09-18",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.6,
+            "neutral_case": 0.3,
+            "bear_case": 0.1
+          },
+          "expected_price": 562.15,
+          "expected_return_percent": 3.13,
+          "scenarios": {
+            "bull": {
+              "target": 575,
+              "drivers": [
+                "Strong AI demand",
+                "India R&D investment"
+              ],
+              "evidence_ids": [
+                "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+                "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4"
+              ]
+            },
+            "base": {
+              "target": 555,
+              "drivers": [
+                "Market momentum",
+                "Piper Sandler $600 PT"
+              ],
+              "evidence_ids": [
+                "c2392b4163dbcb69b9593c6f4211940e1907725229131f45d1bce10d6ed181d6",
+                "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d"
+              ]
+            },
+            "bear": {
+              "target": 535,
+              "drivers": [
+                "TSMC wafer cost increase",
+                "Potential price hike"
+              ],
+              "evidence_ids": [
+                "ff70f6977946203dc6d26391e5724861cf9f9ce110ef946f32a551b409e12898",
+                "17e42c8f6b45afe900f4a47bd93931f3f24971b5d1cb2464715cd523e5911660"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AI demand",
+            "India R&D investment",
+            "Market momentum"
+          ],
+          "risk_flags": [
+            "TSMC wafer cost increase",
+            "Potential price hike"
+          ],
+          "confidence": 0.8,
+          "evidence_ids": [
+            "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+            "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+            "c2392b4163dbcb69b9593c6f4211940e1907725229131f45d1bce10d6ed181d6"
+          ]
+        },
+        "day_2": {
+          "date": "2026-09-21",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.55,
+            "neutral_case": 0.35,
+            "bear_case": 0.1
+          },
+          "expected_price": 570.25,
+          "expected_return_percent": 4.63,
+          "scenarios": {
+            "bull": {
+              "target": 590,
+              "drivers": [
+                "Strong AI demand",
+                "India R&D investment",
+                "Piper Sandler $600 PT"
+              ],
+              "evidence_ids": [
+                "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+                "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+                "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d"
+              ]
+            },
+            "base": {
+              "target": 560,
+              "drivers": [
+                "Market momentum",
+                "Jim Cramer's buy recommendation"
+              ],
+              "evidence_ids": [
+                "c2392b4163dbcb69b9593c6f4211940e1907725229131f45d1bce10d6ed181d6",
+                "87fb7b69f4f35cbace0ea531c524f765284be3cf8f1092fbf46d90fe9274e2de"
+              ]
+            },
+            "bear": {
+              "target": 540,
+              "drivers": [
+                "TSMC wafer cost increase",
+                "Potential price hike"
+              ],
+              "evidence_ids": [
+                "ff70f6977946203dc6d26391e5724861cf9f9ce110ef946f32a551b409e12898",
+                "17e42c8f6b45afe900f4a47bd93931f3f24971b5d1cb2464715cd523e5911660"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AI demand",
+            "India R&D investment",
+            "Piper Sandler $600 PT"
+          ],
+          "risk_flags": [
+            "TSMC wafer cost increase",
+            "Potential price hike"
+          ],
+          "confidence": 0.75,
+          "evidence_ids": [
+            "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+            "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+            "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d"
+          ]
+        },
+        "day_3": {
+          "date": "2026-09-22",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.5,
+            "neutral_case": 0.4,
+            "bear_case": 0.1
+          },
+          "expected_price": 580.5,
+          "expected_return_percent": 6.51,
+          "scenarios": {
+            "bull": {
+              "target": 605,
+              "drivers": [
+                "Strong AI demand",
+                "India R&D investment",
+                "Piper Sandler $600 PT",
+                "Jim Cramer's buy recommendation"
+              ],
+              "evidence_ids": [
+                "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+                "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+                "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d",
+                "87fb7b69f4f35cbace0ea531c524f765284be3cf8f1092fbf46d90fe9274e2de"
+              ]
+            },
+            "base": {
+              "target": 565,
+              "drivers": [
+                "Market momentum"
+              ],
+              "evidence_ids": [
+                "c2392b4163dbcb69b9593c6f4211940e1907725229131f45d1bce10d6ed181d6"
+              ]
+            },
+            "bear": {
+              "target": 545,
+              "drivers": [
+                "TSMC wafer cost increase",
+                "Potential price hike"
+              ],
+              "evidence_ids": [
+                "ff70f6977946203dc6d26391e5724861cf9f9ce110ef946f32a551b409e12898",
+                "17e42c8f6b45afe900f4a47bd93931f3f24971b5d1cb2464715cd523e5911660"
+              ]
+            }
+          },
+          "key_drivers": [
+            "AI demand",
+            "India R&D investment",
+            "Piper Sandler $600 PT",
+            "Jim Cramer's buy recommendation"
+          ],
+          "risk_flags": [
+            "TSMC wafer cost increase",
+            "Potential price hike"
+          ],
+          "confidence": 0.7,
+          "evidence_ids": [
+            "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+            "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+            "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d",
+            "87fb7b69f4f35cbace0ea531c524f765284be3cf8f1092fbf46d90fe9274e2de"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "AMD's stock is expected to continue its upward trend driven by strong AI demand, India R&D investment, and positive analyst recommendations."
+      },
+      "evidence": [
+        {
+          "evidence_id": "06aa748b90527897d34ea5fd6c5ff7f4adca5aa37c237ac409fbd505d6ef801d",
+          "event_cluster_id": "1d29fe62714d546b",
+          "date": "2026-09-17",
+          "publisher": "LinkedIn",
+          "title": "AMD says India is central to its chip design and R&D ecosystem, with key work on its latest 2nm server chip being led by teams in the country. The company says its $400 million India investment plan is ahead of schedule, while hiring has also surpassed its ori - LinkedIn"
+        },
+        {
+          "evidence_id": "46c3d2613a91d9131011e62180b9f6eacfe862a89387cb8398c43b3dbbaa77b4",
+          "event_cluster_id": "70612baa09ee188a",
+          "date": "2026-09-17",
+          "publisher": "CNBC TV18",
+          "title": "AMD sees no slowdown in AI demand as businesses look for bigger productivity gains - CNBC TV18"
+        },
+        {
+          "evidence_id": "2f6728b693c7a48a25bf939f7bff4dc7bab4bc4e8f19a2d4b70d766e7d4c0f2d",
+          "event_cluster_id": "6d649bedb3031b02",
+          "date": "2026-09-17",
+          "publisher": "TradingView",
+          "title": "Key facts: AMD Steady Orders from AI Demand; Piper Sandler $600 PT - TradingView"
+        },
+        {
+          "evidence_id": "87fb7b69f4f35cbace0ea531c524f765284be3cf8f1092fbf46d90fe9274e2de",
+          "event_cluster_id": "0c46bc188e17492a",
+          "date": "2026-09-17",
+          "publisher": "Yahoo Finance",
+          "title": "Jim Cramer on Advanced Micro Devices (AMD): “Buy It” - Yahoo Finance"
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 545.090027,
+    "reference_date": "2026-09-17",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-09-18T06:48:16.713Z",
+    "llm_model": "meta-llama/llama-3.3-70b-instruct",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 24
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 99
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 69308,
+        "inputTokens": 3696,
+        "outputTokens": 2052,
+        "model": "meta-llama/llama-3.3-70b-instruct"
+      }
+    }
+  },
+  "generatedAt": "2026-09-18T06:48:16.713Z"
+}
