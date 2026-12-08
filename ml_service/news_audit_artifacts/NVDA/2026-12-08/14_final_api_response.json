@@ -1,11 +1,11 @@
 {
   "success": false,
   "symbol": "NVDA",
-  "raw_article_count": 220,
-  "valid_article_count": 210,
-  "deduplicated_count": 34,
-  "relevant_count": 122,
-  "final_article_count": 122,
+  "raw_article_count": 214,
+  "valid_article_count": 207,
+  "deduplicated_count": 25,
+  "relevant_count": 119,
+  "final_article_count": 119,
   "market_context": {
     "AVAILABLE": {
       "open": 131.28529,
@@ -66,7 +66,7 @@
     "volumeRatio": 3.975772124866927
   },
   "numerical_evidence": {
-    "news_volume": 122,
+    "news_volume": 119,
     "current_price": 129.72,
     "current_volatility": 1.3361674695259087,
     "trend_regime": "Bearish",
@@ -82,7 +82,7 @@
     "reference_date": "2026-12-08",
     "forecast_horizon": "3_trading_days",
     "news_evidence_count": 0,
-    "forecast_generated_at": "2026-12-08T21:27:20.322Z",
+    "forecast_generated_at": "2026-12-08T21:53:10.464Z",
     "llm_model": "unknown",
     "validation_status": "failed"
   },
@@ -101,7 +101,7 @@
     },
     "news": {
       "status": "ready",
-      "recordCount": 122
+      "recordCount": 119
     },
     "forecast": {
       "status": "failed"
@@ -109,13 +109,14 @@
     "llm": {
       "status": "failed",
       "error": {
-        "code": "CONTEXT_TOO_LARGE",
-        "message": "Estimated input tokens (7567) exceeds LLM_MAX_INPUT_TOKENS (5200)",
+        "code": "OUTPUT_TRUNCATED",
+        "message": "LLM output truncated (finish_reason=length) even after higher max_tokens retry",
+        "provider": "GROQ",
         "ticker": "NVDA",
-        "stage": "token_budget_guard"
+        "stage": "llm_generation"
       },
       "metadata": {}
     }
   },
-  "generatedAt": "2026-12-08T21:27:20.322Z"
+  "generatedAt": "2026-12-08T21:53:10.464Z"
 }

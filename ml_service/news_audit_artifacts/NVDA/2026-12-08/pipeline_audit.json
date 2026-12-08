@@ -1,7 +1,7 @@
 {
   "testMetadata": {
     "symbol": "NVDA",
-    "executedAt": "2026-12-08T21:27:20.322Z"
+    "executedAt": "2026-12-08T21:53:10.464Z"
   },
   "pipelineStatus": {
     "market": {
@@ -18,7 +18,7 @@
     },
     "news": {
       "status": "ready",
-      "recordCount": 122
+      "recordCount": 119
     },
     "forecast": {
       "status": "failed"
@@ -26,10 +26,11 @@
     "llm": {
       "status": "failed",
       "error": {
-        "code": "CONTEXT_TOO_LARGE",
-        "message": "Estimated input tokens (7567) exceeds LLM_MAX_INPUT_TOKENS (5200)",
+        "code": "OUTPUT_TRUNCATED",
+        "message": "LLM output truncated (finish_reason=length) even after higher max_tokens retry",
+        "provider": "GROQ",
         "ticker": "NVDA",
-        "stage": "token_budget_guard"
+        "stage": "llm_generation"
       },
       "metadata": {}
     }

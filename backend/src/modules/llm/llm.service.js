@@ -2,18 +2,30 @@ import llmProvider, { LLM_ERRORS } from "./llm.provider.js";
 
 class LLMService {
   
-  _buildCompactContext(researchContext) {
+  _buildCompactContext(researchContext, systemPromptTokens = 0) {
     const { symbol, canonicalAsOf, referencePrice, forecastDates, market, historical, technicals, news, models } = researchContext;
-    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3000', 10);
+    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3200', 10);
     const maxChars = parseInt(process.env.NEWS_ARTICLE_MAX_CHARS ?? '400', 10);
+    const SAFETY_MARGIN = 200;
 
-    const baseContext = {
+    const templateContext = {
       forecast_context: {
         symbol: symbol,
         as_of: canonicalAsOf,
         reference_price: referencePrice,
+        forecast_horizon_days: 3,
         forecast_dates: forecastDates
       },
+      market: {},
+      technical: {},
+      fundamentals: {},
+      news: {
+        selected_events: []
+      }
+    };
+
+    const baseContext = {
+      forecast_context: templateContext.forecast_context,
       market: {
         symbol,
         current_price: market?.currentPrice,
@@ -38,37 +50,47 @@ class LLMService {
       }
     };
 
-    // Reserve tokens for system prompt (~650), non-news context, and safety margin
-    const baseTokens = Math.ceil(JSON.stringify(baseContext).length / 4) + 700;
-    const newsTokenBudget = Math.max(200, maxInputTokens - baseTokens);
+    const userPromptTemplateTokens = Math.ceil((`Compact Context:\n${JSON.stringify(templateContext, null, 2)}`).length / 4);
+    const marketContextTokens = Math.ceil((JSON.stringify(baseContext.market) + JSON.stringify(baseContext.fundamentals || {})).length / 4);
+    const technicalContextTokens = Math.ceil(JSON.stringify(baseContext.technical).length / 4);
+    const staticTokens = systemPromptTokens + userPromptTemplateTokens;
+    const contextTokens = marketContextTokens + technicalContextTokens;
+    const newsBudget = maxInputTokens - staticTokens - contextTokens - SAFETY_MARGIN;
+
+    const compactNews = [];
     let usedNewsTokens = 0;
 
-    // news.articles is already sorted newest-first in news.service.js
-    const compactNews = [];
-    for (const n of (news?.articles || [])) {
-      if (!n.title && !n.headline) continue;
-      const rawSummary = n.clean_text || n.summary || "";
-      const truncatedSummary = rawSummary.length > maxChars ? rawSummary.slice(0, maxChars) + "..." : rawSummary;
-      const item = {
-        evidence_id: n.id || n.articleId || n.article_id,
-        event_cluster_id: n.eventClusterId || n.id || n.articleId,
-        date: n.date || n.published_at,
-        publisher: n.publisher || n.source,
-        title: n.title || n.headline,
-        summary: truncatedSummary,
-        relevance: n.relevance_score || n.relevance || 0,
-        materiality: n.impact_score || 0,
-        sentiment: n.finbert_sentiment || n.sentiment || 0,
-        impact: n.impact_score || 0
-      };
-      const itemTokens = Math.ceil(JSON.stringify(item).length / 4);
-      if (usedNewsTokens + itemTokens > newsTokenBudget) break;
-      compactNews.push(item);
-      usedNewsTokens += itemTokens;
+    if (newsBudget <= 0) {
+      console.warn(`[LLMService][${symbol}] newsBudget=${newsBudget} <= 0 (static=${staticTokens}, context=${contextTokens}, limit=${maxInputTokens}); sending with 0 news articles.`);
+    } else {
+      // news.articles is already sorted newest-first in news.service.js
+      for (const n of (news?.articles || [])) {
+        if (!n.title && !n.headline) continue;
+        const rawSummary = n.clean_text || n.summary || "";
+        const truncatedSummary = rawSummary.length > maxChars ? rawSummary.slice(0, maxChars) + "..." : rawSummary;
+        const item = {
+          evidence_id: n.id || n.articleId || n.article_id,
+          event_cluster_id: n.eventClusterId || n.id || n.articleId,
+          date: n.date || n.published_at,
+          publisher: n.publisher || n.source,
+          title: n.title || n.headline,
+          summary: truncatedSummary,
+          relevance: n.relevance_score || n.relevance || 0,
+          materiality: n.impact_score || 0,
+          sentiment: n.finbert_sentiment || n.sentiment || 0,
+          impact: n.impact_score || 0
+        };
+        const itemTokens = Math.ceil(JSON.stringify(item).length / 4);
+        if (usedNewsTokens + itemTokens > newsBudget) break;
+        compactNews.push(item);
+        usedNewsTokens += itemTokens;
+      }
     }
 
     baseContext.news.selected_events = compactNews;
-    return baseContext;
+    const newsTokens = Math.ceil(JSON.stringify(compactNews).length / 4);
+    console.log(`[LLMService][${symbol}] Token split: systemPrompt=${systemPromptTokens}, userPromptTemplate=${userPromptTemplateTokens}, market=${marketContextTokens}, technical=${technicalContextTokens}, news=${newsTokens} (newsBudget=${newsBudget}, articles=${compactNews.length})`);
+    return { compactContext: baseContext, tokenSplit: { systemPrompt: systemPromptTokens, userPromptTemplate: userPromptTemplateTokens, market: marketContextTokens, technical: technicalContextTokens, news: newsTokens, newsBudget } };
   }
 
   _getSystemPrompt(symbol) {
@@ -580,8 +602,9 @@ Return the corrected complete JSON object.
   }
 
   async synthesizeContext(symbol, researchContext) {
-    const compactContext = this._buildCompactContext(researchContext);
     const systemPrompt = this._getSystemPrompt(symbol);
+    const systemPromptTokens = Math.ceil(systemPrompt.length / 4);
+    const { compactContext, tokenSplit } = this._buildCompactContext(researchContext, systemPromptTokens);
     const userPrompt = `Compact Context:\n${JSON.stringify(compactContext, null, 2)}`;
 
     const expectedContext = {
@@ -594,11 +617,11 @@ Return the corrected complete JSON object.
       valid_evidence_ids: compactContext.news.selected_events.map(n => n.evidence_id)
     };
 
-    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3000', 10);
-    const maxOutputTokens = parseInt(process.env.LLM_MAX_OUTPUT_TOKENS ?? '2500', 10);
+    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3200', 10);
+    const maxOutputTokens = parseInt(process.env.LLM_MAX_OUTPUT_TOKENS ?? '2000', 10);
     const estimatedInputTokens = Math.ceil((systemPrompt.length + userPrompt.length) / 4);
     console.log(`[LLMService][${symbol}] Estimated input tokens: ~${estimatedInputTokens} (limit: ${maxInputTokens})`);
-    if (estimatedInputTokens > maxInputTokens) {
+    if (estimatedInputTokens > maxInputTokens && compactContext.news.selected_events.length > 0) {
       console.error(`[LLMService][${symbol}] Refusing to send: estimated input tokens (${estimatedInputTokens}) > LLM_MAX_INPUT_TOKENS (${maxInputTokens})`);
       return {
         success: false,

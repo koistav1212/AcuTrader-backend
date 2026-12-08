@@ -279,7 +279,8 @@ class NewsService {
       });
       return articles;
     } catch (err) {
-      console.warn(`Google News fetch failed for ${symbol}`);
+      const status = err.response?.status ? `HTTP_${err.response.status}` : (err.code || 'NO_CODE');
+      console.warn(`Google News fetch failed for ${symbol} (${status}): ${err.message}`);
       return [];
     }
   }
