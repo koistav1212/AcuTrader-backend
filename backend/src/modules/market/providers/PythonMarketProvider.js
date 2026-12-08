@@ -86,11 +86,8 @@ export default class PythonMarketProvider extends BaseProvider {
       return candles;
 
     } catch (error) {
-      if (error.code === 'ECONNABORTED') {
-        console.warn(`[PythonMarketProvider] Timeout fetching history for ${symbol}`);
-      } else {
-        console.warn(`[PythonMarketProvider] Error fetching history for ${symbol}:`, error.message);
-      }
+      const status = error.response?.status ? `HTTP_${error.response.status}` : (error.code || 'NO_STATUS');
+      console.warn(`[PythonMarketProvider] Error fetching history for ${symbol} (${status}): ${error.message || error.code || String(error)}\n${error.stack || ''}`);
       return null; // Force fallback
     }
   }

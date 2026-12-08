@@ -20,5 +20,6 @@ const analysisResultSchema = new mongoose.Schema(
 );
 
 analysisResultSchema.index({ symbol: 1, analysis_date: 1 }, { unique: true });
+analysisResultSchema.index({ createdAt: 1 }, { expireAfterSeconds: 90 * 24 * 60 * 60 });
 
 export default mongoose.models.AnalysisResult || mongoose.model("AnalysisResult", analysisResultSchema);

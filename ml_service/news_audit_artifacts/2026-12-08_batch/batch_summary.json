@@ -1,0 +1,19 @@
+{
+  "analysisDate": "2026-12-08",
+  "tickerCount": 2,
+  "completed": 2,
+  "successful": 0,
+  "partial": 0,
+  "insufficientData": 0,
+  "failed": 2,
+  "tickers": {
+    "AAPL": {
+      "status": "FAILED",
+      "durationMs": 11844
+    },
+    "NVDA": {
+      "status": "FAILED",
+      "durationMs": 4232
+    }
+  }
+}

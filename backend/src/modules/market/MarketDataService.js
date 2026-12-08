@@ -39,11 +39,12 @@ class MarketDataService {
     console.log(`[QuoteAggregator] Fetching ${SYM} from all providers...`);
     const startTime = Date.now();
 
+    const yahooEnabled = process.env.QUOTE_SOURCE_YAHOO !== 'false';
     const [twelveDataResult, alphaVantageResult, secResult, yahooResult, finnhubResult] = await Promise.allSettled([
       twelveDataProvider.getQuoteRaw(SYM),
       alphaVantageProvider.getQuoteRaw(SYM),
       secProvider.getQuoteRaw(SYM),
-      yahooProvider.getQuoteRaw(SYM), // Kept as fallback, without scraping
+      yahooEnabled ? yahooProvider.getQuoteRaw(SYM) : Promise.resolve(null),
       finnhubProvider.getQuoteRaw(SYM)
     ]);
 
@@ -55,13 +56,22 @@ class MarketDataService {
       finnhub: finnhubResult.status === 'fulfilled' ? finnhubResult.value : null,
     };
 
+    const getReason = (res, prov, disabled = false) => {
+      if (disabled) return 'DISABLED';
+      if (res.status === 'rejected') {
+        const st = res.reason?.response?.status;
+        return st === 429 ? 'RATE_LIMITED' : (st ? `HTTP_${st}` : `FAIL: ${res.reason?.message || 'UNKNOWN'}`);
+      }
+      return prov?.lastErrorReason || 'EMPTY_RESPONSE';
+    };
+
     // Log provider status
     const providerStatus = {
-      twelvedata: raw.twelvedata ? 'OK' : (twelveDataResult.status === 'rejected' ? `FAIL: ${twelveDataResult.reason?.message}` : 'NULL'),
-      alphavantage: raw.alphavantage ? 'OK' : (alphaVantageResult.status === 'rejected' ? `FAIL: ${alphaVantageResult.reason?.message}` : 'NULL'),
-      sec: raw.sec ? 'OK' : (secResult.status === 'rejected' ? `FAIL: ${secResult.reason?.message}` : 'NULL'),
-      yahoo: raw.yahoo ? 'OK' : (yahooResult.status === 'rejected' ? `FAIL: ${yahooResult.reason?.message}` : 'NULL'),
-      finnhub: raw.finnhub ? 'OK' : (finnhubResult.status === 'rejected' ? `FAIL: ${finnhubResult.reason?.message}` : 'NULL')
+      twelvedata: raw.twelvedata ? 'OK' : getReason(twelveDataResult, twelveDataProvider),
+      alphavantage: raw.alphavantage ? 'OK' : getReason(alphaVantageResult, alphaVantageProvider),
+      sec: raw.sec ? 'OK' : getReason(secResult, secProvider),
+      yahoo: raw.yahoo ? 'OK' : getReason(yahooResult, yahooProvider, !yahooEnabled),
+      finnhub: raw.finnhub ? 'OK' : getReason(finnhubResult, finnhubProvider)
     };
     console.log(`[QuoteAggregator] Provider status for ${SYM}:`, providerStatus);
 

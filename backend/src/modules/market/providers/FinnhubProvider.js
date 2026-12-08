@@ -10,17 +10,26 @@ export default class FinnhubProvider extends BaseProvider {
   }
 
   async getQuote(symbol) {
-    if (!this.apiKey) return null;
+    if (!this.apiKey) {
+      this.lastErrorReason = 'NO_API_KEY';
+      return null;
+    }
     try {
       const response = await axios.get(`${this.baseUrl}/quote`, {
         params: { symbol, token: this.apiKey }
       });
       const data = response.data;
-      if (data.c === 0 && data.h === 0) return null; // Finnhub returns 0s for invalid symbols
+      if (!data || (data.c === 0 && data.h === 0)) {
+        this.lastErrorReason = 'EMPTY_RESPONSE';
+        return null;
+      }
       data.symbol = symbol;
+      this.lastErrorReason = null;
       return normalizeQuote(data, this.name);
     } catch (error) {
-      console.error(`[FinnhubProvider] getQuote error for ${symbol}:`, error.message);
+      const status = error.response?.status;
+      this.lastErrorReason = status === 429 ? 'RATE_LIMITED' : (status ? `HTTP_${status}` : 'PARSE_FAILED');
+      console.error(`[FinnhubProvider] getQuote error for ${symbol} (${this.lastErrorReason}):`, error.message);
       return null;
     }
   }

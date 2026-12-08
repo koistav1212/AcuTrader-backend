@@ -7,10 +7,33 @@ export default class AlphaVantageProvider extends BaseProvider {
     super('alphavantage');
     this.apiKey = process.env.ALPHA_VANTAGE_KEY;
     this.baseUrl = 'https://www.alphavantage.co/query';
+    this.dailyCount = 0;
+    this.dailyDate = null;
+    this.DAILY_LIMIT = 25;
+  }
+
+  _checkAndIncrementDailyQuota() {
+    const nyToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    if (this.dailyDate !== nyToday) {
+      this.dailyDate = nyToday;
+      this.dailyCount = 0;
+    }
+    if (this.dailyCount >= this.DAILY_LIMIT) {
+      return false;
+    }
+    this.dailyCount++;
+    return true;
   }
 
   async getQuote(symbol) {
-    if (!this.apiKey) return null;
+    if (!this.apiKey) {
+      this.lastErrorReason = 'NO_API_KEY';
+      return null;
+    }
+    if (!this._checkAndIncrementDailyQuota()) {
+      this.lastErrorReason = 'DAILY_QUOTA_EXHAUSTED';
+      return null;
+    }
     try {
       const response = await axios.get(this.baseUrl, {
         params: {
@@ -19,9 +42,21 @@ export default class AlphaVantageProvider extends BaseProvider {
           apikey: this.apiKey
         }
       });
-      return normalizeQuote(response.data, this.name);
+      if (response.data?.Information || response.data?.Note) {
+        this.lastErrorReason = 'RATE_LIMITED';
+        return null;
+      }
+      const quote = normalizeQuote(response.data, this.name);
+      if (!quote) {
+        this.lastErrorReason = 'EMPTY_RESPONSE';
+        return null;
+      }
+      this.lastErrorReason = null;
+      return quote;
     } catch (error) {
-      console.error(`[AlphaVantageProvider] getQuote error for ${symbol}:`, error.message);
+      const status = error.response?.status;
+      this.lastErrorReason = status === 429 ? 'RATE_LIMITED' : (status ? `HTTP_${status}` : 'PARSE_FAILED');
+      console.error(`[AlphaVantageProvider] getQuote error for ${symbol} (${this.lastErrorReason}):`, error.message);
       return null;
     }
   }

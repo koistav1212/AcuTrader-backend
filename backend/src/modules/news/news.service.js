@@ -30,10 +30,22 @@ class NewsService {
     if (tavilyNews.status === "fulfilled") combined.push(...tavilyNews.value);
 
     let raw_articles = combined.length;
+    const sourceStats = {};
+    for (const a of combined) {
+      const src = a.retrieval_source || "Unknown";
+      if (!sourceStats[src]) sourceStats[src] = { fetched: 0, parseableDate: 0 };
+      sourceStats[src].fetched++;
+      if (a.published_at && !isNaN(new Date(a.published_at).getTime())) {
+        sourceStats[src].parseableDate++;
+      }
+    }
+    console.log(`[NewsService][${symbol}] Per-source fetched vs parseable published_at:`, JSON.stringify(sourceStats));
     let date_valid_articles = 0;
     let within_window = 0;
     let duplicates_removed = 0;
     let irrelevant_removed = 0;
+    let out_of_window = 0;
+    let invalid_date = 0;
 
     const noisyDomains = [
       'finance.yahoo.com/quote', 'sec.gov', 'kaggle.com', 'stocktwits.com',
@@ -41,46 +53,53 @@ class NewsService {
     ];
 
     const seenSignatures = new Set();
+    const seenClustersByDate = new Map(); // dateStr -> Array<{ tokens: Set<string>, article_id: string, clusterId: string }>
+    const allArticles = [];
+    const windowArticles = [];
     const finalArticles = [];
-    
-    // Dump Raw News if audit
-    if (audit) {
-      const fs = await import('fs/promises');
-      const path = await import('path');
-      const auditDir = path.resolve(process.cwd(), '..', 'ml_service', 'news_audit_artifacts', symbol.toUpperCase(), analysis_cutoff.split('T')[0]);
-      await fs.mkdir(auditDir, { recursive: true }).catch(() => {});
-      
-      const rawDump = {
-        symbol,
-        analysisCutoff: analysis_cutoff,
-        windowStart: window_start,
-        windowEnd: window_end,
-        providerCounts: {
-          finnhub: finnhubNews.status === "fulfilled" ? finnhubNews.value.length : 0,
-          google: googleNews.status === "fulfilled" ? googleNews.value.length : 0,
-          tavily: tavilyNews.status === "fulfilled" ? tavilyNews.value.length : 0,
-        },
-        articles: combined
-      };
-      await fs.writeFile(path.join(auditDir, '01_raw_news.json'), JSON.stringify(rawDump, null, 2)).catch(() => {});
-    }
 
     for (const article of combined) {
+      allArticles.push(article);
+
       // 1. Date Validation
       if (!article.published_at) {
+        invalid_date++;
         continue;
       }
       const pubDate = new Date(article.published_at);
       if (isNaN(pubDate.getTime())) {
+        invalid_date++;
         continue;
       }
       date_valid_articles++;
 
       // 2. Window Filtering (No future dates, no older than 30 days)
       if (pubDate > window_end_date || pubDate < window_start_date) {
+        out_of_window++;
         continue;
       }
       within_window++;
+      windowArticles.push(article);
+    }
+
+    // Sort ascending by published_at so the earliest published article is kept in each cluster
+    windowArticles.sort((a, b) => new Date(a.published_at) - new Date(b.published_at));
+
+    const tokenize = (title) => new Set(
+      (title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean)
+    );
+    const jaccard = (setA, setB) => {
+      if (setA.size === 0 || setB.size === 0) return 0;
+      let intersection = 0;
+      for (const t of setA) {
+        if (setB.has(t)) intersection++;
+      }
+      const union = setA.size + setB.size - intersection;
+      return union === 0 ? 0 : intersection / union;
+    };
+
+    for (const article of windowArticles) {
+      const pubDate = new Date(article.published_at);
 
       // 3. Relevance Filtering
       const url = (article.url || "").toLowerCase();
@@ -97,26 +116,41 @@ class NewsService {
         irrelevant_removed++;
       }
 
-      // 4. Deduplication
-      // Use headline + source + YYYY-MM-DD to deduplicate
+      // 4. Deduplication (Exact-match pass + Jaccard >= 0.7 same-day near-duplicate pass)
       const dateStr = pubDate.toISOString().split("T")[0];
       const headlineSig = (article.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
       const sig = `${headlineSig}_${dateStr}`;
       
       article.eventClusterId = crypto.createHash("sha256").update(sig).digest("hex").substring(0, 16);
       article.articleId = article.article_id;
-      
+
       if (!headlineSig || seenSignatures.has(sig)) {
         duplicates_removed++;
         article.isDuplicate = true;
-        article.duplicateOf = article.eventClusterId;
+        const dayClusters = seenClustersByDate.get(dateStr) || [];
+        const exactMatch = dayClusters.find(c => c.sig === sig);
+        article.duplicateOf = exactMatch ? exactMatch.article_id : article.eventClusterId;
       } else {
-        seenSignatures.add(sig);
-        article.isDuplicate = false;
-        article.duplicateOf = null;
+        const tokens = tokenize(article.title);
+        const dayClusters = seenClustersByDate.get(dateStr) || [];
+        const nearMatch = dayClusters.find(c => jaccard(tokens, c.tokens) >= 0.7);
+        if (nearMatch) {
+          duplicates_removed++;
+          article.isDuplicate = true;
+          article.duplicateOf = nearMatch.article_id;
+          article.eventClusterId = nearMatch.clusterId;
+        } else {
+          seenSignatures.add(sig);
+          dayClusters.push({ sig, tokens, article_id: article.article_id, clusterId: article.eventClusterId });
+          seenClustersByDate.set(dateStr, dayClusters);
+          article.isDuplicate = false;
+          article.duplicateOf = null;
+        }
       }
 
-      finalArticles.push(article);
+      if (article.isRelevant === true && article.isDuplicate === false) {
+        finalArticles.push(article);
+      }
     }
 
     // Sort by date descending
@@ -133,14 +167,35 @@ class NewsService {
       within_window,
       duplicates_removed,
       irrelevant_removed,
-      final_articles: finalArticles.length
+      final_articles: finalArticles.length,
+      excluded: {
+        irrelevant: irrelevant_removed,
+        duplicates: duplicates_removed,
+        outOfWindow: out_of_window,
+        invalidDate: invalid_date
+      }
     };
     
-    // Dump Validated News if audit
+    // Dump Raw & Validated News if audit
     if (audit) {
       const fs = await import('fs/promises');
       const path = await import('path');
       const auditDir = path.resolve(process.cwd(), '..', 'ml_service', 'news_audit_artifacts', symbol.toUpperCase(), analysis_cutoff.split('T')[0]);
+      await fs.mkdir(auditDir, { recursive: true }).catch(() => {});
+
+      const rawDump = {
+        symbol,
+        analysisCutoff: analysis_cutoff,
+        windowStart: window_start,
+        windowEnd: window_end,
+        providerCounts: {
+          finnhub: finnhubNews.status === "fulfilled" ? finnhubNews.value.length : 0,
+          google: googleNews.status === "fulfilled" ? googleNews.value.length : 0,
+          tavily: tavilyNews.status === "fulfilled" ? tavilyNews.value.length : 0,
+        },
+        articles: allArticles
+      };
+      await fs.writeFile(path.join(auditDir, '01_raw_news.json'), JSON.stringify(rawDump, null, 2)).catch(() => {});
       
       const validDump = {
         rawCount: raw_articles,
@@ -242,7 +297,9 @@ class NewsService {
           const response = await axios.post("https://api.tavily.com/search", {
             api_key: process.env.TAVILY_API_KEY,
             query: `${symbol} ${cat} last ${days} days`,
-            search_depth: "basic",
+            search_depth: "advanced",
+            topic: "news",
+            days,
             max_results: 15 // Increased from 3
           });
           

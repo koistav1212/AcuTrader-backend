@@ -1,0 +1,37 @@
+{
+  "testMetadata": {
+    "symbol": "AAPL",
+    "executedAt": "2026-12-08T21:27:08.562Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 14
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 104
+    },
+    "forecast": {
+      "status": "failed"
+    },
+    "llm": {
+      "status": "failed",
+      "error": {
+        "code": "CONTEXT_TOO_LARGE",
+        "message": "Estimated input tokens (7616) exceeds LLM_MAX_INPUT_TOKENS (5200)",
+        "ticker": "AAPL",
+        "stage": "token_budget_guard"
+      },
+      "metadata": {}
+    }
+  }
+}

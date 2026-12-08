@@ -1,0 +1,121 @@
+{
+  "success": false,
+  "symbol": "NVDA",
+  "raw_article_count": 220,
+  "valid_article_count": 210,
+  "deduplicated_count": 34,
+  "relevant_count": 122,
+  "final_article_count": 122,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 131.28529,
+      "high": 132.92999,
+      "low": 128.75,
+      "previousClose": 130.87,
+      "change": -1.14999,
+      "changePercent": -0.87872999,
+      "volume": 1814350236,
+      "averageVolume": 441549074,
+      "revenue": 177837000000,
+      "netIncome": 118010000000,
+      "profitMargin": 0.6636,
+      "totalCash": 22443000000,
+      "totalDebt": 33366000000,
+      "debtToEquity": null
+    },
+    "MISSING": [
+      "currentPrice",
+      "marketCap",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "priceToSales",
+      "priceToBook",
+      "evToEBITDA",
+      "operatingMargin",
+      "returnOnEquity",
+      "sector",
+      "industry"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 129.72,
+    "sma20": 151.84300264999996,
+    "sma50": 190.84480193999988,
+    "sma200": 201.17100035750016,
+    "ema9": 143.12306382322438,
+    "ema21": 156.12172543264262,
+    "rsi14": 39.23192496895247,
+    "macd": {
+      "macdLine": -14.81029340877916,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 177.04430468597567,
+      "middle": 151.84300264999996,
+      "lower": 126.64170061402424
+    },
+    "atr14": 13.05214307142857,
+    "volatility": 1.3361674695259087,
+    "momentum": -0.14069957997485566,
+    "volumeRatio": 3.975772124866927
+  },
+  "numerical_evidence": {
+    "news_volume": 122,
+    "current_price": 129.72,
+    "current_volatility": 1.3361674695259087,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 3.975772124866927
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {}
+  },
+  "forecast_metadata": {
+    "reference_price": 129.72,
+    "reference_date": "2026-12-08",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-08T21:27:20.322Z",
+    "llm_model": "unknown",
+    "validation_status": "failed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 14
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 122
+    },
+    "forecast": {
+      "status": "failed"
+    },
+    "llm": {
+      "status": "failed",
+      "error": {
+        "code": "CONTEXT_TOO_LARGE",
+        "message": "Estimated input tokens (7567) exceeds LLM_MAX_INPUT_TOKENS (5200)",
+        "ticker": "NVDA",
+        "stage": "token_budget_guard"
+      },
+      "metadata": {}
+    }
+  },
+  "generatedAt": "2026-12-08T21:27:20.322Z"
+}

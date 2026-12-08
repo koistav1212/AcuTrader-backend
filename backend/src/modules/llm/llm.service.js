@@ -4,26 +4,10 @@ class LLMService {
   
   _buildCompactContext(researchContext) {
     const { symbol, canonicalAsOf, referencePrice, forecastDates, market, historical, technicals, news, models } = researchContext;
+    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3000', 10);
+    const maxChars = parseInt(process.env.NEWS_ARTICLE_MAX_CHARS ?? '400', 10);
 
-    // Compact News: top 5-10 validated/high-impact/relevant events
-    const compactNews = (news?.articles || [])
-      .filter(n => n.relevance_score > 0.5 || n.impact_score > 0.5 || n.title) // at least have a title
-      .sort((a, b) => (b.impact_score || 0) - (a.impact_score || 0) || (b.relevance_score || 0) - (a.relevance_score || 0))
-      .slice(0, 10)
-      .map(n => ({
-        evidence_id: n.id || n.articleId || n.article_id,
-        event_cluster_id: n.eventClusterId || n.id || n.articleId,
-        date: n.date || n.published_at,
-        publisher: n.publisher || n.source,
-        title: n.title || n.headline,
-        summary: n.clean_text || n.summary,
-        relevance: n.relevance_score || n.relevance || 0,
-        materiality: n.impact_score || 0,
-        sentiment: n.finbert_sentiment || n.sentiment || 0,
-        impact: n.impact_score || 0
-      }));
-
-    return {
+    const baseContext = {
       forecast_context: {
         symbol: symbol,
         as_of: canonicalAsOf,
@@ -50,9 +34,41 @@ class LLMService {
       },
       fundamentals: market,
       news: {
-        selected_events: compactNews
+        selected_events: []
       }
     };
+
+    // Reserve tokens for system prompt (~650), non-news context, and safety margin
+    const baseTokens = Math.ceil(JSON.stringify(baseContext).length / 4) + 700;
+    const newsTokenBudget = Math.max(200, maxInputTokens - baseTokens);
+    let usedNewsTokens = 0;
+
+    // news.articles is already sorted newest-first in news.service.js
+    const compactNews = [];
+    for (const n of (news?.articles || [])) {
+      if (!n.title && !n.headline) continue;
+      const rawSummary = n.clean_text || n.summary || "";
+      const truncatedSummary = rawSummary.length > maxChars ? rawSummary.slice(0, maxChars) + "..." : rawSummary;
+      const item = {
+        evidence_id: n.id || n.articleId || n.article_id,
+        event_cluster_id: n.eventClusterId || n.id || n.articleId,
+        date: n.date || n.published_at,
+        publisher: n.publisher || n.source,
+        title: n.title || n.headline,
+        summary: truncatedSummary,
+        relevance: n.relevance_score || n.relevance || 0,
+        materiality: n.impact_score || 0,
+        sentiment: n.finbert_sentiment || n.sentiment || 0,
+        impact: n.impact_score || 0
+      };
+      const itemTokens = Math.ceil(JSON.stringify(item).length / 4);
+      if (usedNewsTokens + itemTokens > newsTokenBudget) break;
+      compactNews.push(item);
+      usedNewsTokens += itemTokens;
+    }
+
+    baseContext.news.selected_events = compactNews;
+    return baseContext;
   }
 
   _getSystemPrompt(symbol) {
@@ -578,21 +594,73 @@ Return the corrected complete JSON object.
       valid_evidence_ids: compactContext.news.selected_events.map(n => n.evidence_id)
     };
 
+    const maxInputTokens = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3000', 10);
+    const maxOutputTokens = parseInt(process.env.LLM_MAX_OUTPUT_TOKENS ?? '2500', 10);
+    const estimatedInputTokens = Math.ceil((systemPrompt.length + userPrompt.length) / 4);
+    console.log(`[LLMService][${symbol}] Estimated input tokens: ~${estimatedInputTokens} (limit: ${maxInputTokens})`);
+    if (estimatedInputTokens > maxInputTokens) {
+      console.error(`[LLMService][${symbol}] Refusing to send: estimated input tokens (${estimatedInputTokens}) > LLM_MAX_INPUT_TOKENS (${maxInputTokens})`);
+      return {
+        success: false,
+        data: null,
+        error: {
+          code: "CONTEXT_TOO_LARGE",
+          message: `Estimated input tokens (${estimatedInputTokens}) exceeds LLM_MAX_INPUT_TOKENS (${maxInputTokens})`,
+          ticker: symbol,
+          stage: "token_budget_guard"
+        }
+      };
+    }
+
     let response;
     try {
-      response = await llmProvider.generate(systemPrompt, userPrompt, symbol);
+      response = await llmProvider.generate(systemPrompt, userPrompt, symbol, { maxTokens: maxOutputTokens });
     } catch (err) {
       return {
         success: false,
         data: null,
         error: {
-          code: "LLM_CALL_FAILED",
+          code: err.type || "LLM_CALL_FAILED",
           message: err.message,
           provider: err.provider,
           ticker: symbol,
           stage: "llm_generation"
         }
       };
+    }
+
+    // FIX L: Explicit OUTPUT_TRUNCATED handling before JSON parsing
+    if (response?.metadata?.finishReason === "length") {
+      console.warn(`[LLMService][${symbol}] OUTPUT_TRUNCATED (finish_reason=length). Retrying once with higher max_tokens...`);
+      const higherMaxTokens = Math.min(maxOutputTokens + 1000, 4000);
+      try {
+        response = await llmProvider.generate(systemPrompt, userPrompt, symbol, { maxTokens: higherMaxTokens });
+        if (response?.metadata?.finishReason === "length") {
+          return {
+            success: false,
+            data: null,
+            error: {
+              code: "OUTPUT_TRUNCATED",
+              message: "LLM output truncated (finish_reason=length) even after higher max_tokens retry",
+              provider: response.provider,
+              ticker: symbol,
+              stage: "llm_generation"
+            }
+          };
+        }
+      } catch (retryErr) {
+        return {
+          success: false,
+          data: null,
+          error: {
+            code: retryErr.type || "OUTPUT_TRUNCATED",
+            message: retryErr.message,
+            provider: retryErr.provider,
+            ticker: symbol,
+            stage: "truncation_retry"
+          }
+        };
+      }
     }
 
     let parsedResult;
@@ -629,7 +697,10 @@ Return the corrected complete JSON object.
            console.log(`[LLMService][${symbol}] Requesting correction from LLM...`);
            const correctionPrompt = this._getCorrectionPrompt(validationErr.message, expectedContext);
            try {
-             const correctionResponse = await llmProvider.generate(systemPrompt, userPrompt + "\n\n" + correctionPrompt, symbol);
+             const correctionPromptText = userPrompt + "\n\n" + correctionPrompt;
+             const corrEstTokens = Math.ceil((systemPrompt.length + correctionPromptText.length) / 4);
+             console.log(`[LLMService][${symbol}] Correction estimated input tokens: ~${corrEstTokens} (limit: ${maxInputTokens})`);
+             const correctionResponse = await llmProvider.generate(systemPrompt, correctionPromptText, symbol, { maxTokens: maxOutputTokens });
              currentResponseText = correctionResponse.text;
              // Overwrite response metadata to reflect final success metric if successful
              response.metadata = correctionResponse.metadata;

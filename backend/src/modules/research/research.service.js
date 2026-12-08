@@ -4,7 +4,9 @@ import llmService from "../llm/llm.service.js";
 import { computeTechnicals, computeWeeklyContext } from "./technical.util.js";
 import fs from 'fs/promises';
 import path from 'path';
+import { NYSE_HOLIDAYS } from '../../config/nyseHolidays.js';
 import AnalysisResult from "../../models/analysisResult.model.js";
+import Forecast from "../../models/forecast.model.js";
 
 const FORECAST_DIR = path.join(process.cwd(), 'data', 'forecasts');
 const ML_AUDIT_BASE = path.resolve(process.cwd(), '..', 'ml_service', 'news_audit_artifacts');
@@ -23,20 +25,27 @@ class ResearchService {
   }
 
   _getNextTradingDays(startDateStr, numDays) {
-    const dates = [];
-    let current = new Date(startDateStr);
-    
-    // Safety check if date is invalid
-    if (isNaN(current.getTime())) {
-      current = new Date();
+    const nyDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
+    const nyWeekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' });
+
+    let baseDateStr = typeof startDateStr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(startDateStr)
+      ? startDateStr.slice(0, 10)
+      : nyDateFmt.format(new Date());
+
+    let cursorMs = Date.parse(`${baseDateStr}T12:00:00Z`);
+    if (isNaN(cursorMs)) {
+      baseDateStr = nyDateFmt.format(new Date());
+      cursorMs = Date.parse(`${baseDateStr}T12:00:00Z`);
     }
-    
+
+    const dates = [];
     while (dates.length < numDays) {
-      current.setDate(current.getDate() + 1);
-      const day = current.getDay();
-      // Skip weekends (0 = Sunday, 6 = Saturday)
-      if (day !== 0 && day !== 6) {
-        dates.push(current.toISOString().split('T')[0]);
+      cursorMs += 86400000;
+      const d = new Date(cursorMs);
+      const weekday = nyWeekdayFmt.format(d);
+      const dateStr = nyDateFmt.format(d);
+      if (weekday !== 'Sat' && weekday !== 'Sun' && !NYSE_HOLIDAYS.has(dateStr)) {
+        dates.push(dateStr);
       }
     }
     return dates;
@@ -49,8 +58,33 @@ class ResearchService {
     
     if (!forceML) {
        try {
-         const data = await fs.readFile(latestFilePath, 'utf-8');
-         return JSON.parse(data);
+         const parsed = await Forecast.findOne({ symbol: symbol.toUpperCase() })
+           .sort({ reference_date: -1 })
+           .lean();
+
+         if (!parsed) {
+           return {
+             success: false,
+             status: "NO_PERSISTED_FORECAST",
+             message: "No daily forecast available for this symbol. The nightly pipeline has not processed it yet."
+           };
+         }
+
+         const maxAgeDays = parseInt(process.env.MAX_FORECAST_AGE_DAYS ?? '4', 10);
+         const refDate = parsed?.forecast_metadata?.reference_date || parsed?.reference_date;
+         const nyToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+         const ageDays = refDate
+           ? Math.floor((Date.parse(`${nyToday}T00:00:00Z`) - Date.parse(`${refDate}T00:00:00Z`)) / 86400000)
+           : null;
+         if (ageDays === null || isNaN(ageDays) || ageDays > maxAgeDays) {
+           return {
+             success: false,
+             status: "STALE_FORECAST",
+             reference_date: refDate || null,
+             age_days: ageDays
+           };
+         }
+         return parsed;
        } catch (err) {
          return {
            success: false,
@@ -240,7 +274,7 @@ class ResearchService {
     pipelineStatus.llm.metadata = llmResult?.metadata || {};
 
     const finalResult = {
-      success: true,
+      success: pipelineStatus.forecast.status === "ready",
       symbol,
       raw_article_count: news?.metadata?.raw_articles || 0,
       valid_article_count: news?.metadata?.date_valid_articles || 0,
@@ -255,7 +289,9 @@ class ResearchService {
         news_volume: validNewsArticles.length,
         current_price: referencePrice,
         current_volatility: technicals.volatility || null,
-        trend_regime: technicals.sma50 > technicals.sma200 ? "Bullish" : "Bearish",
+        trend_regime: (technicals.sma50 != null && technicals.sma200 != null)
+          ? (technicals.sma50 > technicals.sma200 ? "Bullish" : "Bearish")
+          : null,
         volume_anomaly: technicals.volumeRatio || null
       },
       
@@ -294,15 +330,21 @@ class ResearchService {
         await fs.writeFile(path.join(AUDIT_DIR, 'pipeline_audit.json'), JSON.stringify(auditArtifact, null, 2)).catch(() => {});
       }
 
-      // Persist to `latest.json` ONLY if forecast validation succeeded
+      // Persist to Mongo `forecasts` collection ONLY if forecast validation succeeded
       if (pipelineStatus.forecast.status === "ready") {
+        await Forecast.findOneAndUpdate(
+          { symbol: symbol.toUpperCase(), reference_date: canonicalAsOf },
+          { ...finalResult, symbol: symbol.toUpperCase(), reference_date: canonicalAsOf },
+          { upsert: true, new: true }
+        );
+
         await fs.writeFile(latestFilePath, JSON.stringify(finalResult, null, 2));
         
         // Save historical dated file
         const datedFilePath = path.join(symbolDir, `${canonicalAsOf}.json`);
         await fs.writeFile(datedFilePath, JSON.stringify(finalResult, null, 2));
         
-        console.log(`[ResearchService] Persisted new forecast for ${symbol} at ${canonicalAsOf}`);
+        console.log(`[ResearchService] Persisted new forecast for ${symbol} at ${canonicalAsOf} (Mongo + disk)`);
 
         if (options.analysisRunId && options.analysisDate) {
           await AnalysisResult.findOneAndUpdate(

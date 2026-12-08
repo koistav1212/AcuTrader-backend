@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import AnalysisRun from '../models/analysisRun.model.js';
 import researchService from '../modules/research/research.service.js';
+import marketDataService from '../modules/market/market.service.js';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -21,7 +22,7 @@ export async function runDailyResearchBatch() {
   }
   
   isBatchRunning = true;
-  const analysisDateStr = new Date().toISOString().split('T')[0];
+  const analysisDateStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
   const analysisDate = new Date(analysisDateStr);
   const pipelineVersion = 'v1.0';
   
@@ -29,25 +30,29 @@ export async function runDailyResearchBatch() {
   
   try {
     let symbols = [];
-    try {
-      console.log(`[ResearchCron] Fetching trending stocks for the day...`);
-      // We dynamically import node-fetch if global fetch is not available in node 18+ (it should be, but just in case)
-      const res = await fetch('https://acutrader-backend.onrender.com/api/market/trending');
-      const data = await res.json();
-      
-      // We expect { data: [ { symbol: '...' }, ... ] } or similar
-      const rawTrending = data?.data || data;
-      if (Array.isArray(rawTrending)) {
-        symbols = rawTrending.slice(0, 25).map(t => typeof t === 'string' ? t : t.symbol).filter(Boolean);
+    const envSymbols = process.env.SYMBOLS?.trim();
+    if (envSymbols) {
+      symbols = envSymbols.split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+      console.log(`[ResearchCron] Using SYMBOLS from env (${symbols.length}):`, symbols.join(', '));
+    } else {
+      try {
+        console.log(`[ResearchCron] Fetching trending stocks for the day...`);
+        const data = await marketDataService.getTrending();
+        
+        // We expect { data: [ { symbol: '...' }, ... ] } or similar
+        const rawTrending = data?.data || data;
+        if (Array.isArray(rawTrending)) {
+          symbols = rawTrending.slice(0, 25).map(t => typeof t === 'string' ? t : t.symbol).filter(Boolean);
+        }
+        
+        if (symbols.length === 0) {
+           console.warn("[ResearchCron] Trending API returned empty array. Falling back to default list.");
+           symbols = ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AMD", "NFLX", "INTC"];
+        }
+      } catch (apiErr) {
+        console.error(`[ResearchCron] Failed to fetch trending stocks, using fallback: ${apiErr.message}`);
+        symbols = ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AMD", "NFLX", "INTC"];
       }
-      
-      if (symbols.length === 0) {
-         console.warn("[ResearchCron] Trending API returned empty array. Falling back to default list.");
-         symbols = ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AMD", "NFLX", "INTC"];
-      }
-    } catch (apiErr) {
-      console.error(`[ResearchCron] Failed to fetch trending stocks, using fallback: ${apiErr.message}`);
-      symbols = ["NVDA", "AAPL", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AMD", "NFLX", "INTC"];
     }
     
     // De-duplicate symbols just in case
@@ -136,21 +141,31 @@ export async function runDailyResearchBatch() {
     console.log(`[ResearchCron] Success: ${summary.successful}`);
     console.log(`[ResearchCron] Insufficient: ${summary.insufficientData}`);
     console.log(`[ResearchCron] Failed: ${summary.failed}`);
+    return summary;
     
   } catch (error) {
     console.error('[ResearchCron] Fatal error during batch execution:', error);
+    return null;
   } finally {
     isBatchRunning = false;
   }
 }
 
 export function initDailyForecastJob() {
+  const scheduledTz = 'America/New_York';
   console.log('[ResearchCron] Enabled');
   console.log('[ResearchCron] Schedule: 00:30 daily');
-  console.log(`[ResearchCron] Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`);
+  console.log(`[ResearchCron] Timezone: ${scheduledTz}`);
   
-  // 30 0 * * * = 12:30 AM every day
-  cron.schedule('30 0 * * *', () => {
+  // 30 0 * * * = 12:30 AM every day in America/New_York
+  const task = cron.schedule('30 0 * * *', () => {
     runDailyResearchBatch();
-  });
+  }, { timezone: scheduledTz });
+
+  if (typeof task?.nextDate === 'function') {
+    console.log(`[ResearchCron] Next run: ${task.nextDate().toISOString()}`);
+  } else {
+    const nyNow = new Date().toLocaleString('en-US', { timeZone: scheduledTz });
+    console.log(`[ResearchCron] Current ${scheduledTz} time: ${nyNow} (next run at 00:30 ${scheduledTz})`);
+  }
 }
