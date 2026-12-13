@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import AnalysisResult from "../../models/analysisResult.model.js";
 import AnalysisRun from "../../models/analysisRun.model.js";
+import Forecast from "../../models/forecast.model.js";
 import researchService from "./research.service.js";
 
 const FORECAST_DIR = path.join(process.cwd(), 'data', 'forecasts');
@@ -123,6 +124,63 @@ export async function refreshResearch(req, res, next) {
   }
 }
 
+export async function getProvenance(req, res, next) {
+  try {
+    const { symbol } = req.params;
+    if (!symbol) return res.status(400).json({ success: false, message: "Symbol is required" });
+    const upperSymbol = symbol.toUpperCase();
+
+    const doc = await Forecast.findOne({ symbol: upperSymbol })
+      .sort({ reference_date: -1 })
+      .lean();
+
+    if (!doc) {
+      return res.status(404).json({
+        success: false,
+        status: "NO_PERSISTED_FORECAST",
+        symbol: upperSymbol
+      });
+    }
+
+    const maxAgeDays = parseInt(process.env.MAX_FORECAST_AGE_DAYS ?? '4', 10);
+    const refDate = doc?.forecast_metadata?.reference_date || doc?.reference_date || null;
+    const nyToday = getNyTodayStr();
+    const ageDays = refDate
+      ? Math.floor((Date.parse(`${nyToday}T00:00:00Z`) - Date.parse(`${refDate}T00:00:00Z`)) / 86400000)
+      : null;
+    const stale = ageDays === null || isNaN(ageDays) || ageDays > maxAgeDays;
+
+    const llmMeta = doc?.pipelineStatus?.llm?.metadata || {};
+    const v = doc?.verification || {};
+    const failedCheckNames = Array.isArray(v.checks)
+      ? v.checks.filter(c => !c.passed).map(c => c.name)
+      : [];
+
+    return res.json({
+      generatedAt: doc.generatedAt || doc?.forecast_metadata?.forecast_generated_at || null,
+      referenceDate: refDate,
+      ageDays,
+      stale,
+      newsCutoff: v.newsCutoff || null,
+      newestArticleAt: v.newestArticleAt || null,
+      articleCount: v.articleCount ?? doc.final_article_count ?? null,
+      articlesUsedByLLM: doc?.forecast_metadata?.news_evidence_count ?? null,
+      providersResponded: v.providers?.responded ?? [],
+      completeness: v.providers?.completeness ?? null,
+      llmModel: doc?.forecast_metadata?.llm_model || llmMeta.model || null,
+      inputTokens: llmMeta.inputTokens ?? null,
+      outputTokens: llmMeta.outputTokens ?? null,
+      finishReason: llmMeta.finishReason ?? null,
+      verification: {
+        passed: Boolean(v.passed),
+        failedChecks: failedCheckNames
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function getResearchBatch(req, res, next) {
   try {
     const { symbols } = req.body;
@@ -132,15 +190,27 @@ export async function getResearchBatch(req, res, next) {
     
     const uppercaseSymbols = symbols.map(s => s.toUpperCase());
     const results = [];
+    const nyToday = getNyTodayStr();
 
     for (const symbol of uppercaseSymbols) {
-      const latestFilePath = path.join(FORECAST_DIR, symbol, 'latest.json');
-      try {
-        const dataStr = await fs.readFile(latestFilePath, 'utf-8');
-        const data = JSON.parse(dataStr);
-        results.push(data);
-      } catch (err) {
-        // Skip missing forecasts
+      const result = await researchService.getResearchForSymbol(symbol, { forceML: false });
+      if (result?.status === "NO_PERSISTED_FORECAST") continue;
+      if (result?.status === "STALE_FORECAST") {
+        const existingSuccess = await AnalysisRun.findOne({
+          symbol,
+          analysis_date: new Date(nyToday),
+          pipeline_version: PIPELINE_VERSION,
+          status: "SUCCESS"
+        }).catch(() => null);
+        results.push({
+          ...result,
+          symbol,
+          stale: true,
+          age_days: result.age_days,
+          refresh_available: !existingSuccess
+        });
+      } else {
+        results.push(result);
       }
     }
 

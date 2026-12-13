@@ -1,9 +1,9 @@
 {
-  "success": false,
+  "success": true,
   "symbol": "NVDA",
-  "raw_article_count": 214,
-  "valid_article_count": 207,
-  "deduplicated_count": 25,
+  "raw_article_count": 220,
+  "valid_article_count": 213,
+  "deduplicated_count": 28,
   "relevant_count": 119,
   "final_article_count": 119,
   "market_context": {
@@ -75,16 +75,237 @@
   "models": {
     "xgboost": null,
     "newsLstm": null,
-    "llmSynthesis": {}
+    "llmSynthesis": {
+      "symbol": "NVDA",
+      "asOf": "2026-12-08",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -1.14999,
+        "daily_change_percent": -0.87872999,
+        "volume": 1814350236,
+        "volume_vs_average": 4.109056824791348
+      },
+      "technical_context": {
+        "latest_indicators": {
+          "currentPrice": 129.72,
+          "sma20": 151.84300264999996,
+          "sma50": 190.84480193999988,
+          "sma200": 201.17100035750016,
+          "ema9": 143.12306382322438,
+          "ema21": 156.12172543264262,
+          "rsi14": 39.23192496895247,
+          "macd": {
+            "macdLine": -14.81029340877916,
+            "signalLine": 0,
+            "histogram": 0
+          },
+          "bollingerBands": {
+            "upper": 177.04430468597567,
+            "middle": 151.84300264999996,
+            "lower": 126.64170061402424
+          },
+          "atr14": 13.05214307142857,
+          "volatility": 1.3361674695259087,
+          "momentum": -0.14069957997485566,
+          "volumeRatio": 3.975772124866927
+        },
+        "volatility": 1.3361674695259087
+      },
+      "fundamental_context": {
+        "open": 131.28529,
+        "high": 132.92999,
+        "low": 128.75,
+        "previousClose": 130.87,
+        "change": -1.14999,
+        "changePercent": -0.87872999,
+        "volume": 1814350236,
+        "averageVolume": 441549074,
+        "revenue": 177837000000,
+        "netIncome": 118010000000,
+        "profitMargin": 0.6636,
+        "totalCash": 22443000000,
+        "totalDebt": 33366000000,
+        "debtToEquity": null
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-09",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 127.5,
+          "expected_return_percent": -1.71,
+          "scenarios": {
+            "bull": {
+              "target": 131.5,
+              "drivers": [
+                "Strong fundamentals and low valuation relative to peers may support a rebound."
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 129.72,
+              "drivers": [
+                "Current price reflects ongoing bearish technical trend."
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 127.5,
+              "drivers": [
+                "Negative technical indicators, high volume, and regulatory scrutiny could push price lower."
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Negative technical trend",
+            "High trading volume relative to average",
+            "Regulatory scrutiny",
+            "Strong fundamentals"
+          ],
+          "risk_flags": [
+            "High trading volume relative to average",
+            "Negative technical trend",
+            "Regulatory scrutiny",
+            "Potential market volatility"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": []
+        },
+        "day_2": {
+          "date": "2026-12-10",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 125,
+          "expected_return_percent": -3.64,
+          "scenarios": {
+            "bull": {
+              "target": 132,
+              "drivers": [
+                "Strong fundamentals and low valuation relative to peers may support a rebound."
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 129.72,
+              "drivers": [
+                "Current price reflects ongoing bearish technical trend."
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 125,
+              "drivers": [
+                "Negative technical indicators, high volume, and regulatory scrutiny could push price lower."
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Negative technical trend",
+            "High trading volume relative to average",
+            "Regulatory scrutiny",
+            "Strong fundamentals"
+          ],
+          "risk_flags": [
+            "High trading volume relative to average",
+            "Negative technical trend",
+            "Regulatory scrutiny",
+            "Potential market volatility"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": []
+        },
+        "day_3": {
+          "date": "2026-12-11",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 123,
+          "expected_return_percent": -5.18,
+          "scenarios": {
+            "bull": {
+              "target": 133,
+              "drivers": [
+                "Strong fundamentals and low valuation relative to peers may support a rebound."
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 129.72,
+              "drivers": [
+                "Current price reflects ongoing bearish technical trend."
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 123,
+              "drivers": [
+                "Negative technical indicators, high volume, and regulatory scrutiny could push price lower."
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Negative technical trend",
+            "High trading volume relative to average",
+            "Regulatory scrutiny",
+            "Strong fundamentals"
+          ],
+          "risk_flags": [
+            "High trading volume relative to average",
+            "Negative technical trend",
+            "Regulatory scrutiny",
+            "Potential market volatility"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {},
+      "evidence": []
+    }
   },
   "forecast_metadata": {
     "reference_price": 129.72,
     "reference_date": "2026-12-08",
     "forecast_horizon": "3_trading_days",
     "news_evidence_count": 0,
-    "forecast_generated_at": "2026-12-08T21:53:10.464Z",
-    "llm_model": "unknown",
-    "validation_status": "failed"
+    "forecast_generated_at": "2026-12-08T22:21:24.739Z",
+    "llm_model": "openai/gpt-oss-20b",
+    "validation_status": "passed"
   },
   "pipelineStatus": {
     "market": {
@@ -104,19 +325,113 @@
       "recordCount": 119
     },
     "forecast": {
-      "status": "failed"
+      "status": "ready"
     },
     "llm": {
-      "status": "failed",
-      "error": {
-        "code": "OUTPUT_TRUNCATED",
-        "message": "LLM output truncated (finish_reason=length) even after higher max_tokens retry",
-        "provider": "GROQ",
-        "ticker": "NVDA",
-        "stage": "llm_generation"
-      },
-      "metadata": {}
+      "status": "ready",
+      "metadata": {
+        "durationMs": 18662,
+        "inputTokens": 3110,
+        "outputTokens": 1025,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b"
+      }
     }
   },
-  "generatedAt": "2026-12-08T21:53:10.464Z"
+  "generatedAt": "2026-12-08T22:21:24.739Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": true,
+        "expected": "2026-12-08",
+        "actual": "2026-12-08"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 129.72,
+        "actual": 129.72
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "actual": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-08T22:21:26.519Z",
+        "actual": "2026-12-08T19:00:00.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 18.9116",
+        "actual": [
+          4,
+          7,
+          10
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-08T22:21:24.739Z",
+    "referenceDate": "2026-12-08",
+    "newsCutoff": "2026-12-08T22:21:26.519Z",
+    "newestArticleAt": "2026-12-08T19:00:00.000Z",
+    "articleCount": 119,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "sec"
+      ],
+      "completeness": 0.353
+    }
+  }
 }

@@ -51,6 +51,182 @@ class ResearchService {
     return dates;
   }
 
+  _getLastCompletedTradingDay(now = new Date()) {
+    const nyDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
+    const nyWeekdayFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' });
+    const nyHourFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false });
+
+    const todayStr = nyDateFmt.format(now);
+    const nyHour = parseInt(nyHourFmt.format(now), 10);
+    let cursorMs = Date.parse(`${todayStr}T12:00:00Z`);
+
+    // If today is a trading day and NY time >= 16:00 (market close), today is the last completed trading day
+    const todayWd = nyWeekdayFmt.format(new Date(cursorMs));
+    if (todayWd !== 'Sat' && todayWd !== 'Sun' && !NYSE_HOLIDAYS.has(todayStr) && nyHour >= 16) {
+      return todayStr;
+    }
+
+    while (true) {
+      cursorMs -= 86400000;
+      const d = new Date(cursorMs);
+      const wd = nyWeekdayFmt.format(d);
+      const ds = nyDateFmt.format(d);
+      if (wd !== 'Sat' && wd !== 'Sun' && !NYSE_HOLIDAYS.has(ds)) {
+        return ds;
+      }
+    }
+  }
+
+  verifyForecast(result, history = [], articles = [], referenceDate, extra = {}) {
+    const checks = [];
+    const forecastObj = result?.models?.llmSynthesis?.forecast || {};
+    const days = ['day_1', 'day_2', 'day_3'];
+
+    // 1. reference_date === last completed NYSE trading day
+    const lastTradingDay = this._getLastCompletedTradingDay();
+    const actualRefDate = result?.forecast_metadata?.reference_date || null;
+    checks.push({
+      name: 'reference_date_is_last_trading_day',
+      passed: actualRefDate === lastTradingDay,
+      expected: lastTradingDay,
+      actual: actualRefDate
+    });
+
+    // 2. numerical_evidence.current_price === history[last].close
+    const lastClose = history.length > 0 ? history[history.length - 1].close : null;
+    const actualPrice = result?.numerical_evidence?.current_price ?? null;
+    checks.push({
+      name: 'current_price_matches_ohlcv_close',
+      passed: lastClose !== null && actualPrice === lastClose,
+      expected: lastClose,
+      actual: actualPrice
+    });
+
+    // 3. the three forecast dates === next 3 NYSE trading days after reference_date
+    const expectedForecastDates = this._getNextTradingDays(referenceDate, 3);
+    const actualForecastDates = days.map(d => forecastObj?.[d]?.date || null);
+    checks.push({
+      name: 'forecast_dates_match_next_3_trading_days',
+      passed: JSON.stringify(actualForecastDates) === JSON.stringify(expectedForecastDates),
+      expected: expectedForecastDates,
+      actual: actualForecastDates
+    });
+
+    // 4. newest article published_at within 48h of analysis_cutoff
+    const newsCutoff = extra.newsCutoff || result?.generatedAt || new Date().toISOString();
+    const cutoffMs = Date.parse(newsCutoff);
+    const parsedDates = articles
+      .map(a => Date.parse(a.published_at))
+      .filter(t => !isNaN(t));
+    const newestMs = parsedDates.length > 0 ? Math.max(...parsedDates) : null;
+    const newestArticleAt = newestMs !== null ? new Date(newestMs).toISOString() : null;
+    const within48h = newestMs !== null && !isNaN(cutoffMs) && (cutoffMs - newestMs) <= 48 * 3600 * 1000 && (cutoffMs - newestMs) >= 0;
+    checks.push({
+      name: 'newest_article_within_48h',
+      passed: within48h,
+      expected: `<= 48h before ${newsCutoff}`,
+      actual: newestArticleAt
+    });
+
+    // 5. every cited article published_at <= analysis_cutoff (no leakage)
+    const validIds = new Set(articles.map(a => a.article_id || a.articleId || a.id).filter(Boolean));
+    const articleById = new Map(articles.map(a => [a.article_id || a.articleId || a.id, a]));
+    const citedIds = [];
+    for (const d of days) {
+      const f = forecastObj?.[d];
+      if (!f) continue;
+      for (const id of (f.evidence_ids || [])) citedIds.push(id);
+      for (const sc of ['bull', 'base', 'bear']) {
+        for (const id of (f.scenarios?.[sc]?.evidence_ids || [])) citedIds.push(id);
+      }
+    }
+    const leaked = citedIds.filter(id => {
+      const art = articleById.get(id);
+      if (!art?.published_at) return false;
+      return Date.parse(art.published_at) > cutoffMs;
+    });
+    checks.push({
+      name: 'no_future_article_leakage',
+      passed: leaked.length === 0,
+      expected: '0 articles > analysis_cutoff',
+      actual: `${leaked.length} leaked`
+    });
+
+    // 6. every evidence_id in the forecast resolves to an article in that run
+    const unresolved = citedIds.filter(id => !validIds.has(id));
+    checks.push({
+      name: 'evidence_ids_resolve',
+      passed: unresolved.length === 0,
+      expected: '0 unresolved evidence_ids',
+      actual: unresolved.length === 0 ? `all ${citedIds.length} resolved` : unresolved
+    });
+
+    // 7. each day's probabilities sum to 1.0 +/- 0.01
+    const probSums = days.map(d => {
+      const p = forecastObj?.[d]?.probabilities;
+      if (!p) return null;
+      return Number(((p.bull_case || 0) + (p.neutral_case || 0) + (p.bear_case || 0)).toFixed(4));
+    });
+    const probsValid = probSums.every(s => s !== null && Math.abs(s - 1.0) <= 0.01);
+    checks.push({
+      name: 'probabilities_sum_to_one',
+      passed: probsValid,
+      expected: '1.0 +/- 0.01 for all 3 days',
+      actual: probSums
+    });
+
+    // 8. direction recomputed from probabilities === stated direction
+    const dirChecks = days.map(d => {
+      const f = forecastObj?.[d];
+      const p = f?.probabilities;
+      if (!f || !p) return { day: d, ok: false, expected: null, actual: f?.direction || null };
+      const maxVal = Math.max(p.bull_case || 0, p.neutral_case || 0, p.bear_case || 0);
+      const winners = [];
+      if ((p.bull_case || 0) === maxVal) winners.push('bullish');
+      if ((p.neutral_case || 0) === maxVal) winners.push('neutral');
+      if ((p.bear_case || 0) === maxVal) winners.push('bearish');
+      const ok = winners.includes(f.direction);
+      return { day: d, ok, expected: winners.join('|'), actual: f.direction };
+    });
+    checks.push({
+      name: 'direction_matches_probabilities',
+      passed: dirChecks.every(c => c.ok),
+      expected: dirChecks.map(c => c.expected),
+      actual: dirChecks.map(c => c.actual)
+    });
+
+    // 9. (bull.target - bear.target) >= 1 sigma, where sigma = referencePrice * volatility / sqrt(252) * sqrt(3)
+    const refPrice = result?.numerical_evidence?.current_price || 0;
+    const vol = result?.numerical_evidence?.current_volatility || 0;
+    const sigma = (refPrice > 0 && vol > 0) ? (refPrice * vol / Math.sqrt(252) * Math.sqrt(3)) : null;
+    const spreads = days.map(d => {
+      const bullT = forecastObj?.[d]?.scenarios?.bull?.target;
+      const bearT = forecastObj?.[d]?.scenarios?.bear?.target;
+      return (bullT != null && bearT != null) ? Number((bullT - bearT).toFixed(4)) : null;
+    });
+    const spreadValid = sigma !== null && spreads.every(sp => sp !== null && sp >= sigma);
+    checks.push({
+      name: 'target_spread_at_least_1_sigma',
+      passed: spreadValid,
+      expected: sigma !== null ? `>= ${sigma.toFixed(4)}` : 'sigma unavailable',
+      actual: spreads
+    });
+
+    return {
+      passed: checks.every(c => c.passed),
+      checks,
+      generatedAt: result?.generatedAt || new Date().toISOString(),
+      referenceDate,
+      newsCutoff,
+      newestArticleAt,
+      articleCount: articles.length,
+      providers: {
+        responded: extra.providersResponded || [],
+        completeness: extra.completeness ?? null
+      }
+    };
+  }
+
   async getResearchForSymbol(symbol, options = {}) {
     const { forceML = false, audit = false } = options;
     const symbolDir = path.join(FORECAST_DIR, symbol.toUpperCase());
@@ -314,6 +490,23 @@ class ResearchService {
       pipelineStatus,
       generatedAt
     };
+
+    const providersResponded = market?.source ? market.source.split('+').filter(Boolean) : [];
+    const completeness = market?.dataQuality?.completeness != null
+      ? Number((market.dataQuality.completeness / 100).toFixed(3))
+      : null;
+
+    finalResult.verification = this.verifyForecast(
+      finalResult,
+      history,
+      validNewsArticles,
+      canonicalAsOf,
+      {
+        newsCutoff: news?.metadata?.analysis_cutoff || generatedAt,
+        providersResponded,
+        completeness
+      }
+    );
 
     const auditArtifact = {
       testMetadata: {

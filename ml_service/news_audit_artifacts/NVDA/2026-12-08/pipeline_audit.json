@@ -1,7 +1,7 @@
 {
   "testMetadata": {
     "symbol": "NVDA",
-    "executedAt": "2026-12-08T21:53:10.464Z"
+    "executedAt": "2026-12-08T22:21:24.739Z"
   },
   "pipelineStatus": {
     "market": {
@@ -21,18 +21,17 @@
       "recordCount": 119
     },
     "forecast": {
-      "status": "failed"
+      "status": "ready"
     },
     "llm": {
-      "status": "failed",
-      "error": {
-        "code": "OUTPUT_TRUNCATED",
-        "message": "LLM output truncated (finish_reason=length) even after higher max_tokens retry",
-        "provider": "GROQ",
-        "ticker": "NVDA",
-        "stage": "llm_generation"
-      },
-      "metadata": {}
+      "status": "ready",
+      "metadata": {
+        "durationMs": 18662,
+        "inputTokens": 3110,
+        "outputTokens": 1025,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b"
+      }
     }
   }
 }

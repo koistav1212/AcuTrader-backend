@@ -1,9 +1,9 @@
 {
   "success": false,
   "symbol": "NVDA",
-  "raw_article_count": 214,
-  "valid_article_count": 207,
-  "deduplicated_count": 25,
+  "raw_article_count": 220,
+  "valid_article_count": 213,
+  "deduplicated_count": 28,
   "relevant_count": 119,
   "final_article_count": 119,
   "market_context": {
@@ -82,7 +82,7 @@
     "reference_date": "2026-12-08",
     "forecast_horizon": "3_trading_days",
     "news_evidence_count": 0,
-    "forecast_generated_at": "2026-12-08T21:53:10.464Z",
+    "forecast_generated_at": "2026-12-08T22:20:01.526Z",
     "llm_model": "unknown",
     "validation_status": "failed"
   },
@@ -118,5 +118,100 @@
       "metadata": {}
     }
   },
-  "generatedAt": "2026-12-08T21:53:10.464Z"
+  "generatedAt": "2026-12-08T22:20:01.526Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": true,
+        "expected": "2026-12-08",
+        "actual": "2026-12-08"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 129.72,
+        "actual": 129.72
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": false,
+        "expected": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11"
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-08T22:20:04.242Z",
+        "actual": "2026-12-08T19:00:00.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": false,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": false,
+        "expected": [
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 18.9116",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-08T22:20:01.526Z",
+    "referenceDate": "2026-12-08",
+    "newsCutoff": "2026-12-08T22:20:04.242Z",
+    "newestArticleAt": "2026-12-08T19:00:00.000Z",
+    "articleCount": 119,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "sec"
+      ],
+      "completeness": 0.353
+    }
+  }
 }
