@@ -1,5 +1,4 @@
 import axios from "axios";
-import * as cheerio from "cheerio";
 import crypto from "crypto";
 
 class NewsService {
@@ -18,15 +17,13 @@ class NewsService {
     const window_start = window_start_date.toISOString();
     const window_end = analysis_cutoff;
 
-    const [finnhubNews, googleNews, tavilyNews] = await Promise.allSettled([
+    const [finnhubNews, tavilyNews] = await Promise.allSettled([
       this.fetchFinnhub(symbol, days, window_start_date, window_end_date),
-      this.fetchGoogleNews(symbol, days),
       this.fetchTavily(symbol, days)
     ]);
 
     let combined = [];
     if (finnhubNews.status === "fulfilled") combined.push(...finnhubNews.value);
-    if (googleNews.status === "fulfilled") combined.push(...googleNews.value);
     if (tavilyNews.status === "fulfilled") combined.push(...tavilyNews.value);
 
     let raw_articles = combined.length;
@@ -190,7 +187,6 @@ class NewsService {
         windowEnd: window_end,
         providerCounts: {
           finnhub: finnhubNews.status === "fulfilled" ? finnhubNews.value.length : 0,
-          google: googleNews.status === "fulfilled" ? googleNews.value.length : 0,
           tavily: tavilyNews.status === "fulfilled" ? tavilyNews.value.length : 0,
         },
         articles: allArticles
@@ -243,44 +239,6 @@ class NewsService {
       });
     } catch (err) {
       console.warn(`Finnhub fetch failed for ${symbol}`);
-      return [];
-    }
-  }
-
-  async fetchGoogleNews(symbol, days) {
-    try {
-      const url = `https://news.google.com/rss/search?q=${symbol}+when:${days}d`;
-      const response = await axios.get(url, { timeout: 8000 });
-      const $ = cheerio.load(response.data, { xmlMode: true });
-      
-      const articles = [];
-      $('item').each((i, el) => {
-        // Removed artificial limit of 10
-        const headline = $(el).find('title').text();
-        const url = $(el).find('link').text();
-        const pubDateRaw = $(el).find('pubDate').text();
-        const pubDate = new Date(pubDateRaw);
-        
-        articles.push({
-          article_id: this._generateId(url || headline),
-          symbol,
-          title: headline,
-          summary: "",
-          clean_text: "",
-          source: "Google News",
-          publisher: $(el).find('source').text() || "Google News",
-          url,
-          canonical_url: url,
-          published_at: isNaN(pubDate.getTime()) ? null : pubDate.toISOString(),
-          ingested_at: new Date().toISOString(),
-          date: isNaN(pubDate.getTime()) ? null : pubDate.toISOString().split("T")[0],
-          retrieval_source: "GoogleNews"
-        });
-      });
-      return articles;
-    } catch (err) {
-      const status = err.response?.status ? `HTTP_${err.response.status}` : (err.code || 'NO_CODE');
-      console.warn(`Google News fetch failed for ${symbol} (${status}): ${err.message}`);
       return [];
     }
   }

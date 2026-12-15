@@ -1,0 +1,2 @@
+- Audit script assumes the API blocks fresh runs; test the ML endpoint directly instead.
+- Use `?force=true` or a mocked request when the API is bypassed for audit runs.
