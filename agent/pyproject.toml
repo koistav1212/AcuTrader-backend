@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acutrader-agent"
+version = "0.1.0"
+description = "LangGraph agent that answers natural-language questions about why a stock moved, backed by AcuTrader's news/market APIs and FinBERT scoring."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "pydantic>=2",
+    "httpx>=0.27",
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+]
+# ml-service (FinBERT sentiment/impact scoring) is a local sibling package, not published —
+# install it explicitly: `pip install -e ../ml_service` before installing this package.
+# See requirements.txt, which pins both in the right order for a single `pip install -r`.
+
+[tool.setuptools.packages.find]
+where = ["src"]

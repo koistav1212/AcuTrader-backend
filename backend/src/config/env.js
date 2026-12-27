@@ -11,5 +11,6 @@ export const config = {
   mongoUri: process.env.MONGODB_URI || process.env.MONGO_URI,
   
   pythonServiceUrl: process.env.PYTHON_SERVICE_URL || "http://localhost:8000",
+  agentServiceUrl: process.env.AGENT_SERVICE_URL || "http://localhost:8100",
   backendUrl: process.env.BACKEND_URL || (process.env.NODE_ENV === "production" ? "https://acutrader-backend.onrender.com" : "http://localhost:4000")
 };

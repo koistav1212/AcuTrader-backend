@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: ml-service
+Version: 0.1.0
+Summary: AcuTrader ML service: news scoring (FinBERT sentiment, impact, embeddings) and technical/fundamental feature computation.
+Requires-Python: >=3.10
+Requires-Dist: pandas>=2
+Requires-Dist: numpy>=1.26
+Requires-Dist: torch>=2
+Requires-Dist: transformers>=4.40
+Requires-Dist: sentence-transformers>=2.7

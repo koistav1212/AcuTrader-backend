@@ -13,6 +13,8 @@ import mlRoutes from "./routes/ml.route.js";
 import newsRoutes from "./modules/news/news.routes.js";
 import forecastRoutes from "./modules/forecast/forecast.routes.js";
 import researchRoutes from "./modules/research/research.routes.js";
+import askRoutes from "./modules/ask/ask.routes.js";
+import insightsRoutes from "./modules/insights/insights.routes.js";
 import llmProvider from "./modules/llm/llm.provider.js";
 
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -81,6 +83,8 @@ app.use("/api/ml", mlRoutes);
 app.use("/api/news", newsRoutes);
 app.use("/api/forecast", forecastRoutes);
 app.use("/api/research", researchRoutes);
+app.use("/api/ask", askRoutes);
+app.use("/api/insights", insightsRoutes);
 
 app.get("/api/health/providers", async (req, res) => {
   if (llmProvider.preflightPromise) {

@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/acutrader
+      PYTHON_SERVICE_URL: http://ml_service:8000
+      AGENT_SERVICE_URL: http://agent:8100
+    depends_on:
+      - mongo
+      - ml_service
+      - agent
+
+  ml_service:
+    build:
+      context: ./ml_service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    # NOTE: /predict is pre-existing-broken (missing forecasting/ensemble.py, strategy.py,
+    # market_data.py). Kept here for deployment parity with render.yaml; the agent service
+    # does not call this container.
+
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    ports:
+      - "8100:8100"
+    env_file:
+      - ./backend/.env
+    environment:
+      BACKEND_URL: http://backend:4000
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

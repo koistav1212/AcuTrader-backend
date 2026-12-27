@@ -1,0 +1,5 @@
+pandas>=2
+numpy>=1.26
+torch>=2
+transformers>=4.40
+sentence-transformers>=2.7

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-service"
+version = "0.1.0"
+description = "AcuTrader ML service: news scoring (FinBERT sentiment, impact, embeddings) and technical/fundamental feature computation."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2",
+    "numpy>=1.26",
+    "torch>=2",
+    "transformers>=4.40",
+    "sentence-transformers>=2.7",
+]
+
+# Only news/, calibration/, features/ are packaged here (verified importable in isolation).
+# app.py and forecasting/ are a separate, pre-existing FastAPI service with known missing
+# modules (strategy.py, market_data.py, forecasting/ensemble.py) that this package does not
+# depend on or attempt to fix.
+[tool.setuptools]
+package-dir = { "ml_service" = "." }
+packages = [
+    "ml_service",
+    "ml_service.news",
+    "ml_service.calibration",
+    "ml_service.features",
+]

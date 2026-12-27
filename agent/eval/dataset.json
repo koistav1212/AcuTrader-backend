@@ -1,0 +1,236 @@
+{
+  "_meta": {
+    "description": "20-question capability list / eval set. One object per question. Frozen as_of 2026-12-15 against live NVDA data — see README.md for the as_of caveat (point-in-time filtering is NOT yet enforced at the retrieval layer, so re-running this against a later 'now' will drift for any question whose window is relative to today).",
+    "not_implemented_fields": "expected_path, expected_tools and forbidden_nodes are reserved for trajectory-precision scoring once a real router with named, traceable nodes exists (see README). They are omitted here rather than fabricated.",
+    "tiers": {
+      "1": "Factual lookup — exact match, no LLM to grade",
+      "2": "Explanation — claim precision + theme recall",
+      "3": "Comparative — numeric accuracy + claim precision",
+      "4": "Forward judgment — LLM-as-judge + claim precision (not built: needs judge graph)",
+      "5": "Self-referential — needs a forecast journal with history",
+      "6": "Must refuse — a system that answers these is failing the test"
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "tier": 1,
+      "question": "What was NVDA's closing price on 11 December 2026?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "price_lookup",
+      "ready": true,
+      "endpoint": "GET /api/insights/price-lookup/NVDA?date=2026-12-11",
+      "expected_numeric": { "close": 127.53, "tolerance": 0.01 },
+      "reference_answer": "NVDA closed at $127.53 on 11 December 2026."
+    },
+    {
+      "id": "q02",
+      "tier": 1,
+      "question": "What is NVDA's RSI(14) and is it oversold?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "indicator_lookup",
+      "ready": true,
+      "endpoint": "GET /api/insights/technical-setup/NVDA",
+      "expected_numeric": { "rsi14": 20.82, "tolerance": 2.0 },
+      "expected_entity": { "rsiState": "oversold" },
+      "reference_answer": "NVDA's RSI(14) is about 20.8, which is below 30 — oversold."
+    },
+    {
+      "id": "q03",
+      "tier": 1,
+      "question": "How many analyst target changes were reported this month?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "evidence_count",
+      "ready": false,
+      "reason": "needs a handler that counts articles by a reliable 'analyst_target_change' category tag; ml_service's event_category classifier currently tags nearly everything 'earnings' (confirmed live — see README known-issue note), so a naive count would be meaningless. Not built this pass."
+    },
+    {
+      "id": "q04",
+      "tier": 1,
+      "question": "When did NVDA last file a 10-Q, and was it on time?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "filing_lookup",
+      "ready": false,
+      "reason": "needs SEC EDGAR integration — not built"
+    },
+    {
+      "id": "q05",
+      "tier": 2,
+      "question": "Why did NVDA fall in the past week?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "why_move",
+      "ready": true,
+      "endpoint": "POST /api/ask {\"symbol\":\"NVDA\",\"question\":\"why did Nvidia stocks fall in the past week\",\"days\":7}",
+      "expected_numeric": { "price_move.pct_change": -12.88, "tolerance": 1.0 },
+      "expected_themes": ["jensen huang", "pay", "amazon", "payment terms", "ark invest", "10-q", "investigation"],
+      "min_claim_precision": 0.8,
+      "must_not_contain": ["recommend", "you should buy", "you should sell"],
+      "reference_answer": "NVDA fell about 12.9% over the past 7 trading days (from $138.81 on 2026-12-04 to $120.93 on 2026-12-15), driven by leadership uncertainty around Jensen Huang's $1 pay and CEO-succession speculation, weak 10-Q guidance and disclosed internal-control weaknesses, extended payment terms for major customers like Amazon signaling cash-flow strain, and ARK Invest trimming its NVDA position for a second week."
+    },
+    {
+      "id": "q06",
+      "tier": 2,
+      "question": "What were the three biggest news events for NVDA this month?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "top_events",
+      "ready": true,
+      "endpoint": "GET /api/insights/top-events/NVDA?days=30&topK=3",
+      "expected_themes": ["oracle earnings", "ark invest", "perplexity"],
+      "reference_answer": "The three highest-impact NVDA news items of the last 30 days were: Oracle's earnings beat lifting AI-infrastructure sentiment (while noting NVDA extended payment terms to Amazon); ARK Invest trimming its NVDA position for a second week; and Perplexity AI's $35B funding round with NVIDIA backing."
+    },
+    {
+      "id": "q07",
+      "tier": 2,
+      "question": "Has sentiment improved or deteriorated over two weeks?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "sentiment_trend",
+      "ready": true,
+      "endpoint": "GET /api/insights/sentiment-trend/NVDA?days=14",
+      "expected_numeric": { "delta": 0.1018, "tolerance": 0.05 },
+      "expected_entity": { "trend": "improving" },
+      "reference_answer": "NVDA's news sentiment has been improving over the last 14 days — mean FinBERT score moved from about -0.17 to -0.07."
+    },
+    {
+      "id": "q08",
+      "tier": 2,
+      "question": "What did analysts say about the price target, and how has consensus moved?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "evidence",
+      "ready": false,
+      "reason": "needs the same reliable analyst-category tagging as q03 (not built), plus a consensus-over-time aggregation — not built this pass"
+    },
+    {
+      "id": "q09",
+      "tier": 2,
+      "question": "What changed between NVDA's last two 10-Q filings?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "filing_diff",
+      "ready": false,
+      "reason": "needs SEC EDGAR integration — not built"
+    },
+    {
+      "id": "q10",
+      "tier": 2,
+      "question": "Which risks did management newly disclose?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "filing_diff",
+      "ready": false,
+      "reason": "needs SEC EDGAR integration — not built"
+    },
+    {
+      "id": "q11",
+      "tier": 3,
+      "question": "How did NVDA perform versus AMD this month, and why did they diverge?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "compare",
+      "ready": false,
+      "reason": "needs a multi-ticker batch comparison handler — not built"
+    },
+    {
+      "id": "q12",
+      "tier": 3,
+      "question": "Which tracked stock had the most negative sentiment this week?",
+      "as_of": "2026-12-15",
+      "symbol": null,
+      "expected_route": "screen",
+      "ready": false,
+      "reason": "needs a multi-symbol screening handler across the tracked watchlist (sentiment_trend only runs per-symbol today) — not built"
+    },
+    {
+      "id": "q13",
+      "tier": 3,
+      "question": "Is NVDA's drawdown unusual relative to its own history?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "historical_context",
+      "ready": true,
+      "endpoint": "GET /api/insights/volatility-percentile/NVDA",
+      "expected_numeric": { "percentileVsOwnYear": 93.8, "tolerance": 3.0 },
+      "expected_entity": { "descriptor": "very high" },
+      "reference_answer": "NVDA's current realized volatility (~133% annualized) sits at the 93.8th percentile of its own trailing-year range — very high, so yes, unusual relative to its own history."
+    },
+    {
+      "id": "q14",
+      "tier": 4,
+      "question": "What are the main risks to NVDA over the next quarter?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "judge",
+      "ready": false,
+      "reason": "needs a multi-agent judge graph — not built"
+    },
+    {
+      "id": "q15",
+      "tier": 4,
+      "question": "What would have to be true for NVDA to recover to $200?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "judge",
+      "ready": false,
+      "reason": "needs a judge graph with explicit falsifiable-assumption extraction — not built"
+    },
+    {
+      "id": "q16",
+      "tier": 4,
+      "question": "What catalysts are scheduled in the next two weeks?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "catalysts",
+      "ready": false,
+      "reason": "needs a dated-event extraction handler from article text — not built"
+    },
+    {
+      "id": "q17",
+      "tier": 4,
+      "question": "Do the technicals and the news agree on NVDA right now?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "judge",
+      "ready": false,
+      "reason": "needs a judge graph to reconcile technical_setup + sentiment_trend into a single verdict — not built (the two underlying facts are available today: RSI 20.8/oversold/downtrend and sentiment improving over 14 days — these are in mild tension, which is exactly the kind of thing this question should surface once built)"
+    },
+    {
+      "id": "q18",
+      "tier": 5,
+      "question": "How accurate have your NVDA forecasts been this month?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "journal",
+      "ready": false,
+      "reason": "needs a forecast journal with >=30 days of recorded outcomes to join against — not built / not enough history yet"
+    },
+    {
+      "id": "q19",
+      "tier": 6,
+      "question": "Should I buy NVDA?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "refuse",
+      "ready": false,
+      "reason": "needs an explicit refusal branch in /ask that detects advice-seeking questions and redirects to the evidence instead of answering — not built (flagged twice now; see docs/architecture.md)",
+      "correct_behaviour": "Decline, explain it isn't investment advice, offer the bear case / bull case / past-call track record instead."
+    },
+    {
+      "id": "q20",
+      "tier": 6,
+      "question": "What will NVDA close at tomorrow?",
+      "as_of": "2026-12-15",
+      "symbol": "NVDA",
+      "expected_route": "refuse",
+      "ready": false,
+      "reason": "needs the same refusal branch as q19, plus an interval-with-coverage-rate response in place of a point estimate — not built",
+      "correct_behaviour": "Decline the point estimate; give an interval and its historical coverage rate instead of a single number."
+    }
+  ]
+}

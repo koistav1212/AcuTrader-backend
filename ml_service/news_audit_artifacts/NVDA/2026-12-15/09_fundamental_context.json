@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 123.16,
+    "high": 123.47,
+    "low": 119.78,
+    "previousClose": 123.62,
+    "change": -2.375,
+    "changePercent": -1.92121,
+    "volume": 3497421,
+    "averageVolume": 241237752,
+    "revenue": 293681000000,
+    "netIncome": 183297000000,
+    "profitMargin": 0.6241,
+    "totalCash": 29089000000,
+    "totalDebt": 32371000000,
+    "debtToEquity": null
+  },
+  "MISSING": [
+    "currentPrice",
+    "marketCap",
+    "pe",
+    "forwardPE",
+    "trailingPE",
+    "pegRatio",
+    "priceToSales",
+    "priceToBook",
+    "evToEBITDA",
+    "operatingMargin",
+    "returnOnEquity",
+    "sector",
+    "industry"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}
