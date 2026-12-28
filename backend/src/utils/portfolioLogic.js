@@ -5,13 +5,15 @@
 
 /**
  * Calculate Account Equity
- * Equity = Cash Balance + Unrealized P&L
+ * Equity = Cash Balance + Current Market Value of all open positions
+ * (Cash already reflects cost basis deducted on entry, so adding only
+ * unrealized P&L here would drop the cost basis from the total.)
  * @param {number} balance - Current cash balance
- * @param {number} unrealizedPnl - Total unrealized P&L from all open positions
+ * @param {number} totalMarketValue - Sum of (quantity * currentPrice) across all open positions
  * @returns {number}
  */
-export const calculateEquity = (balance, unrealizedPnl) => {
-  return balance + unrealizedPnl;
+export const calculateEquity = (balance, totalMarketValue) => {
+  return balance + totalMarketValue;
 };
 
 /**

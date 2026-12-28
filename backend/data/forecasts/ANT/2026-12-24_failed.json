@@ -1,0 +1,214 @@
+{
+  "success": false,
+  "symbol": "ANT",
+  "raw_article_count": 246,
+  "valid_article_count": 246,
+  "deduplicated_count": 0,
+  "relevant_count": 104,
+  "final_article_count": 104,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 154.89999,
+      "high": 161.87,
+      "low": 154.52,
+      "previousClose": 152.91,
+      "change": 4.14,
+      "changePercent": 2.70747,
+      "volume": 104027100,
+      "averageVolume": 196935800,
+      "marketCap": 2099000000000.0002,
+      "priceToSales": 59.4986,
+      "priceToBook": 274.8764,
+      "revenue": 35280000000,
+      "netIncome": -120900000000,
+      "operatingMargin": -11.61,
+      "totalCash": 131840000000,
+      "debtToEquity": 17.3073,
+      "sector": "Technology",
+      "industry": "Technology"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA",
+      "profitMargin",
+      "returnOnEquity",
+      "totalDebt"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 157.050003,
+    "sma20": 126.47050055000003,
+    "sma50": null,
+    "sma200": null,
+    "ema9": 142.32938622175183,
+    "ema21": 128.59950525286425,
+    "rsi14": 67.12253448072795,
+    "macd": null,
+    "bollingerBands": {
+      "upper": 160.3038012964813,
+      "middle": 126.47050055000003,
+      "lower": 92.63719980351874
+    },
+    "atr14": 11.820000357142858,
+    "volatility": 0.968094055700908,
+    "momentum": 0.35762450726141076,
+    "volumeRatio": 0.5875967979459352
+  },
+  "numerical_evidence": {
+    "news_volume": 104,
+    "current_price": 157.050003,
+    "current_volatility": 0.968094055700908,
+    "trend_regime": null,
+    "volume_anomaly": 0.5875967979459352
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {}
+  },
+  "forecast_metadata": {
+    "reference_price": 157.050003,
+    "reference_date": "2026-12-24",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-28T12:38:24.888Z",
+    "llm_model": "unknown",
+    "validation_status": "failed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 18
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 25
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 104
+    },
+    "forecast": {
+      "status": "failed"
+    },
+    "llm": {
+      "status": "failed",
+      "error": {
+        "code": "PROVIDER_RATE_LIMIT",
+        "message": "Failed after 3 attempts. Last error: Too Many Requests",
+        "provider": "OPENROUTER",
+        "ticker": "ANT",
+        "stage": "truncation_retry"
+      },
+      "metadata": {}
+    }
+  },
+  "generatedAt": "2026-12-28T12:38:24.888Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": true,
+        "expected": "2026-12-24",
+        "actual": "2026-12-24"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 157.050003,
+        "actual": 157.050003
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": false,
+        "expected": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-28T12:38:25.529Z",
+        "actual": "2026-12-24T22:15:00.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": false,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": false,
+        "expected": [
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 16.5888",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T12:38:24.888Z",
+    "referenceDate": "2026-12-24",
+    "newsCutoff": "2026-12-28T12:38:25.529Z",
+    "newestArticleAt": "2026-12-24T22:15:00.000Z",
+    "articleCount": 104,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo"
+      ],
+      "completeness": 0.779
+    }
+  }
+}

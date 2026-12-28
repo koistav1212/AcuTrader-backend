@@ -13,6 +13,75 @@ function getNyTodayStr() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 }
 
+/**
+ * Kicks off a forceML pipeline run for a symbol in the background (fire-and-forget).
+ * Used when a GET request finds no persisted forecast, so the *next* request for
+ * this symbol is served from Mongo instead of leaving it permanently "not_ready".
+ * Deduplicated via inFlightRefreshes so concurrent requests don't trigger duplicate
+ * (costly) LLM calls for the same symbol.
+ * @returns {boolean} true if a background run was started, false if one was already in flight
+ */
+function triggerBackgroundRefresh(upperSymbol) {
+  if (inFlightRefreshes.has(upperSymbol)) return false;
+  inFlightRefreshes.set(upperSymbol, true);
+
+  (async () => {
+    const nyToday = getNyTodayStr();
+    const analysisDate = new Date(nyToday);
+    let run = null;
+    try {
+      const existingRun = await AnalysisRun.findOne({
+        symbol: upperSymbol,
+        analysis_date: analysisDate,
+        pipeline_version: PIPELINE_VERSION
+      }).catch(() => null);
+
+      if (existingRun?.status === "SUCCESS" || existingRun?.status === "RUNNING") {
+        return; // Already handled or already in progress on another process/worker
+      }
+
+      run = existingRun
+        ? await AnalysisRun.findByIdAndUpdate(existingRun._id, {
+            status: "RUNNING",
+            started_at: new Date()
+          }, { new: true }).catch(() => existingRun)
+        : await AnalysisRun.create({
+            symbol: upperSymbol,
+            analysis_date: analysisDate,
+            pipeline_version: PIPELINE_VERSION,
+            status: "RUNNING",
+            started_at: new Date()
+          }).catch(() => null);
+
+      console.log(`[ResearchOnDemand] Triggering background forecast run for ${upperSymbol}`);
+      const result = await researchService.getResearchForSymbol(upperSymbol, { forceML: true, audit: false });
+
+      const finalStatus = result?.success ? "SUCCESS" : (result?.status === "insufficient_input_data" ? "INSUFFICIENT_DATA" : "FAILED");
+      if (run?._id) {
+        await AnalysisRun.findByIdAndUpdate(run._id, {
+          status: finalStatus,
+          completed_at: new Date(),
+          error: finalStatus === "SUCCESS" ? undefined : (result?.pipelineStatus?.llm?.error?.message || result?.status || "Unknown failure")
+        }).catch(() => {});
+      }
+      console.log(`[ResearchOnDemand] Background forecast run for ${upperSymbol} finished: ${finalStatus}`);
+    } catch (err) {
+      console.error(`[ResearchOnDemand] Background forecast run for ${upperSymbol} threw:`, err.message);
+      if (run?._id) {
+        await AnalysisRun.findByIdAndUpdate(run._id, {
+          status: "FAILED",
+          completed_at: new Date(),
+          error: err.message
+        }).catch(() => {});
+      }
+    } finally {
+      inFlightRefreshes.delete(upperSymbol);
+    }
+  })();
+
+  return true;
+}
+
 export async function getResearch(req, res, next) {
   try {
     const { symbol } = req.params;
@@ -38,10 +107,14 @@ export async function getResearch(req, res, next) {
     }
 
     if (result?.status === "NO_PERSISTED_FORECAST") {
+      const triggered = triggerBackgroundRefresh(upperSymbol);
       return res.status(200).json({
         success: false,
         status: "not_ready",
-        message: "No daily forecast available for this symbol. The nightly pipeline has not processed it yet."
+        message: triggered
+          ? "No daily forecast available yet. A background analysis run has been triggered for this symbol — check back in about a minute."
+          : "No daily forecast available for this symbol yet. An analysis run is already in progress — check back shortly.",
+        refresh_triggered: triggered
       });
     }
 

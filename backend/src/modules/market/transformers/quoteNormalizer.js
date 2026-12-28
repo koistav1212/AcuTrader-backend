@@ -38,7 +38,11 @@ const QUOTE_FIELDS = [
   'returnOnAssets', 'returnOnEquity',
   'totalCash', 'totalDebt', 'debtToEquity', 'leveredFreeCashFlow',
   'sector', 'industry', 'description', 'employees',
-  'analystRating', 'targetMeanPrice', 'targetLowPrice', 'targetHighPrice', 'numberOfAnalystOpinions'
+  'analystRating', 'targetMeanPrice', 'targetLowPrice', 'targetHighPrice', 'numberOfAnalystOpinions',
+  // Added from Finnhub's profile2 / metric / recommendation endpoints (free tier).
+  'ipoDate', 'sharesOutstanding', 'floatShares', 'website',
+  'currentRatio', 'quickRatio', 'cashPerShare', 'grossMargin', 'revenueGrowthYoY',
+  'analystRecommendation'
 ];
 
 // Metadata fields (not counted for data quality)
@@ -104,6 +108,8 @@ export function normalizeQuote(provider, rawData, symbol) {
       return normalizeYahoo(rawData, symbol);
     case 'finnhub':
       return normalizeFinnhub(rawData, symbol);
+    case 'fmp':
+      return normalizeFmp(rawData, symbol);
     default:
       return createCanonicalQuote();
   }
@@ -152,6 +158,11 @@ function normalizeTwelveData(raw, symbol) {
   q.peRatio = parseNumber(raw.pe);
   q.eps = parseNumber(raw.eps);
   q.dividendYield = parseNumber(raw.dividend_yield);
+
+  if (typeof raw.is_market_open === 'boolean') {
+    q.marketState = raw.is_market_open ? 'REGULAR' : 'CLOSED';
+  }
+  q.tradeTime = raw.last_quote_at ? parseDate(raw.last_quote_at) : (raw.timestamp ? parseDate(raw.timestamp) : null);
 
   q.timestamp = raw.timestamp
     ? parseDate(raw.timestamp)
@@ -276,15 +287,19 @@ function normalizeSec(raw, symbol) {
   setField('netIncome', ['NetIncomeLoss']);
   setField('totalCash', ['CashAndCashEquivalentsAtCarryingValue']);
   setField('totalDebt', ['LongTermDebt', 'DebtCurrent']); // Simplified
-  
-  // Other potential fields from SEC:
-  // OperatingIncomeLoss, GrossProfit, Assets, Liabilities, StockholdersEquity, NetCashProvidedByOperatingActivities
-  
+
   const epsRes = getFactValue(['EarningsPerShareBasic']);
   if (epsRes) { q.eps = epsRes.val; q.fieldAsOf.eps = epsRes.asOf; }
-  
+
   const dilutedEpsRes = getFactValue(['EarningsPerShareDiluted']);
   if (dilutedEpsRes) { q.dilutedEPS = dilutedEpsRes.val; q.fieldAsOf.dilutedEPS = dilutedEpsRes.asOf; }
+
+  // Stockholders' equity -> debtToEquity
+  const equityRes = getFactValue(['StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest']);
+  if (equityRes && equityRes.val !== 0 && q.totalDebt !== null) {
+    q.debtToEquity = +(q.totalDebt / equityRes.val).toFixed(4);
+    q.fieldAsOf.debtToEquity = equityRes.asOf;
+  }
 
   q.timestamp = new Date().toISOString();
   return q;
@@ -462,6 +477,48 @@ function _yahooPercentField(val) {
 
 // ── Finnhub ──────────────────────────────────────────────────────────────────
 
+// Finnhub's profile2 'finnhubIndustry' is a coarse industry label. Only labels that map
+// unambiguously to a GICS-style sector are listed; anything else leaves sector empty.
+const FINNHUB_INDUSTRY_TO_SECTOR = {
+  'Technology': 'Technology',
+  'Semiconductors': 'Technology',
+  'Software': 'Technology',
+  'Communications': 'Communication Services',
+  'Media': 'Communication Services',
+  'Telecommunication': 'Communication Services',
+  'Banking': 'Financial Services',
+  'Financial Services': 'Financial Services',
+  'Insurance': 'Financial Services',
+  'Pharmaceuticals': 'Healthcare',
+  'Biotechnology': 'Healthcare',
+  'Health Care': 'Healthcare',
+  'Life Sciences Tools & Services': 'Healthcare',
+  'Retail': 'Consumer Cyclical',
+  'Automobiles': 'Consumer Cyclical',
+  'Hotels, Restaurants & Leisure': 'Consumer Cyclical',
+  'Beverages': 'Consumer Defensive',
+  'Food Products': 'Consumer Defensive',
+  'Energy': 'Energy',
+  'Oil & Gas': 'Energy',
+  'Utilities': 'Utilities',
+  'Real Estate': 'Real Estate',
+  'Aerospace & Defense': 'Industrials',
+  'Machinery': 'Industrials',
+  'Airlines': 'Industrials',
+  'Chemicals': 'Basic Materials',
+  'Metals & Mining': 'Basic Materials'
+};
+
+// Same scale Yahoo uses for recommendationMean (1 = strong buy ... 5 = strong sell) and the
+// same key style as Yahoo's recommendationKey, so either provider's rating reads the same.
+function _ratingFromMeanScore(score) {
+  if (score <= 1.5) return 'strong_buy';
+  if (score <= 2.5) return 'buy';
+  if (score <= 3.5) return 'hold';
+  if (score <= 4.5) return 'underperform';
+  return 'sell';
+}
+
 function normalizeFinnhub(raw, symbol) {
   const q = createCanonicalQuote();
 
@@ -485,6 +542,190 @@ function normalizeFinnhub(raw, symbol) {
   q.previousClose = parseNumber(raw.pc);
 
   q.timestamp = raw.t ? parseDate(raw.t) : new Date().toISOString();
+
+  // --- Company profile (/stock/profile2) ---
+  const profile = raw.profile || {};
+  q.name = validOrNull(profile.name);
+  q.exchange = validOrNull(profile.exchange);
+  q.currency = validOrNull(profile.currency);
+  q.industry = validOrNull(profile.finnhubIndustry);
+  if (typeof profile.marketCapitalization === 'number') {
+    q.marketCap = profile.marketCapitalization * 1_000_000; // Finnhub reports in millions USD
+  }
+
+  // --- Key metrics (/stock/metric) ---
+  const m = raw.metric || {};
+  q.beta = parseNumber(m.beta);
+  q.fiftyTwoWeekHigh = parseNumber(m['52WeekHigh']);
+  q.fiftyTwoWeekLow = parseNumber(m['52WeekLow']);
+  if (typeof m['10DayAverageTradingVolume'] === 'number') {
+    q.averageVolume10Day = m['10DayAverageTradingVolume'] * 1_000_000;
+  }
+  if (typeof m['3MonthAverageTradingVolume'] === 'number') {
+    q.averageVolume3Month = m['3MonthAverageTradingVolume'] * 1_000_000;
+  }
+  q.trailingPE = parseNumber(m.peTTM) ?? parseNumber(m.peInclExtraTTM) ?? parseNumber(m.peExclExtraTTM);
+  q.peRatio = q.trailingPE ?? parseNumber(m.peNormalizedAnnual);
+  q.priceToBook = parseNumber(m.pbQuarterly) ?? parseNumber(m.pbAnnual);
+  q.priceToSales = parseNumber(m.psTTM) ?? parseNumber(m.psAnnual);
+  q.eps = parseNumber(m.epsInclExtraItemsTTM) ?? parseNumber(m.epsExclExtraItemsTTM);
+  q.epsTTM = q.eps;
+  q.dividendYield = parseNumber(m.dividendYieldIndicatedAnnual);
+  q.dividendRate = parseNumber(m.dividendPerShareAnnual);
+  q.operatingMargin = parseNumber(m.operatingMarginTTM);
+  q.returnOnAssets = parseNumber(m.roaTTM);
+  q.returnOnEquity = parseNumber(m.roeTTM);
+  q.profitMargin = parseNumber(m.netProfitMarginTTM);
+  q.debtToEquity = parseNumber(m['totalDebt/totalEquityQuarterly']) ?? parseNumber(m['totalDebt/totalEquityAnnual']);
+  // 'pb' is the current price-to-book; the period-specific keys are often absent for new listings.
+  q.priceToBook = q.priceToBook ?? parseNumber(m.pb);
+  // roaRfy = return on assets for the most recent fiscal year, used when no TTM figure exists.
+  q.returnOnAssets = q.returnOnAssets ?? parseNumber(m.roaRfy);
+  q.returnOnEquity = q.returnOnEquity ?? parseNumber(m.roeRfy);
+  q.currentRatio = parseNumber(m.currentRatioQuarterly) ?? parseNumber(m.currentRatioAnnual);
+  q.quickRatio = parseNumber(m.quickRatioQuarterly) ?? parseNumber(m.quickRatioAnnual);
+  q.cashPerShare = parseNumber(m.cashPerSharePerShareQuarterly) ?? parseNumber(m.cashPerSharePerShareAnnual);
+  q.grossMargin = parseNumber(m.grossMarginTTM) ?? parseNumber(m.grossMarginAnnual);
+  q.revenueGrowthYoY = parseNumber(m.revenueGrowthQuarterlyYoy) ?? parseNumber(m.revenueGrowthTTMYoy);
+
+  // --- More of the company profile ---
+  q.ipoDate = validOrNull(profile.ipo);
+  if (typeof profile.shareOutstanding === 'number') q.sharesOutstanding = profile.shareOutstanding * 1_000_000; // millions
+  if (typeof profile.floatingShare === 'number') q.floatShares = profile.floatingShare * 1_000_000; // millions
+  q.website = validOrNull(profile.weburl);
+  q.sector = FINNHUB_INDUSTRY_TO_SECTOR[profile.finnhubIndustry] ?? null;
+  // profile2 only answers for listed companies, so a returned profile means an equity listing.
+  if (profile.ticker) q.quoteType = 'EQUITY';
+
+  // --- Analyst recommendations (/stock/recommendation), latest month ---
+  const rec = Array.isArray(raw.recommendations) && raw.recommendations.length ? raw.recommendations[0] : null;
+  if (rec) {
+    const counts = {
+      strongBuy: rec.strongBuy || 0, buy: rec.buy || 0, hold: rec.hold || 0,
+      sell: rec.sell || 0, strongSell: rec.strongSell || 0
+    };
+    const total = counts.strongBuy + counts.buy + counts.hold + counts.sell + counts.strongSell;
+    if (total > 0) {
+      const meanScore = (1 * counts.strongBuy + 2 * counts.buy + 3 * counts.hold + 4 * counts.sell + 5 * counts.strongSell) / total;
+      q.numberOfAnalystOpinions = total;
+      q.analystRating = _ratingFromMeanScore(meanScore);
+      q.analystRecommendation = { ...counts, total, meanScore: +meanScore.toFixed(2), period: rec.period || null };
+    }
+  }
+
+  // --- Next earnings date (/calendar/earnings) ---
+  const upcoming = (raw.earningsCalendar || [])
+    .filter((e) => e && e.date)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (upcoming) {
+    q.earningsDate = upcoming.date;
+    q.earningsTimestamp = Math.floor(new Date(`${upcoming.date}T00:00:00Z`).getTime() / 1000);
+  }
+
+  q.fieldAsOf = {};
+  for (const field of QUOTE_FIELDS) {
+    if (_isFieldValid(q[field], field)) {
+      q.fieldAsOf[field] = q.timestamp;
+    }
+  }
+
+  return q;
+}
+
+// ── Financial Modeling Prep ─────────────────────────────────────────────────
+
+function normalizeFmp(raw, symbol) {
+  const q = createCanonicalQuote();
+  const profile = raw.profile || {};
+
+  q.symbol = raw.symbol || symbol;
+  q.name = validOrNull(raw.name) || validOrNull(profile.companyName);
+  q.exchange = validOrNull(raw.exchange) || validOrNull(profile.exchange);
+  q.currency = validOrNull(profile.currency);
+
+  const price = parseNumber(raw.price);
+  q.price = price;
+  q.regularMarketPrice = price;
+  q.current_price = price;
+
+  q.change = parseNumber(raw.change);
+  q.regularMarketChange = q.change;
+  q.changePercent = parseNumber(raw.changePercentage);
+  q.regularMarketChangePercent = q.changePercent;
+
+  q.previousClose = parseNumber(raw.previousClose);
+  q.open = parseNumber(raw.open);
+  q.high = parseNumber(raw.dayHigh);
+  q.dayHigh = q.high;
+  q.low = parseNumber(raw.dayLow);
+  q.dayLow = q.low;
+
+  q.volume = parseNumber(raw.volume);
+  q.averageVolume = parseNumber(raw.averageVolume) ?? parseNumber(profile.averageVolume);
+
+  q.fiftyTwoWeekHigh = parseNumber(raw.yearHigh);
+  q.fiftyTwoWeekLow = parseNumber(raw.yearLow);
+  q.fiftyDayAverage = parseNumber(raw.priceAvg50);
+  q.twoHundredDayAverage = parseNumber(raw.priceAvg200);
+
+  q.marketCap = parseNumber(raw.marketCap) ?? parseNumber(profile.marketCap);
+
+  // --- Company profile (/profile?symbol=) ---
+  q.sector = validOrNull(profile.sector);
+  q.industry = validOrNull(profile.industry);
+  q.description = validOrNull(profile.description);
+  q.employees = parseNumber(profile.fullTimeEmployees);
+  q.beta = parseNumber(profile.beta);
+  q.dividendRate = parseNumber(profile.lastDividend);
+  if (typeof profile.isEtf === 'boolean' || typeof profile.isFund === 'boolean') {
+    q.quoteType = profile.isEtf ? 'ETF' : (profile.isFund ? 'FUND' : 'EQUITY');
+  }
+
+  // --- Key metrics (/key-metrics-ttm?symbol=) ---
+  const km = raw.keyMetrics || {};
+  q.enterpriseValue = parseNumber(km.enterpriseValueTTM);
+  q.enterpriseValueToRevenue = parseNumber(km.evToSalesTTM);
+  q.enterpriseValueToEBITDA = parseNumber(km.evToEBITDATTM);
+  q.leveredFreeCashFlow = parseNumber(km.freeCashFlowToEquityTTM);
+  q.returnOnAssets = q.returnOnAssets ?? (parseNumber(km.returnOnAssetsTTM) !== null ? +(km.returnOnAssetsTTM * 100).toFixed(4) : null);
+  q.returnOnEquity = q.returnOnEquity ?? (parseNumber(km.returnOnEquityTTM) !== null ? +(km.returnOnEquityTTM * 100).toFixed(4) : null);
+
+  // --- Ratios (/ratios-ttm?symbol=) ---
+  const r = raw.ratios || {};
+  q.trailingPE = q.trailingPE ?? parseNumber(r.priceToEarningsRatioTTM);
+  q.peRatio = q.peRatio ?? q.trailingPE;
+  q.pegRatio = parseNumber(r.priceToEarningsGrowthRatioTTM);
+  q.priceToBook = q.priceToBook ?? parseNumber(r.priceToBookRatioTTM);
+  q.priceToSales = q.priceToSales ?? parseNumber(r.priceToSalesRatioTTM);
+  q.dividendYield = q.dividendYield ?? (parseNumber(r.dividendYieldTTM) !== null ? +(r.dividendYieldTTM * 100).toFixed(4) : null);
+  q.debtToEquity = q.debtToEquity ?? parseNumber(r.debtToEquityRatioTTM);
+  if (typeof r.priceToEarningsDilutedRatioTTM === 'number' && r.priceToEarningsDilutedRatioTTM !== 0 && price !== null) {
+    q.dilutedEPS = +(price / r.priceToEarningsDilutedRatioTTM).toFixed(4);
+  }
+
+  // --- Dividends (/dividends?symbol=, most recent entry) ---
+  const div = raw.latestDividend || {};
+  q.exDividendDate = parseDate(div.date);
+  q.dividendDate = parseDate(div.paymentDate);
+
+  // --- Earnings (/earnings?symbol=, most recent/upcoming entry) ---
+  const earnings = raw.latestEarnings || {};
+  q.earningsDate = parseDate(earnings.date);
+  q.earningsTimestamp = q.earningsDate ? new Date(q.earningsDate).getTime() : null;
+
+  // --- Analyst price targets (/price-target-summary?symbol=) ---
+  const pt = raw.priceTargetSummary || {};
+  q.targetMeanPrice = parseNumber(pt.lastQuarterAvgPriceTarget) ?? parseNumber(pt.lastMonthAvgPriceTarget);
+  q.numberOfAnalystOpinions = parseNumber(pt.lastQuarterCount);
+
+  q.timestamp = raw.timestamp ? parseDate(raw.timestamp) : new Date().toISOString();
+
+  q.fieldAsOf = {};
+  for (const field of QUOTE_FIELDS) {
+    if (_isFieldValid(q[field], field)) {
+      q.fieldAsOf[field] = q.timestamp;
+    }
+  }
 
   return q;
 }
@@ -512,14 +753,17 @@ export function mergeQuoteFields(providers) {
   const sourceDiscrepancies = {};
 
   // Define fallback chains per field
-  const quotePriority = ['twelvedata', 'alphavantage', 'yahoo', 'finnhub'];
-  const fundamentalsPriority = ['sec', 'alphavantage', 'yahoo'];
-  const valuationPriority = ['alphavantage', 'yahoo', 'sec'];
+  const quotePriority = ['twelvedata', 'alphavantage', 'yahoo', 'finnhub', 'fmp'];
+  const fundamentalsPriority = ['sec', 'alphavantage', 'yahoo', 'fmp'];
+  const debtToEquityPriority = ['sec', 'finnhub', 'alphavantage', 'yahoo'];
+  const valuationPriority = ['alphavantage', 'yahoo', 'finnhub', 'fmp', 'sec'];
 
   // Map each field to its optimal fallback chain
   const fieldPriorityMap = {};
   for (const field of QUOTE_FIELDS) {
-    if (['revenue', 'netIncome', 'totalCash', 'totalDebt'].includes(field)) {
+    if (field === 'debtToEquity') {
+      fieldPriorityMap[field] = debtToEquityPriority;
+    } else if (['revenue', 'netIncome', 'totalCash', 'totalDebt'].includes(field)) {
       fieldPriorityMap[field] = fundamentalsPriority;
     } else if (['marketCap', 'beta', 'peRatio', 'eps', 'dividendYield', 'sector', 'industry'].includes(field)) {
       fieldPriorityMap[field] = valuationPriority;
@@ -667,7 +911,100 @@ export function computeDerivedMetrics(quote) {
     quote.fieldSources.debtToEquity = 'derived';
   }
 
+  // Exchange timezone follows from the listing exchange.
+  if (!quote.exchangeTimezone && quote.exchange) {
+    const tz = _timezoneForExchange(quote.exchange);
+    if (tz) {
+      quote.exchangeTimezone = tz;
+      quote.fieldSources.exchangeTimezone = 'derived';
+    }
+  }
+
+  // Enterprise value = market cap + total debt - cash. Only when total debt is actually
+  // reported: treating missing debt as zero would overstate how cheap the company is.
+  if (quote.enterpriseValue === null && quote.marketCap !== null && quote.totalDebt !== null && quote.totalCash !== null) {
+    quote.enterpriseValue = quote.marketCap + quote.totalDebt - quote.totalCash;
+    quote.fieldSources.enterpriseValue = 'derived';
+  }
+  if (quote.enterpriseValueToRevenue === null && quote.enterpriseValue !== null && quote.revenue) {
+    quote.enterpriseValueToRevenue = +(quote.enterpriseValue / quote.revenue).toFixed(4);
+    quote.fieldSources.enterpriseValueToRevenue = 'derived';
+  }
+
   return quote;
+}
+
+const _EXCHANGE_TIMEZONES = [
+  [/NASDAQ|NYSE|AMEX|ARCA|BATS|CBOE|OTC|NMS|XNGS|XNYS/i, 'America/New_York'],
+  [/TORONTO|TSX/i, 'America/Toronto'],
+  [/LONDON|LSE/i, 'Europe/London'],
+  [/TOKYO|TSE/i, 'Asia/Tokyo'],
+  [/HONG KONG|HKEX/i, 'Asia/Hong_Kong'],
+  [/NSE|BSE|NATIONAL STOCK EXCHANGE OF INDIA|BOMBAY/i, 'Asia/Kolkata']
+];
+
+function _timezoneForExchange(exchange) {
+  for (const [pattern, tz] of _EXCHANGE_TIMEZONES) {
+    if (pattern.test(exchange)) return tz;
+  }
+  return null;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NOT-APPLICABLE FIELDS
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Weekdays between two dates: a close-enough count of trading sessions (holidays ignored). */
+function _weekdaysBetween(fromIso, to = new Date()) {
+  const start = new Date(`${fromIso}T00:00:00Z`);
+  if (Number.isNaN(start.getTime())) return null;
+  let count = 0;
+  for (let d = new Date(start); d <= to; d.setUTCDate(d.getUTCDate() + 1)) {
+    const day = d.getUTCDay();
+    if (day !== 0 && day !== 6) count++;
+  }
+  return count;
+}
+
+/**
+ * Fields that cannot have a value for this company (not data we failed to fetch), each with
+ * the reason. These are reported separately from missingFields so a negative-earnings stock
+ * isn't shown as "missing P/E" and a recent IPO isn't shown as "missing 200-day average".
+ * @param {object} quote - Merged canonical quote
+ * @param {Date} [now]
+ * @returns {Object<string,string>} field -> reason
+ */
+export function computeNotApplicableFields(quote, now = new Date()) {
+  const na = {};
+  const missing = (f) => !_isFieldValid(quote[f], f);
+
+  const earningsNegative = (typeof quote.eps === 'number' && quote.eps < 0)
+    || (typeof quote.netIncome === 'number' && quote.netIncome < 0);
+  if (earningsNegative) {
+    const reason = 'Earnings are negative, so a price/earnings ratio is undefined';
+    for (const f of ['peRatio', 'trailingPE', 'pegRatio']) if (missing(f)) na[f] = reason;
+  }
+
+  const paysNoDividend = quote.dividendYield === 0 || quote.dividendRate === 0;
+  if (paysNoDividend) {
+    const reason = 'The company pays no dividend';
+    for (const f of ['dividendRate', 'exDividendDate', 'dividendDate']) if (missing(f)) na[f] = reason;
+  }
+
+  if (quote.ipoDate) {
+    const sessions = _weekdaysBetween(quote.ipoDate, now);
+    const listedDays = (now - new Date(`${quote.ipoDate}T00:00:00Z`)) / (24 * 60 * 60 * 1000);
+    if (sessions !== null) {
+      const since = `Listed about ${sessions} trading days ago (IPO ${quote.ipoDate})`;
+      if (sessions < 50 && missing('fiftyDayAverage')) na.fiftyDayAverage = `${since}; a 50-day average needs 50`;
+      if (sessions < 200 && missing('twoHundredDayAverage')) na.twoHundredDayAverage = `${since}; a 200-day average needs 200`;
+    }
+    if (listedDays < 365 && missing('fiftyTwoWeekChange')) {
+      na.fiftyTwoWeekChange = `Listed less than a year ago (IPO ${quote.ipoDate})`;
+    }
+  }
+
+  return na;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -694,7 +1031,10 @@ export function computeDataQuality(quote, providersUsed, sourceDiscrepancies = {
   const fundamentalFields = ['marketCap', 'revenue', 'netIncome', 'peRatio', 'eps', 'beta', 'sector', 'dividendYield'];
   const technicalFields = ['fiftyDayAverage', 'twoHundredDayAverage', 'fiftyTwoWeekHigh', 'fiftyTwoWeekLow', 'volumeVsAverage'];
 
+  const notApplicable = computeNotApplicableFields(quote);
+
   for (const field of QUOTE_FIELDS) {
+    if (notApplicable[field]) continue; // neither populated nor missing: it can't exist
     if (_isFieldValid(quote[field], field)) {
       populatedFields++;
       if (marketDataFields.includes(field)) marketDataCount++;
@@ -705,10 +1045,16 @@ export function computeDataQuality(quote, providersUsed, sourceDiscrepancies = {
     }
   }
 
-  const completeness = totalFields > 0 ? +((populatedFields / totalFields) * 100).toFixed(1) : 0;
-  const marketDataCompleteness = +((marketDataCount / marketDataFields.length) * 100).toFixed(1);
-  const fundamentalCompleteness = +((fundamentalCount / fundamentalFields.length) * 100).toFixed(1);
-  const technicalCompleteness = +((technicalCount / technicalFields.length) * 100).toFixed(1);
+  // Completeness is measured over the fields that can exist for this company.
+  const applicableFields = totalFields - Object.keys(notApplicable).length;
+  const completeness = applicableFields > 0 ? +((populatedFields / applicableFields) * 100).toFixed(1) : 0;
+  const pct = (count, group) => {
+    const applicable = group.filter((f) => !notApplicable[f]).length;
+    return applicable > 0 ? +((count / applicable) * 100).toFixed(1) : 100;
+  };
+  const marketDataCompleteness = pct(marketDataCount, marketDataFields);
+  const fundamentalCompleteness = pct(fundamentalCount, fundamentalFields);
+  const technicalCompleteness = pct(technicalCount, technicalFields);
 
   let status = 'insufficient';
   if (completeness > 80) status = 'ready';
@@ -722,6 +1068,7 @@ export function computeDataQuality(quote, providersUsed, sourceDiscrepancies = {
     fundamentalCompleteness,
     technicalCompleteness,
     missingFields,
+    notApplicable,
     providersUsed,
     sourceDiscrepancies,
     staleFields: [],

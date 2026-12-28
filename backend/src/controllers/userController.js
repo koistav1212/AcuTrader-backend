@@ -61,7 +61,9 @@ export async function buyStock(req, res, next) {
   try {
     const { symbol, quantity, price } = req.body;
     if (!symbol || !quantity || !price) {
-        throw new Error("Symbol, quantity, and price are required");
+        const error = new Error("Symbol, quantity, and price are required");
+        error.status = 400;
+        throw error;
     }
     const result = await transactionService.buyStock(req.user.id, symbol, Number(quantity), Number(price));
     res.json(result);
@@ -74,7 +76,9 @@ export async function sellStock(req, res, next) {
   try {
     const { symbol, quantity, price } = req.body;
     if (!symbol || !quantity || !price) {
-        throw new Error("Symbol, quantity, and price are required");
+        const error = new Error("Symbol, quantity, and price are required");
+        error.status = 400;
+        throw error;
     }
     const result = await transactionService.sellStock(req.user.id, symbol, Number(quantity), Number(price));
     res.json(result);

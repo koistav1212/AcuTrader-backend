@@ -22,7 +22,8 @@ LOW_CONFIDENCE_PREFIX = (
 def build_user_prompt(symbol: str, question: str, price_move: dict, ranked_events: list, low_confidence: bool = False) -> str:
     events_block = "\n".join(
         f"- {e['short_id']} | {e['date']} | {e['publisher']}: {e['title']} "
-        f"(impact={e['impact_score']:.2f}, sentiment={e['sentiment']:.2f})\n  {e['summary']}"
+        f"(impact={e['impact_score']:.2f}, relevance={e.get('question_relevance_score', 0.5):.2f}, "
+        f"sentiment={e['sentiment']:.2f})\n  {e['summary']}"
         for e in ranked_events
     ) or "(no qualifying news evidence)"
 
@@ -43,7 +44,7 @@ def build_user_prompt(symbol: str, question: str, price_move: dict, ranked_event
 Symbol: {symbol}
 {price_block}
 {caveat}
-Ranked news evidence (highest impact first):
+Ranked news evidence (ranked by relevance to the question above, and impact):
 {events_block}
 
 Write the explanation now, following the system rules."""

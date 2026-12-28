@@ -11,12 +11,25 @@ export async function getPortfolioSummary(req, res, next) {
   try {
     const portfolio = await portfolioService.getUserPortfolio(req.user.id);
     const dayPnl = await snapshotService.getDayPnl(req.user.id, portfolio.summary.equity);
+    const dayPnlPercent = portfolio.summary.equity - dayPnl !== 0
+      ? (dayPnl / (portfolio.summary.equity - dayPnl)) * 100
+      : 0;
     res.json({
       balance: portfolio.summary.balance,
       equity: portfolio.summary.equity,
       unrealizedPnl: portfolio.summary.totalUnrealizedPnl,
-      dayPnl: dayPnl,
-      cash: portfolio.summary.balance
+      realizedPnl: portfolio.summary.totalRealizedPnl,
+      dayPnl,
+      dayPnlPercent,
+      cash: portfolio.summary.balance,
+      initialCapital: portfolio.summary.initialCapital,
+      totalPnl: portfolio.summary.totalPnl,
+      totalReturnPercent: portfolio.summary.totalReturnPercent,
+      investedAmount: portfolio.summary.investedAmount,
+      marketValue: portfolio.summary.totalMarketValue,
+      buyingPower: portfolio.summary.buyingPower,
+      dayExposure: portfolio.summary.dayExposure,
+      activePositions: portfolio.summary.activePositions
     });
   } catch (err) { next(err); }
 }
@@ -41,10 +54,9 @@ export async function placeTrade(req, res, next) {
   try {
     const { symbol, side, quantity, price } = req.body;
     if (!symbol || !side || !quantity || !price) {
-      throw new Error("Missing required fields: symbol, side, quantity, price");
-    }
-    if (!["BUY", "SELL", "SHORT", "COVER"].includes(side)) {
-      throw new Error(`Invalid side: ${side}. Must be BUY, SELL, SHORT, or COVER.`);
+      const error = new Error("Missing required fields: symbol, side, quantity, price");
+      error.status = 400;
+      throw error;
     }
     const result = await transactionService.executeTrade(req.user.id, symbol, side, Number(quantity), Number(price));
     res.json(result);

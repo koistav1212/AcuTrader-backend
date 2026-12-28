@@ -114,8 +114,15 @@ export async function runDailyResearchBatch() {
 
       } catch (err) {
         console.error(`[ResearchPipeline] ❌ Exception processing ${symbol}:`, err.message);
+        status = "FAILED";
+        await AnalysisRun.findOneAndUpdate(
+          { symbol, analysis_date: analysisDate, pipeline_version: pipelineVersion },
+          { status: "FAILED", completed_at: new Date(), error: err.message }
+        ).catch((updateErr) => {
+          console.error(`[ResearchPipeline] Failed to mark ${symbol} as FAILED after exception:`, updateErr.message);
+        });
       }
-      
+
       const durationMs = Date.now() - startTime;
       console.log(`[ResearchPipeline] ${symbol} completed with status: ${status} in ${durationMs}ms`);
       results.push({ symbol, status, durationMs });

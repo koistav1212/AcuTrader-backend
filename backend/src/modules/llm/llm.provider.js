@@ -32,9 +32,29 @@ class LLMProvider {
     });
     
     // Groq is compatible with OpenAI SDK
+    // gpt-oss models reason before answering, and Groq counts those reasoning tokens against
+    // max_tokens. At the default (medium) effort the NVDA forecast reasoning alone exhausted
+    // even a 4000-token budget (finish_reason=length → OUTPUT_TRUNCATED on 2026-12-15 and
+    // 2026-12-28). This SDK version (@ai-sdk/openai 0.0.50) has no reasoning_effort option,
+    // so inject it into the request body for gpt-oss models only.
+    const groqReasoningEffort = (process.env.LLM_REASONING_EFFORT || "low").toLowerCase();
     this.groq = createOpenAI({
       baseURL: "https://api.groq.com/openai/v1",
       apiKey: process.env.GROQ_API_KEY || "",
+      fetch: async (url, init) => {
+        if (groqReasoningEffort !== "default" && typeof init?.body === "string") {
+          try {
+            const body = JSON.parse(init.body);
+            if (typeof body.model === "string" && body.model.includes("gpt-oss") && !body.reasoning_effort) {
+              body.reasoning_effort = groqReasoningEffort;
+              init = { ...init, body: JSON.stringify(body) };
+            }
+          } catch {
+            // Not JSON: send unchanged.
+          }
+        }
+        return fetch(url, init);
+      },
     });
     
     const rawPrimaryModels = process.env.LLM_PRIMARY_MODEL || process.env.OPENROUTER_MODEL || "";

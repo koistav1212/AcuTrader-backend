@@ -21,8 +21,33 @@ export async function getUserPortfolio(userId) {
   // Calculate live portfolio metrics
   const calculatedPortfolio = await calculatePortfolioMetrics(user, holdings);
 
+  // Aggregate realized P&L across all closed trades (SELL/COVER)
+  const closedTrades = await Transaction.find({
+    user: userId,
+    type: { $in: ["SELL", "COVER"] },
+    realizedPnl: { $ne: null }
+  });
+  const totalRealizedPnl = closedTrades.reduce((sum, t) => sum + (t.realizedPnl || 0), 0);
+
+  const initialCapital = user?.initialCapital ?? 100000;
+  const totalPnl = calculatedPortfolio.equity - initialCapital;
+  const totalReturnPercent = initialCapital > 0 ? (totalPnl / initialCapital) * 100 : 0;
+  const dayExposure = calculatedPortfolio.equity > 0
+    ? (calculatedPortfolio.totalMarketValue / calculatedPortfolio.equity) * 100
+    : 0;
+
   return {
-    summary: calculatedPortfolio,
+    summary: {
+      ...calculatedPortfolio,
+      initialCapital,
+      totalRealizedPnl,
+      totalPnl,
+      totalReturnPercent,
+      dayExposure,
+      buyingPower: calculatedPortfolio.balance,
+      investedAmount: calculatedPortfolio.totalCostBasis,
+      activePositions: calculatedPortfolio.details.length
+    },
     holdings: calculatedPortfolio.details, // Enhanced holdings with P&L
     transactions: recentTransactions,
     watchlist
@@ -139,12 +164,16 @@ async function calculatePortfolioMetrics(user, holdings) {
 
   // 4. Aggregate
   const totalUnrealizedPnl = holdingDetails.reduce((sum, h) => sum + h.unrealizedPnl, 0);
-  const equity = calculateEquity(balance, totalUnrealizedPnl);
+  const totalMarketValue = holdingDetails.reduce((sum, h) => sum + h.marketValue, 0);
+  const totalCostBasis = holdingDetails.reduce((sum, h) => sum + h.quantity * h.avgCost, 0);
+  const equity = calculateEquity(balance, totalMarketValue);
 
   return {
     balance,
     equity,
     totalUnrealizedPnl,
+    totalMarketValue,
+    totalCostBasis,
     details: holdingDetails
   };
 }

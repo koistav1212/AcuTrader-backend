@@ -144,7 +144,14 @@ export default class AlphaVantageProvider extends BaseProvider {
    * Returns raw Alpha Vantage data (OVERVIEW) for the quote aggregator.
    */
   async getQuoteRaw(symbol) {
-    if (!this.apiKey) return null;
+    if (!this.apiKey) {
+      this.lastErrorReason = 'NO_API_KEY';
+      return null;
+    }
+    if (!this._checkAndIncrementDailyQuota()) {
+      this.lastErrorReason = 'DAILY_QUOTA_EXHAUSTED';
+      return null;
+    }
     try {
       const response = await axios.get(this.baseUrl, {
         params: {
@@ -155,12 +162,16 @@ export default class AlphaVantageProvider extends BaseProvider {
         timeout: 10000
       });
       const data = response.data;
-      if (!data || Object.keys(data).length === 0 || data.Information) {
+      if (!data || Object.keys(data).length === 0 || data.Information || data.Note) {
+        this.lastErrorReason = 'RATE_LIMITED';
         return null;
       }
       data.symbol = symbol;
+      this.lastErrorReason = null;
       return data;
     } catch (error) {
+      const status = error.response?.status;
+      this.lastErrorReason = status === 429 ? 'RATE_LIMITED' : (status ? `HTTP_${status}` : 'PARSE_FAILED');
       console.error(`[AlphaVantageProvider] getQuoteRaw error for ${symbol}:`, error.message);
       return null;
     }

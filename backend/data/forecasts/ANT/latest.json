@@ -1,0 +1,442 @@
+{
+  "success": true,
+  "symbol": "ANT",
+  "raw_article_count": 363,
+  "valid_article_count": 362,
+  "deduplicated_count": 38,
+  "relevant_count": 194,
+  "final_article_count": 194,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 154.89999,
+      "high": 161.87,
+      "low": 154.52,
+      "previousClose": 152.91,
+      "change": 4.14,
+      "changePercent": 2.70747,
+      "volume": 104027100,
+      "averageVolume": 196935800,
+      "marketCap": 2099000000000.0002,
+      "priceToSales": 59.4986,
+      "revenue": 35280000000,
+      "netIncome": -120900000000,
+      "operatingMargin": -11.61,
+      "totalCash": 131840000000,
+      "debtToEquity": 17.3073,
+      "industry": "Technology"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "priceToBook",
+      "evToEBITDA",
+      "profitMargin",
+      "returnOnEquity",
+      "totalDebt",
+      "sector"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 157.050003,
+    "sma20": 126.47050055000003,
+    "sma50": null,
+    "sma200": null,
+    "ema9": 142.32938622175183,
+    "ema21": 128.59950525286425,
+    "rsi14": 67.12253448072795,
+    "macd": null,
+    "bollingerBands": {
+      "upper": 160.3038012964813,
+      "middle": 126.47050055000003,
+      "lower": 92.63719980351874
+    },
+    "atr14": 11.820000357142858,
+    "volatility": 0.968094055700908,
+    "momentum": 0.35762450726141076,
+    "volumeRatio": 0.5875967979459352
+  },
+  "numerical_evidence": {
+    "news_volume": 194,
+    "current_price": 157.050003,
+    "current_volatility": 0.968094055700908,
+    "trend_regime": null,
+    "volume_anomaly": 0.5875967979459352
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "ANT",
+      "asOf": "2026-12-24",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": 4.14,
+        "daily_change_percent": 2.70747,
+        "volume": 104027100,
+        "volume_vs_average": 0.5282284886749895
+      },
+      "technical_context": {
+        "currentPrice": 157.05,
+        "sma20": 126.47050055,
+        "ema9": 142.32938622175183,
+        "ema21": 128.59950525286425,
+        "rsi14": 67.12253448072795,
+        "bollingerBands": {
+          "upper": 160.3038012964813,
+          "middle": 126.47050055,
+          "lower": 92.63719980351874
+        },
+        "atr14": 11.82,
+        "volatility": 0.968094055700908,
+        "momentum": 0.35762450726141076,
+        "volumeRatio": 0.5875967979459352
+      },
+      "fundamental_context": {
+        "open": 154.89999,
+        "high": 161.87,
+        "low": 154.52,
+        "previousClose": 152.91,
+        "change": 4.14,
+        "changePercent": 2.70747,
+        "volume": 104027100,
+        "averageVolume": 196935800,
+        "marketCap": 2099000000000.0002,
+        "priceToSales": 59.4986,
+        "revenue": 35280000000,
+        "netIncome": -120900000000,
+        "operatingMargin": -11.61,
+        "totalCash": 131840000000,
+        "debtToEquity": 17.3073,
+        "industry": "Technology"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-28",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.45,
+            "bear_case": 0.2
+          },
+          "expected_price": 158.5,
+          "expected_return_percent": 0.92,
+          "scenarios": {
+            "bull": {
+              "target": 160.3,
+              "drivers": [
+                "Technical momentum above EMA9 and EMA21",
+                "RSI approaching overbought",
+                "Price near upper Bollinger band"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 158.5,
+              "drivers": [
+                "Current price above SMA20",
+                "Moderate volume relative to average",
+                "Positive daily change"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 155,
+              "drivers": [
+                "Negative fundamentals (high debt, negative earnings, high valuation)",
+                "RSI high suggests potential pullback",
+                "Volume below average"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Technical momentum",
+            "RSI",
+            "Bollinger band proximity",
+            "Negative fundamentals"
+          ],
+          "risk_flags": [
+            "High debt-to-equity",
+            "Negative net income",
+            "High price-to-sales",
+            "Potential pullback"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": []
+        },
+        "day_2": {
+          "date": "2026-12-29",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.45,
+            "bear_case": 0.2
+          },
+          "expected_price": 158,
+          "expected_return_percent": 0.61,
+          "scenarios": {
+            "bull": {
+              "target": 160.3,
+              "drivers": [
+                "Momentum sustained",
+                "RSI still high",
+                "Price near upper band"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 158,
+              "drivers": [
+                "Price above SMA20",
+                "Daily change positive",
+                "Volume below average"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 155,
+              "drivers": [
+                "Fundamentals remain weak",
+                "RSI may trigger correction",
+                "Volume low"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Momentum",
+            "RSI",
+            "Fundamentals",
+            "Volume"
+          ],
+          "risk_flags": [
+            "High debt",
+            "Negative earnings",
+            "High valuation"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": []
+        },
+        "day_3": {
+          "date": "2026-12-30",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.45,
+            "bear_case": 0.2
+          },
+          "expected_price": 157.5,
+          "expected_return_percent": 0.29,
+          "scenarios": {
+            "bull": {
+              "target": 160.3,
+              "drivers": [
+                "Momentum may persist",
+                "RSI still elevated",
+                "Upper Bollinger band"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 157.5,
+              "drivers": [
+                "Price above SMA20",
+                "Daily change positive",
+                "Volume below average"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 155,
+              "drivers": [
+                "Fundamentals weak",
+                "RSI high risk of pullback",
+                "Low volume"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Momentum",
+            "RSI",
+            "Fundamentals",
+            "Volume"
+          ],
+          "risk_flags": [
+            "High debt",
+            "Negative earnings",
+            "High valuation"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {},
+      "evidence": []
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 157.050003,
+    "reference_date": "2026-12-24",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-27T14:39:12.704Z",
+    "llm_model": "openai/gpt-oss-20b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 16
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 25
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 194
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 63223,
+        "inputTokens": 3166,
+        "outputTokens": 901,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-27T14:39:12.704Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": true,
+        "expected": "2026-12-24",
+        "actual": "2026-12-24"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 157.050003,
+        "actual": 157.050003
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ],
+        "actual": [
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-27T14:39:13.068Z",
+        "actual": "2026-12-24T22:15:00.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "neutral",
+          "neutral",
+          "neutral"
+        ],
+        "actual": [
+          "neutral",
+          "neutral",
+          "neutral"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 16.5888",
+        "actual": [
+          5.3,
+          5.3,
+          5.3
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-27T14:39:12.704Z",
+    "referenceDate": "2026-12-24",
+    "newsCutoff": "2026-12-27T14:39:13.068Z",
+    "newestArticleAt": "2026-12-24T22:15:00.000Z",
+    "articleCount": 194,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "yahoo",
+        "finnhub"
+      ],
+      "completeness": 0.588
+    }
+  }
+}

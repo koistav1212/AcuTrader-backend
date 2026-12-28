@@ -1,0 +1,426 @@
+{
+  "success": true,
+  "symbol": "NVDA",
+  "raw_article_count": 250,
+  "valid_article_count": 250,
+  "deduplicated_count": 1,
+  "relevant_count": 12,
+  "final_article_count": 12,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 138.645,
+      "high": 140.55,
+      "low": 137.73,
+      "previousClose": 141.83,
+      "change": -1.28,
+      "changePercent": -0.90249017,
+      "volume": 1519511,
+      "averageVolume": 236691821,
+      "marketCap": 3373000000000,
+      "trailingPE": 15.1,
+      "priceToSales": 9.4081,
+      "priceToBook": 19.521,
+      "revenue": 293681000000,
+      "netIncome": 183297000000,
+      "profitMargin": 62.53,
+      "operatingMargin": 65.53,
+      "returnOnEquity": 1.1736,
+      "totalCash": 29089000000,
+      "totalDebt": 32371000000,
+      "debtToEquity": 0.1214,
+      "sector": "Technology",
+      "industry": "Semiconductors"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 140.55,
+    "sma20": 137.0820005,
+    "sma50": 165.67660154,
+    "sma200": 197.85560033250007,
+    "ema9": 137.78892128060235,
+    "ema21": 141.23560413195432,
+    "rsi14": 58.287665556393456,
+    "macd": {
+      "macdLine": -6.814397038319896,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 157.74728417848016,
+      "middle": 137.0820005,
+      "lower": 116.41671682151983
+    },
+    "atr14": 6.472857000000002,
+    "volatility": 0.682645299590292,
+    "momentum": 0.08231942091483133,
+    "volumeRatio": 0.005982401185422934
+  },
+  "numerical_evidence": {
+    "news_volume": 12,
+    "current_price": 140.55,
+    "current_volatility": 0.682645299590292,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.005982401185422934
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "NVDA",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "mixed",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -1.28,
+        "daily_change_percent": -0.90249017,
+        "volume": 1519511,
+        "volume_vs_average": 0.006419786681179828
+      },
+      "technical_context": {
+        "currentPrice": 140.55,
+        "sma20": 137.0820005,
+        "sma50": 165.67660154,
+        "sma200": 197.85560033250007,
+        "ema9": 137.78892128060235,
+        "ema21": 141.23560413195432,
+        "rsi14": 58.287665556393456,
+        "macd": {
+          "macdLine": -6.814397038319896,
+          "signalLine": 0,
+          "histogram": 0
+        },
+        "bollingerBands": {
+          "upper": 157.74728417848016,
+          "middle": 137.0820005,
+          "lower": 116.41671682151983
+        },
+        "atr14": 6.472857,
+        "volatility": 0.682645299590292,
+        "momentum": 0.08231942091483133,
+        "volumeRatio": 0.005982401185422934
+      },
+      "fundamental_context": {
+        "open": 138.645,
+        "high": 140.55,
+        "low": 137.73,
+        "previousClose": 141.83,
+        "change": -1.28,
+        "changePercent": -0.90249017,
+        "volume": 1519511,
+        "averageVolume": 236691821,
+        "marketCap": 3373000000000,
+        "trailingPE": 15.1,
+        "priceToSales": 9.4081,
+        "priceToBook": 19.521,
+        "revenue": 293681000000,
+        "netIncome": 183297000000,
+        "profitMargin": 62.53,
+        "operatingMargin": 65.53,
+        "returnOnEquity": 1.1736,
+        "totalCash": 29089000000,
+        "totalDebt": 32371000000,
+        "debtToEquity": 0.1214,
+        "sector": "Technology",
+        "industry": "Semiconductors"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 138.55,
+          "expected_return_percent": -1.48,
+          "scenarios": {
+            "bull": {
+              "target": 140,
+              "drivers": [
+                "SMA20 below current price, modest upside potential"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 138.5,
+              "drivers": [
+                "Current price near SMA20, slight downward bias"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 137,
+              "drivers": [
+                "MACD negative, RSI near 60, market down 0.9%"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "SMA20 below price, negative MACD, market decline"
+          ],
+          "risk_flags": [
+            "High volatility relative to average volume"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": []
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.18,
+            "neutral_case": 0.32,
+            "bear_case": 0.5
+          },
+          "expected_price": 138.3,
+          "expected_return_percent": -1.73,
+          "scenarios": {
+            "bull": {
+              "target": 139.5,
+              "drivers": [
+                "Potential short-term rebound if MACD turns positive"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 138.3,
+              "drivers": [
+                "Price near SMA20, negative momentum"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 136.8,
+              "drivers": [
+                "Continued negative momentum, low volume"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Negative momentum, low volume, MACD still negative"
+          ],
+          "risk_flags": [
+            "Low volume, potential for sharp decline"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": []
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.4,
+            "bear_case": 0.35
+          },
+          "expected_price": 139,
+          "expected_return_percent": -1.06,
+          "scenarios": {
+            "bull": {
+              "target": 140.5,
+              "drivers": [
+                "Possible short-term rally if RSI moves above 60"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 139,
+              "drivers": [
+                "Price near SMA20, slight upside potential"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 137.5,
+              "drivers": [
+                "MACD still negative, market down"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "SMA20 support, slight upside potential, MACD negative"
+          ],
+          "risk_flags": [
+            "MACD negative, low volume"
+          ],
+          "confidence": 0.58,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {},
+      "evidence": []
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 140.55,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-28T16:36:12.510Z",
+    "llm_model": "openai/gpt-oss-20b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 22
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 12
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 2514,
+        "inputTokens": 3133,
+        "outputTokens": 869,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T16:36:12.510Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 140.55,
+        "actual": 140.55
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T16:36:13.088Z",
+        "actual": "2026-12-28T15:11:22.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "neutral"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "neutral"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 10.4685",
+        "actual": [
+          3,
+          2.7,
+          3
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T16:36:12.510Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T16:36:13.088Z",
+    "newestArticleAt": "2026-12-28T15:11:22.000Z",
+    "articleCount": 12,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.811
+    }
+  }
+}

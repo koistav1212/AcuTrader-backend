@@ -3,8 +3,8 @@ import axios from 'axios';
 import { config } from '../../config/env.js';
 
 class MarketFacadeService {
-  async getQuote(symbol) {
-    return marketDataService.getQuote(symbol);
+  async getQuote(symbol, debug = false) {
+    return marketDataService.getQuote(symbol, debug);
   }
 
   async getHistoricalData(symbol, range, interval) {

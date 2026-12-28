@@ -75,5 +75,46 @@ def generate_embeddings(articles, symbol="NVDA"):
         a['embedding_dimension'] = len(emb)
         a['semantic_relevance_score'] = relevance
         a['event_category'] = best_cat
-        
+
+    return articles
+
+
+def compute_question_relevance(question, articles):
+    """
+    Scores each article's relevance to a specific natural-language question, as opposed to
+    generate_embeddings' semantic_relevance_score which only measures relevance to the symbol
+    in general (e.g. "NVDA stock, financial performance..."). Reuses the 'embedding' field
+    generate_embeddings already set on each article instead of re-encoding articles — only the
+    question itself needs a fresh encode call.
+
+    Modifies the list in place, adding 'question_relevance_score' (0..1 cosine similarity,
+    clamped). Falls back to a neutral 0.5 for every article if the question is empty, or for
+    any article missing an 'embedding' (meaning generate_embeddings did not run on it first).
+    """
+    if not articles:
+        return articles
+
+    if not question or not question.strip():
+        for a in articles:
+            a['question_relevance_score'] = 0.5
+        return articles
+
+    model = get_embedding_model()
+    q_embedding = model.encode([question], convert_to_numpy=True)[0]
+    q_norm = np.linalg.norm(q_embedding)
+
+    for a in articles:
+        emb = a.get('embedding')
+        if emb is None or q_norm == 0:
+            a['question_relevance_score'] = 0.5
+            continue
+
+        emb = np.asarray(emb)
+        emb_norm = np.linalg.norm(emb)
+        if emb_norm > 0:
+            sim = np.dot(emb, q_embedding) / (emb_norm * q_norm)
+            a['question_relevance_score'] = max(0.0, min(float(sim), 1.0))
+        else:
+            a['question_relevance_score'] = 0.5
+
     return articles

@@ -14,12 +14,14 @@ import YahooProvider from './providers/YahooProvider.js';
 import FinnhubProvider from './providers/FinnhubProvider.js';
 import AlphaVantageProvider from './providers/AlphaVantageProvider.js';
 import SecProvider from './providers/SecProvider.js';
+import FMPProvider from './providers/FMPProvider.js';
 
 const twelveDataProvider = new TwelveDataProvider();
 const alphaVantageProvider = new AlphaVantageProvider();
 const secProvider = new SecProvider();
 const yahooProvider = new YahooProvider();
 const finnhubProvider = new FinnhubProvider();
+const fmpProvider = new FMPProvider();
 
 class MarketDataService {
   async getQuote(symbol, debug = false) {
@@ -40,12 +42,13 @@ class MarketDataService {
     const startTime = Date.now();
 
     const yahooEnabled = process.env.QUOTE_SOURCE_YAHOO !== 'false';
-    const [twelveDataResult, alphaVantageResult, secResult, yahooResult, finnhubResult] = await Promise.allSettled([
+    const [twelveDataResult, alphaVantageResult, secResult, yahooResult, finnhubResult, fmpResult] = await Promise.allSettled([
       twelveDataProvider.getQuoteRaw(SYM),
       alphaVantageProvider.getQuoteRaw(SYM),
       secProvider.getQuoteRaw(SYM),
       yahooEnabled ? yahooProvider.getQuoteRaw(SYM) : Promise.resolve(null),
-      finnhubProvider.getQuoteRaw(SYM)
+      finnhubProvider.getQuoteRaw(SYM),
+      fmpProvider.getQuoteRaw(SYM)
     ]);
 
     const raw = {
@@ -54,6 +57,7 @@ class MarketDataService {
       sec: secResult.status === 'fulfilled' ? secResult.value : null,
       yahoo: yahooResult.status === 'fulfilled' ? yahooResult.value : null,
       finnhub: finnhubResult.status === 'fulfilled' ? finnhubResult.value : null,
+      fmp: fmpResult.status === 'fulfilled' ? fmpResult.value : null,
     };
 
     const getReason = (res, prov, disabled = false) => {
@@ -71,12 +75,13 @@ class MarketDataService {
       alphavantage: raw.alphavantage ? 'OK' : getReason(alphaVantageResult, alphaVantageProvider),
       sec: raw.sec ? 'OK' : getReason(secResult, secProvider),
       yahoo: raw.yahoo ? 'OK' : getReason(yahooResult, yahooProvider, !yahooEnabled),
-      finnhub: raw.finnhub ? 'OK' : getReason(finnhubResult, finnhubProvider)
+      finnhub: raw.finnhub ? 'OK' : getReason(finnhubResult, finnhubProvider),
+      fmp: raw.fmp ? 'OK' : getReason(fmpResult, fmpProvider)
     };
     console.log(`[QuoteAggregator] Provider status for ${SYM}:`, providerStatus);
 
     // If ALL quote providers failed, return error
-    if (!raw.twelvedata && !raw.alphavantage && !raw.yahoo && !raw.finnhub) {
+    if (!raw.twelvedata && !raw.alphavantage && !raw.yahoo && !raw.finnhub && !raw.fmp) {
       const error = new Error(`Quote data unavailable for ${SYM}. All providers failed.`);
       error.status = 404;
       throw error;
@@ -88,7 +93,8 @@ class MarketDataService {
       alphavantage: raw.alphavantage ? normalizeQuote('alphavantage', raw.alphavantage, SYM) : null,
       sec: raw.sec ? normalizeQuote('sec', raw.sec, SYM) : null,
       yahoo: raw.yahoo ? normalizeQuote('yahoo', raw.yahoo, SYM) : null,
-      finnhub: raw.finnhub ? normalizeQuote('finnhub', raw.finnhub, SYM) : null
+      finnhub: raw.finnhub ? normalizeQuote('finnhub', raw.finnhub, SYM) : null,
+      fmp: raw.fmp ? normalizeQuote('fmp', raw.fmp, SYM) : null
     };
 
     // ── Merge with field-level priority ────────────────────────────────
@@ -123,8 +129,8 @@ class MarketDataService {
       };
     }
 
-    // ── Cache the final merged result ──────────────────────────────────
-    if (!debug) {
+    // ── Cache the final merged result (skip caching incomplete data) ────
+    if (!debug && merged.dataQuality.status !== 'insufficient') {
       await cacheService.set(cacheKey, result, cacheTtl);
     }
 

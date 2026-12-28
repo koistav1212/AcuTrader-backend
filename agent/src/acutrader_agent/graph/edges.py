@@ -21,3 +21,17 @@ def route_after_verify(state: AgentState) -> str:
     ):
         return "retry"
     return "done"
+
+
+def route_after_skeptic(state: AgentState) -> str:
+    """Research desk only. Reject if the skeptic didn't approve (which already covers a
+    failed deterministic verify_draft — skeptic() short-circuits to approved=False without
+    calling a model when check_errors is non-empty, so this one routing fn covers both).
+    Revise once; if still rejected after that, finalize anyway with status=needs_review —
+    never loop forever and never drop the answer entirely."""
+    review = state.get("review") or {}
+    if review.get("approved") is False and state.get("revisions", 0) < (
+        settings.max_skeptic_retries + 1
+    ):
+        return "retry"
+    return "finalize"

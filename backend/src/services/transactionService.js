@@ -12,10 +12,34 @@ import { calculateNewAveragePrice, calculateRealizedPnl } from "../utils/portfol
  * @param {number} quantity
  * @param {number} price
  */
+function validationError(message) {
+  const error = new Error(message);
+  error.status = 400;
+  return error;
+}
+
 export async function executeTrade(userId, symbol, side, quantity, price) {
+  if (!["BUY", "SELL", "SHORT", "COVER"].includes(side)) {
+    throw validationError(`Invalid side: ${side}. Must be BUY, SELL, SHORT, or COVER.`);
+  }
+  if (!symbol) {
+    throw validationError("Symbol is required.");
+  }
+  symbol = symbol.toUpperCase();
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    throw validationError("Quantity must be a positive number.");
+  }
+  if (!Number.isFinite(price) || price <= 0) {
+    throw validationError("Price must be a positive number.");
+  }
+
   const totalValue = quantity * price;
   const user = await User.findById(userId);
-  if (!user) throw new Error("User not found");
+  if (!user) {
+    const error = new Error("User not found");
+    error.status = 404;
+    throw error;
+  }
 
   // Validate sufficient funds for opening positions (BUY or SHORT)
   // Note: For SHORT, we usually need margin, but for simplicity here we assume 1:1 margin requirement from cash
@@ -34,7 +58,7 @@ export async function executeTrade(userId, symbol, side, quantity, price) {
   // 1. BUY (Long Entry)
   if (side === "BUY") {
     if (position && position.side === "SHORT") {
-      throw new Error("Cannot BUY while holding SHORT position. Use COVER to close short first.");
+      throw validationError("Cannot BUY while holding SHORT position. Use COVER to close short first.");
     }
     
     if (position) {
@@ -59,10 +83,10 @@ export async function executeTrade(userId, symbol, side, quantity, price) {
   // 2. SELL (Long Exit)
   else if (side === "SELL") {
     if (!position || position.side !== "LONG") {
-      throw new Error("No Long position to SELL.");
+      throw validationError(`You don't own any shares of ${symbol} to sell.`);
     }
     if (position.quantity < quantity) {
-      throw new Error("Insufficient Long quantity to SELL.");
+      throw validationError(`You only own ${position.quantity} share(s) of ${symbol}, cannot sell ${quantity}.`);
     }
 
     // Realize P&L
@@ -81,7 +105,7 @@ export async function executeTrade(userId, symbol, side, quantity, price) {
   // 3. SHORT (Short Entry)
   else if (side === "SHORT") {
     if (position && position.side === "LONG") {
-      throw new Error("Cannot SHORT while holding LONG position. Use SELL to close long first.");
+      throw validationError("Cannot SHORT while holding LONG position. Use SELL to close long first.");
     }
 
     if (position) {
@@ -106,10 +130,10 @@ export async function executeTrade(userId, symbol, side, quantity, price) {
   // 4. COVER (Short Exit)
   else if (side === "COVER") {
     if (!position || position.side !== "SHORT") {
-      throw new Error("No Short position to COVER.");
+      throw validationError(`You don't have a short position in ${symbol} to cover.`);
     }
     if (position.quantity < quantity) {
-      throw new Error("Insufficient Short quantity to COVER.");
+      throw validationError(`You only hold ${position.quantity} short share(s) of ${symbol}, cannot cover ${quantity}.`);
     }
 
     // Realize P&L
