@@ -59,3 +59,8 @@ data/generated/
 data/processed/
 models/generated/
 outputs/
+
+# Written by the forecast pipeline on every run, never read back: the app serves forecasts
+# from MongoDB. CI keeps the audit folder as a 14-day run artifact instead.
+backend/data/forecasts/
+ml_service/news_audit_artifacts/
