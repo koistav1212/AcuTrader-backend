@@ -1,5 +1,15 @@
 import axios from "axios";
 import crypto from "crypto";
+import { buildCompanyMatcher } from "./companyEntity.js";
+
+// Finnhub /company-news returns at most ~250 articles per request, newest first. For heavily
+// covered tickers one request spans only the last 2–7 days of a 30-day window (measured
+// 2026-12-28: NVDA 2 days, GOOGL/ANT 5, AAPL 7), so fetchFinnhub walks backwards in time.
+const FINNHUB_PAGE_CAP = 240; // a response this large probably hit the cap
+const FINNHUB_MAX_CALLS = parseInt(process.env.FINNHUB_NEWS_MAX_CALLS ?? "25", 10);
+// Kept articles per calendar day after relevance + dedup, so a busy news day cannot crowd
+// out the rest of the window and downstream scoring (FinBERT in the agent) stays bounded.
+const MAX_ARTICLES_PER_DAY = parseInt(process.env.NEWS_MAX_ARTICLES_PER_DAY ?? "10", 10);
 
 class NewsService {
   /**
@@ -17,9 +27,12 @@ class NewsService {
     const window_start = window_start_date.toISOString();
     const window_end = analysis_cutoff;
 
+    const matcher = await buildCompanyMatcher(symbol);
+    const fetchStats = { finnhubCalls: 0, finnhubCapHit: false, tavilyError: null };
+
     const [finnhubNews, tavilyNews] = await Promise.allSettled([
-      this.fetchFinnhub(symbol, days, window_start_date, window_end_date),
-      this.fetchTavily(symbol, days)
+      this.fetchFinnhub(symbol, days, window_start_date, window_end_date, fetchStats),
+      this.fetchTavily(symbol, days, matcher.companyName, fetchStats)
     ]);
 
     let combined = [];
@@ -98,16 +111,17 @@ class NewsService {
     for (const article of windowArticles) {
       const pubDate = new Date(article.published_at);
 
-      // 3. Relevance Filtering
+      // 3. Relevance Filtering: the article must name the company — by ticker or by company
+      // name/brand (companyEntity.js) — in its title or summary. Title mentions rank higher
+      // when the per-day cap below has to choose.
       const url = (article.url || "").toLowerCase();
       const isNoisy = noisyDomains.some(domain => url.includes(domain));
-      
-      const titleLower = (article.title || "").toLowerCase();
-      const summaryLower = (article.summary || "").toLowerCase();
-      const symbolLower = symbol.toLowerCase();
-      const hasEntity = titleLower.includes(symbolLower) || summaryLower.includes(symbolLower);
-      
-      article.isRelevant = !isNoisy && hasEntity;
+
+      const inTitle = matcher.mentions(article.title);
+      const inSummary = !inTitle && matcher.mentions(article.summary);
+      article.entityMatch = inTitle ? "title" : (inSummary ? "summary" : null);
+
+      article.isRelevant = !isNoisy && (inTitle || inSummary);
       
       if (!article.isRelevant) {
         irrelevant_removed++;
@@ -150,8 +164,31 @@ class NewsService {
       }
     }
 
+    // 5. Per-day cap: title mentions first, then most recent.
+    let capped_per_day = 0;
+    const byDay = new Map();
+    for (const a of finalArticles) {
+      const d = a.published_at.slice(0, 10);
+      if (!byDay.has(d)) byDay.set(d, []);
+      byDay.get(d).push(a);
+    }
+    const keptArticles = [];
+    for (const dayArticles of byDay.values()) {
+      dayArticles.sort((a, b) =>
+        (b.entityMatch === "title") - (a.entityMatch === "title") ||
+        new Date(b.published_at) - new Date(a.published_at)
+      );
+      keptArticles.push(...dayArticles.slice(0, MAX_ARTICLES_PER_DAY));
+      capped_per_day += Math.max(0, dayArticles.length - MAX_ARTICLES_PER_DAY);
+    }
+    finalArticles.length = 0;
+    finalArticles.push(...keptArticles);
+
     // Sort by date descending
     finalArticles.sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+
+    const rawDates = combined.map(a => a.published_at).filter(Boolean).sort();
+    const finalDays = new Set(finalArticles.map(a => a.published_at.slice(0, 10)));
 
     const metadata = {
       symbol,
@@ -165,12 +202,26 @@ class NewsService {
       duplicates_removed,
       irrelevant_removed,
       final_articles: finalArticles.length,
+      final_distinct_days: finalDays.size,
       excluded: {
         irrelevant: irrelevant_removed,
         duplicates: duplicates_removed,
         outOfWindow: out_of_window,
-        invalidDate: invalid_date
-      }
+        invalidDate: invalid_date,
+        cappedPerDay: capped_per_day
+      },
+      entity: { company_name: matcher.companyName, names_matched: matcher.names },
+      provider_counts: {
+        finnhub: finnhubNews.status === "fulfilled" ? finnhubNews.value.length : 0,
+        tavily: tavilyNews.status === "fulfilled" ? tavilyNews.value.length : 0,
+      },
+      provider_diagnostics: {
+        finnhub_calls: fetchStats.finnhubCalls,
+        finnhub_cap_hit_at_call_limit: fetchStats.finnhubCapHit,
+        tavily_error: fetchStats.tavilyError,
+      },
+      raw_span: { oldest: rawDates[0] || null, newest: rawDates[rawDates.length - 1] || null },
+      max_articles_per_day: MAX_ARTICLES_PER_DAY
     };
     
     // Dump Raw & Validated News if audit
@@ -211,15 +262,51 @@ class NewsService {
     };
   }
 
-  async fetchFinnhub(symbol, days, window_start_date, window_end_date) {
+  /**
+   * Fetches the whole window by walking backwards: request [from, to]; if the response looks
+   * capped, move `to` back to the oldest day returned and request again, until the window is
+   * covered or FINNHUB_MAX_CALLS is reached. That oldest day is requested again because the
+   * cap may have cut it part-way; the repeats are removed by article id here.
+   */
+  async fetchFinnhub(symbol, days, window_start_date, window_end_date, stats = {}) {
     if (!process.env.FINNHUB_API_KEY) return [];
+    const fromDate = window_start_date.toISOString().split("T")[0];
+    let toDate = window_end_date.toISOString().split("T")[0];
+    const items = new Map();
+    stats.finnhubCalls = 0;
+
+    while (stats.finnhubCalls < FINNHUB_MAX_CALLS) {
+      let page;
+      try {
+        stats.finnhubCalls++;
+        const response = await axios.get("https://finnhub.io/api/v1/company-news", {
+          params: { symbol, from: fromDate, to: toDate, token: process.env.FINNHUB_API_KEY },
+          timeout: 15000,
+        });
+        page = Array.isArray(response.data) ? response.data : [];
+      } catch (err) {
+        console.warn(`[NewsService][${symbol}] Finnhub fetch failed (${fromDate}..${toDate}): ${err.response?.status || err.message}`);
+        break; // keep what earlier pages returned
+      }
+
+      for (const item of page) items.set(item.id ?? item.url ?? item.headline, item);
+      if (page.length < FINNHUB_PAGE_CAP) break; // not capped: this range is complete
+
+      const oldestDay = new Date(Math.min(...page.map(i => i.datetime * 1000))).toISOString().split("T")[0];
+      let nextTo = oldestDay;
+      if (nextTo >= toDate) {
+        // A single day exceeds the cap: accept its newest ~250 and step to the previous day.
+        const d = new Date(`${toDate}T00:00:00Z`);
+        d.setUTCDate(d.getUTCDate() - 1);
+        nextTo = d.toISOString().split("T")[0];
+      }
+      if (nextTo < fromDate) break;
+      toDate = nextTo;
+      if (stats.finnhubCalls >= FINNHUB_MAX_CALLS) stats.finnhubCapHit = true;
+    }
+
     try {
-      const toDate = window_end_date.toISOString().split("T")[0];
-      const fromDate = window_start_date.toISOString().split("T")[0];
-      const url = `https://finnhub.io/api/v1/company-news?symbol=${symbol}&from=${fromDate}&to=${toDate}&token=${process.env.FINNHUB_API_KEY}`;
-      const response = await axios.get(url);
-      
-      return response.data.map(item => {
+      return [...items.values()].map(item => {
         const pubDate = new Date(item.datetime * 1000);
         return {
           article_id: this._generateId(item.url || item.headline),
@@ -243,8 +330,11 @@ class NewsService {
     }
   }
 
-  async fetchTavily(symbol, days) {
+  async fetchTavily(symbol, days, companyName = null, stats = {}) {
     if (!process.env.TAVILY_API_KEY) return [];
+    // Search by ticker and company name: "NVDA (Nvidia Corp)" finds articles that never print
+    // the ticker. Each category is one search (2 credits at "advanced" depth).
+    const subject = companyName ? `${symbol} (${companyName})` : symbol;
     try {
       const categories = [
         "news", "earnings", "analyst", "guidance", 
@@ -255,7 +345,7 @@ class NewsService {
         try {
           const response = await axios.post("https://api.tavily.com/search", {
             api_key: process.env.TAVILY_API_KEY,
-            query: `${symbol} ${cat} last ${days} days`,
+            query: `${subject} ${cat} last ${days} days`,
             search_depth: "advanced",
             topic: "news",
             days,
@@ -285,7 +375,13 @@ class NewsService {
             };
           });
         } catch (innerErr) {
-          console.warn(`Tavily fetch failed for ${symbol} category: ${cat}`);
+          // Record why (e.g. 432 = plan usage limit reached) instead of failing silently.
+          const status = innerErr.response?.status;
+          const detail = innerErr.response?.data?.detail?.error || innerErr.response?.data?.detail || innerErr.message;
+          if (!stats.tavilyError) {
+            stats.tavilyError = `${status || "network"}: ${typeof detail === "string" ? detail : JSON.stringify(detail)}`.slice(0, 200);
+          }
+          console.warn(`Tavily fetch failed for ${symbol} category: ${cat} (${status || innerErr.message})`);
           return [];
         }
       });
