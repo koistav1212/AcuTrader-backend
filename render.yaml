@@ -9,29 +9,11 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: ML_SERVICE_URL
-        fromService:
-          type: pserv
-          name: acutrader-ml
-          property: hostport
       - key: AGENT_SERVICE_URL
         fromService:
           type: pserv
           name: acutrader-agent
           property: hostport
-
-  # The Python Private Service (ML) — NOTE: app.py's /predict currently fails at startup
-  # (missing forecasting/ensemble.py, strategy.py, market_data.py — pre-existing, out of
-  # scope here). The agent service below does not depend on this one.
-  - type: pserv
-    name: acutrader-ml
-    env: python
-    rootDir: ml_service
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.0
 
   # The Python Private Service (LangGraph "why did X move" agent)
   - type: pserv
