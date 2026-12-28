@@ -1,0 +1,217 @@
+{
+  "success": false,
+  "symbol": "NVDL",
+  "raw_article_count": 4,
+  "valid_article_count": 4,
+  "deduplicated_count": 0,
+  "relevant_count": 1,
+  "final_article_count": 1,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 11.155,
+      "high": 11.5,
+      "low": 11.05,
+      "previousClose": 11.67,
+      "change": -0.18500008,
+      "changePercent": -1.58526,
+      "volume": 237499,
+      "averageVolume": 53017250
+    },
+    "MISSING": [
+      "currentPrice",
+      "marketCap",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "priceToSales",
+      "priceToBook",
+      "evToEBITDA",
+      "revenue",
+      "netIncome",
+      "profitMargin",
+      "operatingMargin",
+      "returnOnEquity",
+      "totalCash",
+      "totalDebt",
+      "debtToEquity",
+      "sector",
+      "industry"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 11.485,
+    "sma20": 11.230249999999998,
+    "sma50": 18.741700000000005,
+    "sma200": 29.154299960499984,
+    "ema9": 11.142866480745385,
+    "ema21": 12.259744928753118,
+    "rsi14": 56.77919203099059,
+    "macd": {
+      "macdLine": -1.9381512896594177,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 14.77488887441302,
+      "middle": 11.230249999999998,
+      "lower": 7.685611125586978
+    },
+    "atr14": 0.9965,
+    "volatility": 1.375293472064229,
+    "momentum": 0.1382556987115956,
+    "volumeRatio": 0.004415363861828613
+  },
+  "numerical_evidence": {
+    "news_volume": 1,
+    "current_price": 11.485,
+    "current_volatility": 1.375293472064229,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.004415363861828613
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {}
+  },
+  "forecast_metadata": {
+    "reference_price": 11.485,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-28T17:07:32.053Z",
+    "llm_model": "unknown",
+    "validation_status": "failed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 8
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1013
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 1
+    },
+    "forecast": {
+      "status": "failed"
+    },
+    "llm": {
+      "status": "failed",
+      "error": {
+        "code": "PROVIDER_RATE_LIMIT",
+        "message": "Failed after 3 attempts. Last error: Too Many Requests",
+        "provider": "OPENROUTER",
+        "ticker": "NVDL",
+        "stage": "llm_generation"
+      },
+      "metadata": {}
+    }
+  },
+  "generatedAt": "2026-12-28T17:07:32.053Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 11.485,
+        "actual": 11.485
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": false,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-28T17:07:35.264Z",
+        "actual": "2026-11-30T15:39:45.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": false,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": false,
+        "expected": [
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 1.7234",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T17:07:32.053Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T17:07:35.264Z",
+    "newestArticleAt": "2026-11-30T15:39:45.000Z",
+    "articleCount": 1,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub"
+      ],
+      "completeness": 0.326
+    }
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "success": true,
+  "symbol": "USAR",
+  "raw_article_count": 154,
+  "valid_article_count": 154,
+  "deduplicated_count": 0,
+  "relevant_count": 85,
+  "final_article_count": 85,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 6.725,
+      "high": 7.06,
+      "low": 6.19,
+      "previousClose": 6.095,
+      "change": 0.51999998,
+      "changePercent": 8.53158,
+      "volume": 74011107,
+      "averageVolume": 55505661,
+      "marketCap": 2486000000,
+      "priceToSales": 137.4274,
+      "priceToBook": 1.0942,
+      "revenue": 14521000,
+      "netIncome": -65616000,
+      "operatingMargin": -1550.06,
+      "returnOnEquity": -4.97,
+      "totalCash": 1090877000,
+      "totalDebt": 667788000,
+      "debtToEquity": -39.2096,
+      "sector": "Basic Materials",
+      "industry": "Metals & Mining"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA",
+      "profitMargin"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 6.625,
+    "sma20": 6.232249999999999,
+    "sma50": 7.549999999999999,
+    "sma200": 16.189550015000005,
+    "ema9": 5.86041669299686,
+    "ema21": 6.220636982653829,
+    "rsi14": 49.35289042277825,
+    "macd": {
+      "macdLine": -0.5736339945175111,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 8.320424980694863,
+      "middle": 6.232249999999999,
+      "lower": 4.1440750193051334
+    },
+    "atr14": 0.7542857142857142,
+    "volatility": 1.2800332592043955,
+    "momentum": 0.0392156862745098,
+    "volumeRatio": 2.012513089837998
+  },
+  "numerical_evidence": {
+    "news_volume": 85,
+    "current_price": 6.625,
+    "current_volatility": 1.2800332592043955,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 2.012513089837998
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "USAR",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "bullish",
+      "news_summary": {
+        "weighted_sentiment": 0.6,
+        "material_events": [
+          {
+            "event": "Speculative rally due to US-China trade tensions and chip export restrictions",
+            "evidence_ids": [
+              "5173dca787f838e681a820713eb913f590cbc0e0e9abf446cb6f5e744ceac047",
+              "9922972f9c83ff1d252768e5dd366e7d777af7833101bb0384734c1b7973744f",
+              "2cdc7306c6eafd68d9f52786526f1d6d930728b753d4de31a867ca0fbefc619e"
+            ]
+          }
+        ]
+      },
+      "market_context": {
+        "daily_change_percent": 8.53158,
+        "volume_vs_average": 1.3333974529192616,
+        "price_action": "Strong upward momentum with high relative volume"
+      },
+      "technical_context": {
+        "trend": "Short-term bullish recovery",
+        "indicators": {
+          "rsi14": 49.35,
+          "price_vs_sma20": "Above (6.625 vs 6.232)",
+          "price_vs_sma50": "Below (6.625 vs 7.550)",
+          "volatility_atr": 0.754
+        },
+        "observation": "Price has crossed above the SMA20 and EMA21, indicating a shift in short-term momentum, though it remains well below the SMA200."
+      },
+      "fundamental_context": {
+        "financial_health": "Weak",
+        "metrics": {
+          "net_income": -65616000,
+          "operating_margin": -1550.06,
+          "price_to_sales": 137.4274
+        },
+        "observation": "The stock is trading on speculative geopolitical drivers rather than fundamental value, given the negative net income and extreme P/S ratio."
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "interaction": "High correlation between geopolitical headlines regarding China chip restrictions and immediate price spikes. The market is treating USAR as a proxy for US rare-earth independence."
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.6,
+            "neutral_case": 0.3,
+            "bear_case": 0.1
+          },
+          "expected_price": 6.95,
+          "expected_return_percent": 4.93,
+          "scenarios": {
+            "bull": {
+              "target": 7.3,
+              "drivers": [
+                "Continued retail speculation on US supplier backing",
+                "Momentum carry-over from 8.5% gain"
+              ],
+              "evidence_ids": [
+                "5173dca787f838e681a820713eb913f590cbc0e0e9abf446cb6f5e744ceac047"
+              ]
+            },
+            "base": {
+              "target": 6.95,
+              "drivers": [
+                "Moderate consolidation with a slight upward bias"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 6.2,
+              "drivers": [
+                "Profit taking after rapid weekly surge"
+              ],
+              "evidence_ids": [
+                "2cdc7306c6eafd68d9f52786526f1d6d930728b753d4de31a867ca0fbefc619e"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Geopolitical speculation",
+            "Short-term technical breakout above SMA20"
+          ],
+          "risk_flags": [
+            "High volatility",
+            "Speculative nature of rally"
+          ],
+          "confidence": 0.65,
+          "evidence_ids": [
+            "5173dca787f838e681a820713eb913f590cbc0e0e9abf446cb6f5e744ceac047",
+            "9922972f9c83ff1d252768e5dd366e7d777af7833101bb0384734c1b7973744f"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.45,
+            "bear_case": 0.2
+          },
+          "expected_price": 6.8,
+          "expected_return_percent": 2.67,
+          "scenarios": {
+            "bull": {
+              "target": 7.5,
+              "drivers": [
+                "Breakout toward SMA50 (7.55)"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 6.8,
+              "drivers": [
+                "Price stabilization as initial news impact fades"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 6.3,
+              "drivers": [
+                "Mean reversion toward EMA21"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Technical resistance at SMA50",
+            "News decay"
+          ],
+          "risk_flags": [
+            "Lack of fundamental support"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": []
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.3,
+            "neutral_case": 0.4,
+            "bear_case": 0.3
+          },
+          "expected_price": 6.65,
+          "expected_return_percent": 0.38,
+          "scenarios": {
+            "bull": {
+              "target": 7.2,
+              "drivers": [
+                "Year-end positioning in strategic minerals"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 6.65,
+              "drivers": [
+                "Flat trading ahead of new year"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 6.1,
+              "drivers": [
+                "Year-end portfolio rebalancing/profit taking"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Year-end volatility",
+            "Speculative exhaustion"
+          ],
+          "risk_flags": [
+            "Extreme P/S ratio risk"
+          ],
+          "confidence": 0.4,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {
+        "summary": "USAR is currently experiencing a speculative rally driven by geopolitical tensions between the US and China regarding chip exports and rare earth supplies. While technicals show a short-term bullish reversal (crossing SMA20), the fundamentals are extremely poor. The forecast expects a short-term peak followed by a drift toward neutrality as the immediate news catalyst is absorbed.",
+        "risk_profile": "High Risk / Speculative"
+      },
+      "evidence": [
+        "5173dca787f838e681a820713eb913f590cbc0e0e9abf446cb6f5e744ceac047",
+        "9922972f9c83ff1d252768e5dd366e7d777af7833101bb0384734c1b7973744f",
+        "2cdc7306c6eafd68d9f52786526f1d6d930728b753d4de31a867ca0fbefc619e",
+        "4e22713bedb88bfb122ffc081575c8a8b854b9885a2d929fb86c05707da746f1"
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 6.625,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-12-28T17:02:37.659Z",
+    "llm_model": "google/gemma-4-31b-it:free",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 20
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 455
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 85
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 149356,
+        "inputTokens": 3130,
+        "outputTokens": 1590,
+        "finishReason": "stop",
+        "model": "google/gemma-4-31b-it:free"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T17:02:37.659Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 6.625,
+        "actual": 6.625
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T17:02:41.067Z",
+        "actual": "2026-12-28T05:02:27.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 4 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bullish",
+          "neutral",
+          "neutral"
+        ],
+        "actual": [
+          "bullish",
+          "neutral",
+          "neutral"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": true,
+        "expected": ">= 0.9253",
+        "actual": [
+          1.1,
+          1.2,
+          1.1
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T17:02:37.659Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T17:02:41.067Z",
+    "newestArticleAt": "2026-12-28T05:02:27.000Z",
+    "articleCount": 85,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.809
+    }
+  }
+}
