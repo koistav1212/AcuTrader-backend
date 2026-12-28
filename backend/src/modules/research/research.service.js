@@ -5,6 +5,7 @@ import { computeTechnicals, computeWeeklyContext } from "./technical.util.js";
 import fs from 'fs/promises';
 import path from 'path';
 import { NYSE_HOLIDAYS } from '../../config/nyseHolidays.js';
+import { config } from '../../config/env.js';
 import AnalysisResult from "../../models/analysisResult.model.js";
 import Forecast from "../../models/forecast.model.js";
 
@@ -228,7 +229,10 @@ class ResearchService {
   }
 
   async getResearchForSymbol(symbol, options = {}) {
-    const { forceML = false, audit = false } = options;
+    const { forceML = false } = options;
+    // Audit dumps and the forecast JSON copies on disk are written only with WRITE_AUDIT_FILES=true.
+    const writeFiles = config.writeAuditFiles;
+    const audit = Boolean(options.audit) && writeFiles;
     const symbolDir = path.join(FORECAST_DIR, symbol.toUpperCase());
     const latestFilePath = path.join(symbolDir, 'latest.json');
     
@@ -277,7 +281,7 @@ class ResearchService {
     if (audit) {
       await fs.mkdir(AUDIT_DIR, { recursive: true }).catch(() => {});
     }
-    await fs.mkdir(symbolDir, { recursive: true }).catch(() => {});
+    if (writeFiles) await fs.mkdir(symbolDir, { recursive: true }).catch(() => {});
 
     console.log(`[ResearchService] Forcing ML pipeline execution for ${symbol}... (audit=${audit})`);
     
@@ -531,13 +535,14 @@ class ResearchService {
           { upsert: true, new: true }
         );
 
-        await fs.writeFile(latestFilePath, JSON.stringify(finalResult, null, 2));
-        
-        // Save historical dated file
-        const datedFilePath = path.join(symbolDir, `${canonicalAsOf}.json`);
-        await fs.writeFile(datedFilePath, JSON.stringify(finalResult, null, 2));
-        
-        console.log(`[ResearchService] Persisted new forecast for ${symbol} at ${canonicalAsOf} (Mongo + disk)`);
+        if (writeFiles) {
+          await fs.writeFile(latestFilePath, JSON.stringify(finalResult, null, 2));
+          // Save historical dated file
+          const datedFilePath = path.join(symbolDir, `${canonicalAsOf}.json`);
+          await fs.writeFile(datedFilePath, JSON.stringify(finalResult, null, 2));
+        }
+
+        console.log(`[ResearchService] Persisted new forecast for ${symbol} at ${canonicalAsOf} (${writeFiles ? "Mongo + disk" : "Mongo"})`);
 
         if (options.analysisRunId && options.analysisDate) {
           await AnalysisResult.findOneAndUpdate(
@@ -563,9 +568,11 @@ class ResearchService {
         }
       } else {
         // Just save a failed run for diagnostics
-        const failedFilePath = path.join(symbolDir, `${canonicalAsOf}_failed.json`);
-        await fs.writeFile(failedFilePath, JSON.stringify(finalResult, null, 2));
-        console.warn(`[ResearchService] Forecast validation failed for ${symbol}. Not overwriting latest.json. Output saved to ${canonicalAsOf}_failed.json`);
+        if (writeFiles) {
+          const failedFilePath = path.join(symbolDir, `${canonicalAsOf}_failed.json`);
+          await fs.writeFile(failedFilePath, JSON.stringify(finalResult, null, 2));
+        }
+        console.warn(`[ResearchService] Forecast validation failed for ${symbol}. Nothing saved${writeFiles ? `; output written to ${canonicalAsOf}_failed.json` : ""}.`);
       }
 
     } catch (err) {

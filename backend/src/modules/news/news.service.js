@@ -224,8 +224,8 @@ class NewsService {
       max_articles_per_day: MAX_ARTICLES_PER_DAY
     };
     
-    // Dump Raw & Validated News if audit
-    if (audit) {
+    // Dump Raw & Validated News if audit (and WRITE_AUDIT_FILES=true)
+    if (audit && (process.env.WRITE_AUDIT_FILES || "").toLowerCase() === "true") {
       const fs = await import('fs/promises');
       const path = await import('path');
       const auditDir = path.resolve(process.cwd(), '..', 'ml_service', 'news_audit_artifacts', symbol.toUpperCase(), analysis_cutoff.split('T')[0]);

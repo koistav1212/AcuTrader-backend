@@ -47,6 +47,8 @@ jobs:
           LLM_PRIMARY_MODEL:     openai/gpt-oss-120b
           LLM_FALLBACK_PROVIDER: openrouter
           LLM_FALLBACK_MODEL:    google/gemma-4-31b-it:free
+          # The runner's disk is thrown away, and the step below keeps these as a run artifact.
+          WRITE_AUDIT_FILES: "true"
           SYMBOLS: ${{ inputs.symbols }}
         run: node scripts/runBatch.js
 

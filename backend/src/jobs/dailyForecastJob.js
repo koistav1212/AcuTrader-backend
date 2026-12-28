@@ -64,7 +64,8 @@ export async function runDailyResearchBatch({ trigger = 'cron' } = {}) {
     console.log(`[ResearchCron] Found ${symbols.length} active symbols to process:`, symbols.join(", "));
 
     const batchDir = path.join(ML_AUDIT_BASE, `${analysisDateStr}_batch`);
-    await fs.mkdir(batchDir, { recursive: true });
+    const writeFiles = (process.env.WRITE_AUDIT_FILES || '').toLowerCase() === 'true';
+    if (writeFiles) await fs.mkdir(batchDir, { recursive: true });
 
     const freshSince = new Date(Date.now() - FRESH_HOURS * 3600 * 1000);
 
@@ -189,7 +190,7 @@ export async function runDailyResearchBatch({ trigger = 'cron' } = {}) {
       }, {})
     };
 
-    await fs.writeFile(path.join(batchDir, 'batch_summary.json'), JSON.stringify(summary, null, 2));
+    if (writeFiles) await fs.writeFile(path.join(batchDir, 'batch_summary.json'), JSON.stringify(summary, null, 2));
 
     console.log(`[ResearchCron] ${trigger} batch completed.`);
     console.log(`[ResearchCron] Success: ${summary.successful} (already fresh: ${summary.skippedFresh})`);
