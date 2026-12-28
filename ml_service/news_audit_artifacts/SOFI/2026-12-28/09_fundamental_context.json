@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 13.09,
+    "high": 13.19,
+    "low": 12.99,
+    "previousClose": 13.36,
+    "change": -0.20999966,
+    "changePercent": -1.57185,
+    "volume": 725808,
+    "averageVolume": 45564151,
+    "marketCap": 17068000000.000002,
+    "trailingPE": 23.91,
+    "priceToSales": 3.34866,
+    "priceToBook": 1.7975,
+    "revenue": 446477000,
+    "netIncome": 564312000,
+    "profitMargin": 15.75,
+    "operatingMargin": -19.92119,
+    "returnOnEquity": 7.35,
+    "totalCash": 2809582000,
+    "totalDebt": 5485882000,
+    "debtToEquity": 0.4857,
+    "sector": "Financial Services",
+    "industry": "Financial Services"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "forwardPE",
+    "pegRatio",
+    "evToEBITDA"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

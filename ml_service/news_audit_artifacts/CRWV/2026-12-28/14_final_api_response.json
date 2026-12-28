@@ -1,0 +1,466 @@
+{
+  "success": true,
+  "symbol": "CRWV",
+  "raw_article_count": 801,
+  "valid_article_count": 801,
+  "deduplicated_count": 10,
+  "relevant_count": 243,
+  "final_article_count": 243,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 54.91,
+      "high": 57.65,
+      "low": 54.41,
+      "previousClose": 57.049999,
+      "change": -0.34999847,
+      "changePercent": -0.61349427,
+      "volume": 22486915,
+      "averageVolume": 50286442,
+      "marketCap": 31924000000,
+      "priceToSales": 3.2497,
+      "priceToBook": 11.9379,
+      "revenue": 8314000000,
+      "netIncome": -2075000000,
+      "profitMargin": -25.56,
+      "operatingMargin": -0.76,
+      "returnOnEquity": -63.95,
+      "totalCash": 4122000000,
+      "totalDebt": 24859000000,
+      "debtToEquity": 6.1761,
+      "sector": "Technology",
+      "industry": "Technology"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 56.7,
+    "sma20": 49.353499899999996,
+    "sma50": 51.15839996,
+    "sma200": 83.33842497000002,
+    "ema9": 53.11083510444536,
+    "ema21": 50.83571048021021,
+    "rsi14": 66.79355881660669,
+    "macd": {
+      "macdLine": 1.0921044136669664,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 60.225616862707874,
+      "middle": 49.353499899999996,
+      "lower": 38.48138293729212
+    },
+    "atr14": 4.168928785714287,
+    "volatility": 1.0346602459665604,
+    "momentum": 0.263650546021841,
+    "volumeRatio": 0.4462836561518394
+  },
+  "numerical_evidence": {
+    "news_volume": 243,
+    "current_price": 56.7,
+    "current_volatility": 1.0346602459665604,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.4462836561518394
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "CRWV",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "mixed",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -0.34999847,
+        "daily_change_percent": -0.61349427,
+        "volume": 22486915,
+        "volume_vs_average": 0.44717649739466553
+      },
+      "technical_context": {
+        "currentPrice": 56.7,
+        "sma20": 49.3535,
+        "sma50": 51.1584,
+        "sma200": 83.3384,
+        "ema9": 53.1108,
+        "ema21": 50.8357,
+        "rsi14": 66.79,
+        "macd": {
+          "macdLine": 1.0921,
+          "signalLine": 0,
+          "histogram": 0
+        },
+        "bollingerBands": {
+          "upper": 60.2256,
+          "middle": 49.3535,
+          "lower": 38.4814
+        },
+        "atr14": 4.1689,
+        "volatility": 1.0347,
+        "momentum": 0.2637,
+        "volumeRatio": 0.4463
+      },
+      "fundamental_context": {
+        "open": 54.91,
+        "high": 57.65,
+        "low": 54.41,
+        "previousClose": 57.05,
+        "priceToSales": 3.2497,
+        "priceToBook": 11.9379,
+        "revenue": 8314000000,
+        "netIncome": -2075000000,
+        "profitMargin": -25.56,
+        "operatingMargin": -0.76,
+        "returnOnEquity": -63.95,
+        "totalCash": 4122000000,
+        "totalDebt": 24859000000,
+        "debtToEquity": 6.1761,
+        "sector": "Technology",
+        "industry": "Technology"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 56.3,
+          "expected_return_percent": -0.71,
+          "scenarios": {
+            "bull": {
+              "target": 58,
+              "drivers": [
+                "Price remaining above SMA20 and SMA50",
+                "RSI still below overbought threshold"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 56.3,
+              "drivers": [
+                "Current price pressure from negative earnings and high debt",
+                "Slightly bearish daily change"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 54.5,
+              "drivers": [
+                "Continued weakness in AI sentiment and macro chip export concerns",
+                "Low volume relative to average"
+              ],
+              "evidence_ids": [
+                "993b398c7cb37f1b0fc09cc5d906260ef8ce1a494ef90cb97835c4fab8ce95cf",
+                "466d74bd4f9e93eebe81b855450b153b9c3f46e31a070ad0eea1c0d84bad09e4"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Negative net income and high debt-to-equity",
+            "RSI approaching overbought but still elevated",
+            "Weak AI sector sentiment"
+          ],
+          "risk_flags": [
+            "Potential upside if AI demand rebounds",
+            "Unexpected positive earnings guidance"
+          ],
+          "confidence": 0.62,
+          "evidence_ids": [
+            "993b398c7cb37f1b0fc09cc5d906260ef8ce1a494ef90cb97835c4fab8ce95cf",
+            "466d74bd4f9e93eebe81b855450b153b9c3f46e31a070ad0eea1c0d84bad09e4"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.22,
+            "neutral_case": 0.33,
+            "bear_case": 0.45
+          },
+          "expected_price": 55.9,
+          "expected_return_percent": -1.41,
+          "scenarios": {
+            "bull": {
+              "target": 57.5,
+              "drivers": [
+                "Potential short‑term bounce off SMA20 support"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 55.9,
+              "drivers": [
+                "Sustained pressure from weak fundamentals"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 54,
+              "drivers": [
+                "Continued low volume and bearish macro backdrop"
+              ],
+              "evidence_ids": [
+                "993b398c7cb37f1b0fc09cc5d906260ef8ce1a494ef90cb97835c4fab8ce95cf"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Negative profit margin and operating loss",
+            "Low volume relative to average"
+          ],
+          "risk_flags": [
+            "Unexpected positive news on AI demand"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "993b398c7cb37f1b0fc09cc5d906260ef8ce1a494ef90cb97835c4fab8ce95cf"
+          ]
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 55.4,
+          "expected_return_percent": -2.15,
+          "scenarios": {
+            "bull": {
+              "target": 57,
+              "drivers": [
+                "Potential end‑of‑year buying pressure"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 55.4,
+              "drivers": [
+                "Ongoing earnings weakness"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 53.5,
+              "drivers": [
+                "Persisting AI sector headwinds"
+              ],
+              "evidence_ids": [
+                "466d74bd4f9e93eebe81b855450b153b9c3f46e31a070ad0eea1c0d84bad09e4"
+              ]
+            }
+          },
+          "key_drivers": [
+            "High debt-to-equity ratio",
+            "RSI still elevated but no bullish divergence"
+          ],
+          "risk_flags": [
+            "Macro policy shift on chip exports"
+          ],
+          "confidence": 0.58,
+          "evidence_ids": [
+            "466d74bd4f9e93eebe81b855450b153b9c3f46e31a070ad0eea1c0d84bad09e4"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "CRWV faces bearish pressure over the next three trading days driven by weak fundamentals, elevated debt, and negative AI sector sentiment. Technicals show price above short‑term averages but far below long‑term SMA200, and RSI is high, suggesting limited upside. Expected modest declines with base targets around $55‑56.",
+        "confidence": 0.6
+      },
+      "evidence": [
+        {
+          "evidence_id": "90d09707781b5a5e2413a1b72e4d7d3da4dfd791605048b94981beeeabb68a44",
+          "type": "news",
+          "summary": "CoreWeave's GPU useful-life estimate not flagged as critical; modeled one‑year change impacts 38.9% of equity."
+        },
+        {
+          "evidence_id": "993b398c7cb37f1b0fc09cc5d906260ef8ce1a494ef90cb97835c4fab8ce95cf",
+          "type": "news",
+          "summary": "Shares fall in pre‑market as weaker AI sentiment, potential chip export restrictions and OpenAI miss weigh on tech stocks."
+        },
+        {
+          "evidence_id": "466d74bd4f9e93eebe81b855450b153b9c3f46e31a070ad0eea1c0d84bad09e4",
+          "type": "news",
+          "summary": "Musk: Space will be cheapest place to put AI within 36 months – negative for CoreWeave."
+        },
+        {
+          "evidence_id": "d094f340cbf09452e45a5b7c997453b57d8bb519322326739deadc5c27760b76",
+          "type": "news",
+          "summary": "Predicted neocloud acquisitions in 2027; money may become bottleneck for builds."
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 56.7,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-12-28T18:18:20.254Z",
+    "llm_model": "openai/gpt-oss-120b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 21
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 440
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 243
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 9863,
+        "inputTokens": 3115,
+        "outputTokens": 1797,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:18:20.254Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 56.7,
+        "actual": 56.7
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T18:18:24.834Z",
+        "actual": "2026-12-28T12:08:47.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 8 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 6.4009",
+        "actual": [
+          3.5,
+          3.5,
+          3.5
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:18:20.254Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:18:24.834Z",
+    "newestArticleAt": "2026-12-28T12:08:47.000Z",
+    "articleCount": 243,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.831
+    }
+  }
+}

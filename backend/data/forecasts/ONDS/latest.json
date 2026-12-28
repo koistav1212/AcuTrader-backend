@@ -1,0 +1,490 @@
+{
+  "success": true,
+  "symbol": "ONDS",
+  "raw_article_count": 81,
+  "valid_article_count": 81,
+  "deduplicated_count": 0,
+  "relevant_count": 59,
+  "final_article_count": 59,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 5.11,
+      "high": 5.31,
+      "low": 4.91,
+      "previousClose": 5.17,
+      "change": -0.22500008,
+      "changePercent": -4.35203,
+      "volume": 1695104,
+      "averageVolume": 39295970,
+      "marketCap": 2958000000,
+      "trailingPE": 27.1869,
+      "priceToSales": 9.2242,
+      "priceToBook": 1.803,
+      "revenue": 301383000,
+      "netIncome": -64672000,
+      "profitMargin": 33.93,
+      "operatingMargin": -109.63,
+      "returnOnEquity": 7.35,
+      "totalCash": 262811000,
+      "totalDebt": 300000,
+      "debtToEquity": 0.0001,
+      "sector": "Communication Services",
+      "industry": "Communications"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 4.945,
+    "sma20": 4.3222499999999995,
+    "sma50": 4.956999999999999,
+    "sma200": 7.848800000000002,
+    "ema9": 4.672003903076256,
+    "ema21": 4.530611093842767,
+    "rsi14": 62.69956458635704,
+    "macd": {
+      "macdLine": 0.011128750290803957,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 5.203694694805067,
+      "middle": 4.3222499999999995,
+      "lower": 3.440805305194931
+    },
+    "atr14": 0.3844285714285714,
+    "volatility": 0.9645674697006108,
+    "momentum": 0.2518987341772152,
+    "volumeRatio": 0.046185332159460496
+  },
+  "numerical_evidence": {
+    "news_volume": 59,
+    "current_price": 4.945,
+    "current_volatility": 0.9645674697006108,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.046185332159460496
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "ONDS",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "mixed",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -0.22500008,
+        "daily_change_percent": -4.35203,
+        "volume": 1695104,
+        "volume_vs_average": 0.04313684074982753
+      },
+      "technical_context": {
+        "currentPrice": 4.945,
+        "sma20": 4.32225,
+        "sma50": 4.957,
+        "sma200": 7.8488,
+        "ema9": 4.672003903076256,
+        "ema21": 4.530611093842767,
+        "rsi14": 62.69956458635704,
+        "macd": {
+          "macdLine": 0.011128750290803957,
+          "signalLine": 0,
+          "histogram": 0
+        },
+        "bollingerBands": {
+          "upper": 5.203694694805067,
+          "middle": 4.32225,
+          "lower": 3.440805305194931
+        },
+        "atr14": 0.3844285714285714,
+        "volatility": 0.9645674697006108,
+        "momentum": 0.2518987341772152,
+        "volumeRatio": 0.046185332159460496
+      },
+      "fundamental_context": {
+        "open": 5.11,
+        "high": 5.31,
+        "low": 4.91,
+        "previousClose": 5.17,
+        "marketCap": 2958000000,
+        "trailingPE": 27.1869,
+        "priceToSales": 9.2242,
+        "priceToBook": 1.803,
+        "revenue": 301383000,
+        "netIncome": -64672000,
+        "profitMargin": 33.93,
+        "operatingMargin": -109.63,
+        "returnOnEquity": 7.35,
+        "totalCash": 262811000,
+        "totalDebt": 300000,
+        "debtToEquity": 0.0001,
+        "sector": "Communication Services",
+        "industry": "Communications"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bullish",
+          "probabilities": {
+            "bull_case": 0.45,
+            "neutral_case": 0.35,
+            "bear_case": 0.2
+          },
+          "expected_price": 5.05,
+          "expected_return_percent": 2.13,
+          "scenarios": {
+            "bull": {
+              "target": 5.3,
+              "drivers": [
+                "Positive contract announcement",
+                "RSI above 60 indicating momentum"
+              ],
+              "evidence_ids": [
+                "a5e11cbdb15ab28489b58d176643560210bed932e99f0ace6ac369585e9e7ff3",
+                "a132ad86a5cc885098f018c81c65105d132a1e04f479779fb7640d0d7f56c9a1",
+                "c748d67e3630313aa881309bd54d562c331dc546c75f3e42927ff1d1a0aa4ee1"
+              ]
+            },
+            "base": {
+              "target": 5.05,
+              "drivers": [
+                "Current price near SMA20 and EMA9 support"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 4.8,
+              "drivers": [
+                "Low volume relative to average",
+                "Price still below SMA50 and far from SMA200"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Contract announcement up to $500M",
+            "RSI momentum",
+            "Weak volume"
+          ],
+          "risk_flags": [
+            "Low trading volume may amplify volatility",
+            "Contract execution uncertainty"
+          ],
+          "confidence": 0.62,
+          "evidence_ids": [
+            "a5e11cbdb15ab28489b58d176643560210bed932e99f0ace6ac369585e9e7ff3",
+            "a132ad86a5cc885098f018c81c65105d132a1e04f479779fb7640d0d7f56c9a1",
+            "c748d67e3630313aa881309bd54d562c331dc546c75f3e42927ff1d1a0aa4ee1"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.4,
+            "neutral_case": 0.4,
+            "bear_case": 0.2
+          },
+          "expected_price": 5.1,
+          "expected_return_percent": 3.15,
+          "scenarios": {
+            "bull": {
+              "target": 5.35,
+              "drivers": [
+                "Continued optimism from contract news",
+                "RSI staying in bullish zone"
+              ],
+              "evidence_ids": [
+                "a5e11cbdb15ab28489b58d176643560210bed932e99f0ace6ac369585e9e7ff3"
+              ]
+            },
+            "base": {
+              "target": 5.1,
+              "drivers": [
+                "Price consolidating above SMA20"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 4.85,
+              "drivers": [
+                "Persistently low volume",
+                "Potential profit‑taking after rally"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Contract news momentum",
+            "Technical support at SMA20"
+          ],
+          "risk_flags": [
+            "Profit‑taking risk",
+            "Volume weakness"
+          ],
+          "confidence": 0.58,
+          "evidence_ids": [
+            "a5e11cbdb15ab28489b58d176643560210bed932e99f0ace6ac369585e9e7ff3"
+          ]
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.35,
+            "neutral_case": 0.45,
+            "bear_case": 0.2
+          },
+          "expected_price": 5.08,
+          "expected_return_percent": 2.71,
+          "scenarios": {
+            "bull": {
+              "target": 5.3,
+              "drivers": [
+                "Sustained bullish sentiment from news cluster"
+              ],
+              "evidence_ids": [
+                "c748d67e3630313aa881309bd54d562c331dc546c75f3e42927ff1d1a0aa4ee1"
+              ]
+            },
+            "base": {
+              "target": 5.08,
+              "drivers": [
+                "Price near EMA9 and within Bollinger Bands"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 4.8,
+              "drivers": [
+                "Continued low volume",
+                "Price still far below SMA200"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "Technical consolidation",
+            "News sentiment plateau"
+          ],
+          "risk_flags": [
+            "Low liquidity",
+            "Potential reversal if contract execution stalls"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "c748d67e3630313aa881309bd54d562c331dc546c75f3e42927ff1d1a0aa4ee1"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "ONDS shows modest upside over the next three trading days driven by a high‑profile Army contract announcement and bullish technical momentum (RSI >60, price above SMA20). However, extremely low trading volume and the price still being well below longer‑term averages (SMA50, SMA200) introduce downside risk. The forecast reflects a likely incremental rise toward $5.10 with moderate confidence.",
+        "key_takeaways": [
+          "Positive contract news provides bullish catalyst but materiality is low.",
+          "Technical indicators support a short‑term rally, yet long‑term trend remains bearish.",
+          "Liquidity constraints may cause price volatility."
+        ]
+      },
+      "evidence": [
+        {
+          "evidence_id": "cc99809f991fa60a973647790947839c014447e0d5cbbc5ba54b852a31779bb7",
+          "event_cluster_id": "499a8e9e6dee3a9d",
+          "date": "2026-12-25",
+          "publisher": "Yahoo",
+          "title": "Boeing, RTX Rake Up Multi-Million-Dollar Contracts — But Ondas Is The Standout Pick This Week",
+          "summary": "Defense firms continued to secure long-term contracts even as a key act hit a roadblock in the U.S. Senate."
+        },
+        {
+          "evidence_id": "a5e11cbdb15ab28489b58d176643560210bed932e99f0ace6ac369585e9e7ff3",
+          "event_cluster_id": "dade9fb923d8879f",
+          "date": "2026-12-25",
+          "publisher": "Yahoo",
+          "title": "Ondas (ONDS) Stock Rockets Higher in a Christmas Rally",
+          "summary": "Ondas Inc. (NASDAQ:ONDS) is one of the 10 Stocks Investors Are Buying in this Santa Claus Rally. Ondas climbed by 10 percent on Thursday to finish at $5.17 apiece, after successfully bagging up to $500 million worth of deals from the US Army Contracting Command for the delivery of counter-unmanned aircraft systems."
+        },
+        {
+          "evidence_id": "a132ad86a5cc885098f018c81c65105d132a1e04f479779fb7640d0d7f56c9a1",
+          "event_cluster_id": "d158ac48057700e0",
+          "date": "2026-12-24",
+          "publisher": "Yahoo",
+          "title": "Ondas Soars 10% as Drone Stocks Rally and It Confirms Up to $500 Million Army Contract",
+          "summary": "Key TakeawaysOndas shares jumped 10% today after the company formally announced a U. S."
+        },
+        {
+          "evidence_id": "c748d67e3630313aa881309bd54d562c331dc546c75f3e42927ff1d1a0aa4ee1",
+          "event_cluster_id": "93ba3db3f7505edd",
+          "date": "2026-12-24",
+          "publisher": "Yahoo",
+          "title": "‘We Continue to Invest in New Counter-Drone Technologies,’ Says Ondas CEO Eric Brock. ONDS Just Rose 7% on an Army Deal Worth Up to $500 Million",
+          "summary": "A $500 million Army ceiling sounds huge, but Ondas admits it guarantees nothing. The first order was a tiny fraction of that figure, and what follows will decide whether this drone rally has legs or fades."
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 4.945,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-12-28T18:15:07.559Z",
+    "llm_model": "openai/gpt-oss-120b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 22
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 59
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 10811,
+        "inputTokens": 3157,
+        "outputTokens": 2216,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:15:07.559Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 4.945,
+        "actual": 4.945
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-28T18:15:11.065Z",
+        "actual": "2026-12-25T12:00:00.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 10 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bullish",
+          "bullish|neutral",
+          "neutral"
+        ],
+        "actual": [
+          "bullish",
+          "neutral",
+          "neutral"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 0.5204",
+        "actual": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:15:07.559Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:15:11.065Z",
+    "newestArticleAt": "2026-12-25T12:00:00.000Z",
+    "articleCount": 59,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.835
+    }
+  }
+}

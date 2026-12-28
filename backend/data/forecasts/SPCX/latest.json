@@ -1,0 +1,438 @@
+{
+  "success": true,
+  "symbol": "SPCX",
+  "raw_article_count": 2202,
+  "valid_article_count": 2202,
+  "deduplicated_count": 20,
+  "relevant_count": 246,
+  "final_article_count": 246,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 155.3,
+      "high": 156.71,
+      "low": 152.49,
+      "previousClose": 155.14999,
+      "change": -0.8399939,
+      "changePercent": -0.54140762,
+      "volume": 1986435,
+      "averageVolume": 117930374,
+      "marketCap": 2095000000000.0002,
+      "trailingPE": 670.74,
+      "priceToSales": 77.8016,
+      "priceToBook": 11.5835,
+      "revenue": 27083000000,
+      "netIncome": -413000000,
+      "profitMargin": -8.61,
+      "operatingMargin": -3.1,
+      "returnOnEquity": -11.95,
+      "totalCash": 51294000000,
+      "totalDebt": 37861000000,
+      "debtToEquity": 0.2142,
+      "sector": "Communication Services",
+      "industry": "Telecommunication"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 154.31,
+    "sma20": 144.382000225,
+    "sma50": 141.69420013,
+    "sma200": null,
+    "ema9": 151.33231225673455,
+    "ema21": 146.50547589310798,
+    "rsi14": 83.32912942935324,
+    "macd": {
+      "macdLine": 4.247761909798157,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 160.63257003810213,
+      "middle": 144.382000225,
+      "lower": 128.1314304118979
+    },
+    "atr14": 6.5621399999999985,
+    "volatility": 0.38512847251300547,
+    "momentum": 0.14193739362095764,
+    "volumeRatio": 0.018409044737010997
+  },
+  "numerical_evidence": {
+    "news_volume": 246,
+    "current_price": 154.31,
+    "current_volatility": 0.38512847251300547,
+    "trend_regime": null,
+    "volume_anomaly": 0.018409044737010997
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "SPCX",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -0.8399939,
+        "daily_change_percent": -0.54140762,
+        "volume": 1986435,
+        "volume_vs_average": 0.01684413381068392,
+        "price": 154.31
+      },
+      "technical_context": {
+        "currentPrice": 154.31,
+        "sma20": 144.382000225,
+        "sma50": 141.69420013,
+        "ema9": 151.33231225673455,
+        "ema21": 146.50547589310798,
+        "rsi14": 83.32912942935324,
+        "macdLine": 4.247761909798157,
+        "bollingerUpper": 160.63257003810213,
+        "bollingerMiddle": 144.382000225,
+        "bollingerLower": 128.1314304118979,
+        "atr14": 6.5621399999999985,
+        "volatility": 0.38512847251300547,
+        "momentum": 0.14193739362095764,
+        "volumeRatio": 0.018409044737010997
+      },
+      "fundamental_context": {
+        "open": 155.3,
+        "high": 156.71,
+        "low": 152.49,
+        "previousClose": 155.14999,
+        "marketCap": 2095000000000.0002,
+        "trailingPE": 670.74,
+        "priceToSales": 77.8016,
+        "priceToBook": 11.5835,
+        "revenue": 27083000000,
+        "netIncome": -413000000,
+        "profitMargin": -8.61,
+        "operatingMargin": -3.1,
+        "returnOnEquity": -11.95,
+        "totalCash": 51294000000,
+        "totalDebt": 37861000000,
+        "debtToEquity": 0.2142,
+        "sector": "Communication Services",
+        "industry": "Telecommunication"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 152.48,
+          "expected_return_percent": -1.23,
+          "scenarios": {
+            "bull": {
+              "target": 158,
+              "drivers": [
+                "Price remains above short‑term averages",
+                "Potential short‑term rally on momentum spillover"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 152.48,
+              "drivers": [
+                "RSI overbought pressure",
+                "Very low volume relative to average"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 147,
+              "drivers": [
+                "Continued pull‑back from overbought condition",
+                "Negative daily change and weak volume"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "RSI 83 (overbought)",
+            "Volume 1.7% of average",
+            "Negative daily change"
+          ],
+          "risk_flags": [
+            "Potential rebound if price finds support near SMA20",
+            "Macro or sector news could shift sentiment"
+          ],
+          "confidence": 0.62,
+          "evidence_ids": []
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.22,
+            "neutral_case": 0.33,
+            "bear_case": 0.45
+          },
+          "expected_price": 151.2,
+          "expected_return_percent": -2.09,
+          "scenarios": {
+            "bull": {
+              "target": 157,
+              "drivers": [
+                "Short‑term EMA9 still above price",
+                "Potential bounce off SMA20"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 151.2,
+              "drivers": [
+                "Persistently high RSI",
+                "Continued low volume"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 145.5,
+              "drivers": [
+                "Further downside pressure from overbought unwind",
+                "Weak market participation"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "RSI still >80",
+            "ATR 6.56 indicating modest price swing",
+            "Volume remains minimal"
+          ],
+          "risk_flags": [
+            "Unexpected positive news could reverse trend",
+            "Support at SMA20 (~144.38) may limit decline"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": []
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 149.8,
+          "expected_return_percent": -3.04,
+          "scenarios": {
+            "bull": {
+              "target": 156,
+              "drivers": [
+                "Potential end‑of‑year buying pressure",
+                "Price still above EMA9"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 149.8,
+              "drivers": [
+                "Overbought exhaustion",
+                "Low participation"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 144,
+              "drivers": [
+                "Break below SMA20 could trigger further sell‑off",
+                "Continued bearish sentiment"
+              ],
+              "evidence_ids": []
+            }
+          },
+          "key_drivers": [
+            "RSI remains in overbought zone",
+            "Volume still far below average",
+            "Negative daily change trend"
+          ],
+          "risk_flags": [
+            "Year‑end portfolio rebalancing could add volatility",
+            "Any material news would materially alter outlook"
+          ],
+          "confidence": 0.58,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {
+        "summary": "Technical indicators show a strong overbought condition (RSI 83) combined with extremely low trading volume, suggesting short‑term downside pressure. Price is above short‑term moving averages, providing limited upside support, but the dominant signal is bearish. No material news events are present, leading to a neutral news regime. Confidence is moderate due to limited volume and potential for a rebound at SMA20.",
+        "dominant_trend": "bearish",
+        "confidence_range": "moderate"
+      },
+      "evidence": []
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 154.31,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-28T18:15:41.117Z",
+    "llm_model": "openai/gpt-oss-120b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 22
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 138
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 246
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 21842,
+        "inputTokens": 3089,
+        "outputTokens": 1547,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:15:41.117Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 154.31,
+        "actual": 154.31
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T18:15:45.611Z",
+        "actual": "2026-12-28T15:43:55.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": true,
+        "expected": ">= 6.4843",
+        "actual": [
+          11,
+          11.5,
+          12
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:15:41.117Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:15:45.611Z",
+    "newestArticleAt": "2026-12-28T15:43:55.000Z",
+    "articleCount": 246,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.728
+    }
+  }
+}

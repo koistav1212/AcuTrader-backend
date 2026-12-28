@@ -605,7 +605,16 @@ Return the corrected complete JSON object.
     const systemPrompt = this._getSystemPrompt(symbol);
     const systemPromptTokens = Math.ceil(systemPrompt.length / 4);
     const { compactContext, tokenSplit } = this._buildCompactContext(researchContext, systemPromptTokens);
-    const userPrompt = `Compact Context:\n${JSON.stringify(compactContext, null, 2)}`;
+    const promptBudget = parseInt(process.env.LLM_MAX_INPUT_TOKENS ?? '3200', 10);
+    const buildUserPrompt = () => `Compact Context:\n${JSON.stringify(compactContext, null, 2)}`;
+    let userPrompt = buildUserPrompt();
+    // The news budget counts articles as compact JSON, but the prompt is pretty-printed, so it can
+    // overshoot by a few tokens (SNAP: 3204 > 3200 on 2026-12-28). Drop the oldest articles until
+    // it fits rather than refusing the whole forecast.
+    while (Math.ceil((systemPrompt.length + userPrompt.length) / 4) > promptBudget && compactContext.news.selected_events.length > 1) {
+      compactContext.news.selected_events.pop();
+      userPrompt = buildUserPrompt();
+    }
 
     const expectedContext = {
       symbol: symbol,

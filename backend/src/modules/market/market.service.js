@@ -1,6 +1,4 @@
 import marketDataService from './MarketDataService.js';
-import axios from 'axios';
-import { config } from '../../config/env.js';
 
 class MarketFacadeService {
   async getQuote(symbol, debug = false) {
@@ -30,15 +28,9 @@ class MarketFacadeService {
     const movers = await this.getMovers();
     const marketOverview = await marketDataService.getQuote('SPY'); // Proxy for market overview
     
-    // Attempt to get regime from python ML service if available
-    let marketRegime = 'Unknown';
-    try {
-      const mlResponse = await axios.get(`${config.pythonServiceUrl}/api/ml/regime`);
-      marketRegime = mlResponse.data.regime;
-    } catch (e) {
-      // Fallback
-      marketRegime = 'Bullish';
-    }
+    // Placeholder: the old Python ML service that computed this was removed, and its
+    // call always fell back to this value.
+    const marketRegime = 'Bullish';
 
     return {
       marketRegime,

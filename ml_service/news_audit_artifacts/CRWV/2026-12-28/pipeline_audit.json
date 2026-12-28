@@ -1,0 +1,37 @@
+{
+  "testMetadata": {
+    "symbol": "CRWV",
+    "executedAt": "2026-12-28T18:18:20.254Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 21
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 440
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 243
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 9863,
+        "inputTokens": 3115,
+        "outputTokens": 1797,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  }
+}

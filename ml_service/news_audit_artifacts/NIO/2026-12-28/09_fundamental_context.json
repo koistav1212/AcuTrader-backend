@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 2.56,
+    "high": 2.57,
+    "low": 2.525,
+    "previousClose": 2.66,
+    "change": -0.12500009,
+    "changePercent": -4.69925,
+    "volume": 1185527,
+    "averageVolume": 44037093,
+    "marketCap": 6339000000,
+    "priceToSales": 0.3666,
+    "priceToBook": 20.606,
+    "revenue": 126270000000,
+    "netIncome": -1320000000,
+    "profitMargin": -1.05,
+    "operatingMargin": -2.95,
+    "returnOnEquity": -9.58,
+    "totalCash": 47080000000,
+    "debtToEquity": 4.334,
+    "sector": "Consumer Cyclical",
+    "industry": "Automobiles"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "forwardPE",
+    "trailingPE",
+    "pegRatio",
+    "evToEBITDA",
+    "totalDebt"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

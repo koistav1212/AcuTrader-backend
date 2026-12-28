@@ -1,0 +1,37 @@
+{
+  "testMetadata": {
+    "symbol": "ANT",
+    "executedAt": "2026-12-28T18:03:54.966Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 18
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 26
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 298
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 141050,
+        "inputTokens": 3160,
+        "outputTokens": 1760,
+        "finishReason": "stop",
+        "model": "google/gemma-4-31b-it:free"
+      }
+    }
+  }
+}

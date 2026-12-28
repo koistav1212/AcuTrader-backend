@@ -1,0 +1,438 @@
+{
+  "success": true,
+  "symbol": "ANT",
+  "raw_article_count": 1470,
+  "valid_article_count": 1470,
+  "deduplicated_count": 14,
+  "relevant_count": 298,
+  "final_article_count": 298,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 157.67,
+      "high": 157.68,
+      "low": 152.43,
+      "previousClose": 157.050003,
+      "change": -2.775,
+      "changePercent": -1.76696,
+      "volume": 1347827,
+      "averageVolume": 183245053,
+      "marketCap": 2059000000000.0002,
+      "priceToSales": 59.4986,
+      "priceToBook": 274.8764,
+      "revenue": 35280000000,
+      "netIncome": -120900000000,
+      "operatingMargin": -11.61,
+      "totalCash": 131840000000,
+      "debtToEquity": 17.3073,
+      "sector": "Technology",
+      "industry": "Technology"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA",
+      "profitMargin",
+      "returnOnEquity",
+      "totalDebt"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 154.275,
+    "sma20": 129.59025055,
+    "sma50": null,
+    "sma200": null,
+    "ema9": 144.71850897740148,
+    "ema21": 130.9336411389675,
+    "rsi14": 73.21503759398496,
+    "macd": null,
+    "bollingerBands": {
+      "upper": 161.54456749505377,
+      "middle": 129.59025055,
+      "lower": 97.63593360494625
+    },
+    "atr14": 11.318571785714285,
+    "volatility": 0.9430190058806137,
+    "momentum": 0.3208476027397261,
+    "volumeRatio": 0.007932208980575116
+  },
+  "numerical_evidence": {
+    "news_volume": 298,
+    "current_price": 154.275,
+    "current_volatility": 0.9430190058806137,
+    "trend_regime": null,
+    "volume_anomaly": 0.007932208980575116
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "ANT",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "mixed",
+      "news_summary": {
+        "weighted_sentiment": 0,
+        "material_events": [
+          {
+            "event_id": "c0ef9d11a930d61f",
+            "description": "Stock has exceeded Barclays' target and is trading at 61x sales; potential January lockup expiration risk.",
+            "evidence_ids": [
+              "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210"
+            ]
+          },
+          {
+            "event_id": "c5e843b85648a5fb",
+            "description": "Elon Musk claims Grok 1.8T is meeting or exceeding public AI models in chip design, threatening Anthropic's lead.",
+            "evidence_ids": [
+              "61333d483aedc6c551a57f3252e3e35f867bd552dcd939bf7980f5361427356a"
+            ]
+          }
+        ]
+      },
+      "market_context": {
+        "daily_change": -2.775,
+        "daily_change_percent": -1.76696,
+        "volume": 1347827,
+        "volume_vs_average": 0.007355325439535877
+      },
+      "technical_context": {
+        "current_price": 154.275,
+        "rsi14": 73.21503759398496,
+        "sma20": 129.59025055,
+        "ema9": 144.71850897740148,
+        "bollinger_upper": 161.54456749505377,
+        "volatility": 0.9430190058806137
+      },
+      "fundamental_context": {
+        "market_cap": 2059000000000,
+        "price_to_sales": 59.4986,
+        "net_income": -120900000000,
+        "debt_to_equity": 17.3073
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "interaction_summary": "The stock is showing signs of being overextended technically (RSI > 70) and fundamentally (61x sales), coinciding with news of competitive threats from Grok and anticipation of a January lockup. The recent daily decline suggests the market is beginning to price in these valuation concerns."
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 151.5,
+          "expected_return_percent": -1.8,
+          "scenarios": {
+            "bull": {
+              "target": 156,
+              "drivers": [
+                "Continued investor enthusiasm for AI model builders"
+              ],
+              "evidence_ids": [
+                "c76068db8b84c2377bb7180789e671f18cd05c977b72eea67f9e818711342278"
+              ]
+            },
+            "base": {
+              "target": 151.5,
+              "drivers": [
+                "Technical correction from overbought RSI levels",
+                "Market reaction to high P/S ratio"
+              ],
+              "evidence_ids": [
+                "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210"
+              ]
+            },
+            "bear": {
+              "target": 146,
+              "drivers": [
+                "Aggressive selling due to Grok competitive threat",
+                "Rapid mean reversion toward EMA9"
+              ],
+              "evidence_ids": [
+                "61333d483aedc6c551a57f3252e3e35f867bd552dcd939bf7980f5361427356a"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Overbought RSI (73.2)",
+            "Valuation concerns (61x Sales)",
+            "Competitive pressure from Grok"
+          ],
+          "risk_flags": [
+            "High volatility",
+            "Extreme P/B ratio"
+          ],
+          "confidence": 0.65,
+          "evidence_ids": [
+            "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210",
+            "61333d483aedc6c551a57f3252e3e35f867bd552dcd939bf7980f5361427356a"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 149,
+          "expected_return_percent": -3.2,
+          "scenarios": {
+            "bull": {
+              "target": 153,
+              "drivers": [
+                "Short-term dip buying"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 149,
+              "drivers": [
+                "Continued drift lower as market digests valuation"
+              ],
+              "evidence_ids": [
+                "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210"
+              ]
+            },
+            "bear": {
+              "target": 142,
+              "drivers": [
+                "Accelerated sell-off ahead of January lockup"
+              ],
+              "evidence_ids": [
+                "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Lockup expiration anticipation",
+            "Fundamental misalignment (Net Income vs Market Cap)"
+          ],
+          "risk_flags": [
+            "Low volume relative to average"
+          ],
+          "confidence": 0.6,
+          "evidence_ids": [
+            "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210"
+          ]
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "neutral",
+          "probabilities": {
+            "bull_case": 0.3,
+            "neutral_case": 0.4,
+            "bear_case": 0.3
+          },
+          "expected_price": 148.5,
+          "expected_return_percent": -3.4,
+          "scenarios": {
+            "bull": {
+              "target": 152,
+              "drivers": [
+                "Year-end window dressing"
+              ],
+              "evidence_ids": []
+            },
+            "base": {
+              "target": 148.5,
+              "drivers": [
+                "Price stabilization near EMA9"
+              ],
+              "evidence_ids": []
+            },
+            "bear": {
+              "target": 140,
+              "drivers": [
+                "Panic selling on competitive news"
+              ],
+              "evidence_ids": [
+                "61333d483aedc6c551a57f3252e3e35f867bd552dcd939bf7980f5361427356a"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Year-end trading patterns",
+            "Support levels near EMA9"
+          ],
+          "risk_flags": [
+            "Low liquidity typical of year-end"
+          ],
+          "confidence": 0.5,
+          "evidence_ids": []
+        }
+      },
+      "overall_assessment": {
+        "summary": "ANT is currently in an overextended state both technically (RSI 73) and fundamentally (61x Sales). While it remains an 'investor darling', the combination of competitive threats from Grok and the looming January lockup creates a high-probability environment for a short-term correction. The forecast anticipates a bearish trend over the next three days as the price reverts toward its moving averages.",
+        "risk_profile": "High risk due to extreme valuation multiples and competitive AI landscape."
+      },
+      "evidence": [
+        "c76068db8b84c2377bb7180789e671f18cd05c977b72eea67f9e818711342278",
+        "61333d483aedc6c551a57f3252e3e35f867bd552dcd939bf7980f5361427356a",
+        "ae09c6bbaba2a01076e14f6b0d5ee3a80b2bbd99fb5c5e101dfe2acc5fa33210",
+        "cab21cedee46b1e5aaf675cc3bc5e0a3853a93c1b11bce63f624c7a7e63c07cb",
+        "98b39d0761a865937ded1a1c6fb4368477caf9786dbfae4f433831b621bbdcfc"
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 154.275,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 5,
+    "forecast_generated_at": "2026-12-28T18:03:54.966Z",
+    "llm_model": "google/gemma-4-31b-it:free",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 18
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 26
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 298
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 141050,
+        "inputTokens": 3160,
+        "outputTokens": 1760,
+        "finishReason": "stop",
+        "model": "google/gemma-4-31b-it:free"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:03:54.966Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 154.275,
+        "actual": 154.275
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T18:03:57.752Z",
+        "actual": "2026-12-28T15:44:36.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 9 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "neutral"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "neutral"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 15.8736",
+        "actual": [
+          10,
+          11,
+          12
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:03:54.966Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:03:57.752Z",
+    "newestArticleAt": "2026-12-28T15:44:36.000Z",
+    "articleCount": 298,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo"
+      ],
+      "completeness": 0.779
+    }
+  }
+}

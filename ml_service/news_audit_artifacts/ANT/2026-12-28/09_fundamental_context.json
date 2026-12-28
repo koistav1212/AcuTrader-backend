@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 157.67,
+    "high": 157.68,
+    "low": 152.43,
+    "previousClose": 157.050003,
+    "change": -2.775,
+    "changePercent": -1.76696,
+    "volume": 1347827,
+    "averageVolume": 183245053,
+    "marketCap": 2059000000000.0002,
+    "priceToSales": 59.4986,
+    "priceToBook": 274.8764,
+    "revenue": 35280000000,
+    "netIncome": -120900000000,
+    "operatingMargin": -11.61,
+    "totalCash": 131840000000,
+    "debtToEquity": 17.3073,
+    "sector": "Technology",
+    "industry": "Technology"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "forwardPE",
+    "trailingPE",
+    "pegRatio",
+    "evToEBITDA",
+    "profitMargin",
+    "returnOnEquity",
+    "totalDebt"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

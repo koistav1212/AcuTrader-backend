@@ -2,12 +2,10 @@ import YahooProvider from './providers/YahooProvider.js';
 import AlphaVantageProvider from './providers/AlphaVantageProvider.js';
 import FinnhubProvider from './providers/FinnhubProvider.js';
 import TwelveDataProvider from './providers/TwelveDataProvider.js';
-import PythonMarketProvider from './providers/PythonMarketProvider.js';
 
 class ProviderRouter {
   constructor() {
     this.providers = {
-      python_yfinance: new PythonMarketProvider(),
       yahoo: new YahooProvider(),
       alphavantage: new AlphaVantageProvider(),
       finnhub: new FinnhubProvider(),
@@ -17,7 +15,7 @@ class ProviderRouter {
     // Primary -> Secondary logic
     this.routingConfig = {
       quote: ['twelvedata', 'alphavantage', 'finnhub', 'yahoo'],
-      history: ['python_yfinance', 'twelvedata', 'alphavantage', 'yahoo'],
+      history: ['twelvedata', 'alphavantage', 'yahoo'],
       search: ['twelvedata', 'yahoo'], // twelve data search is complex, usually just return symbol directly but let's mock search or fallback
       movers: ['alphavantage', 'twelvedata', 'yahoo'],
       fundamentals: ['alphavantage', 'finnhub', 'yahoo']

@@ -1,0 +1,37 @@
+{
+  "testMetadata": {
+    "symbol": "SPCX",
+    "executedAt": "2026-12-28T18:15:41.117Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 22
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 138
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 246
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 21842,
+        "inputTokens": 3089,
+        "outputTokens": 1547,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "AVAILABLE": {
+    "open": 2.71,
+    "high": 2.72,
+    "low": 2.67,
+    "previousClose": 2.75,
+    "change": -0.055,
+    "changePercent": -2.0000000000000058,
+    "volume": 2506830,
+    "averageVolume": 54817793,
+    "marketCap": 10899000000,
+    "trailingPE": 27,
+    "priceToSales": 2.7964,
+    "priceToBook": 1.8845,
+    "revenue": 3970000000,
+    "netIncome": 587000000,
+    "profitMargin": 14.79,
+    "operatingMargin": 4.76,
+    "returnOnEquity": 7.64,
+    "totalCash": 5900000000,
+    "debtToEquity": 0.3066,
+    "industry": "Road & Rail"
+  },
+  "MISSING": [
+    "currentPrice",
+    "pe",
+    "forwardPE",
+    "pegRatio",
+    "evToEBITDA",
+    "totalDebt",
+    "sector"
+  ],
+  "DERIVED": {},
+  "NOT_APPLICABLE": [],
+  "STALE": []
+}

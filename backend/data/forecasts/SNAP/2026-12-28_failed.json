@@ -1,0 +1,218 @@
+{
+  "success": false,
+  "symbol": "SNAP",
+  "raw_article_count": 64,
+  "valid_article_count": 64,
+  "deduplicated_count": 0,
+  "relevant_count": 34,
+  "final_article_count": 34,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 5.73,
+      "high": 5.75,
+      "low": 5.48,
+      "previousClose": 5.85,
+      "change": -0.3649999,
+      "changePercent": -6.23931,
+      "volume": 1106026,
+      "averageVolume": 22594493,
+      "marketCap": 9470000000,
+      "priceToSales": 1.5381,
+      "priceToBook": 4.0948,
+      "revenue": 230666000,
+      "netIncome": -196413000,
+      "profitMargin": -2.3,
+      "operatingMargin": -1.81,
+      "returnOnEquity": -6.78,
+      "totalCash": 1019215000,
+      "totalDebt": 3486418000,
+      "debtToEquity": 1.5632,
+      "sector": "Communication Services",
+      "industry": "Media"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 5.485,
+    "sma20": 5.530749999999999,
+    "sma50": 5.529100000000002,
+    "sma200": 5.349124999999999,
+    "ema9": 5.632192749768721,
+    "ema21": 5.529362901610602,
+    "rsi14": 55.37459283387622,
+    "macd": {
+      "macdLine": 0.0832204838781001,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 5.993527214218677,
+      "middle": 5.530749999999999,
+      "lower": 5.067972785781322
+    },
+    "atr14": 0.25499999999999995,
+    "volatility": 0.5835478777924736,
+    "momentum": 0.032956685499058516,
+    "volumeRatio": 0.03972350604366546
+  },
+  "numerical_evidence": {
+    "news_volume": 34,
+    "current_price": 5.485,
+    "current_volatility": 0.5835478777924736,
+    "trend_regime": "Bullish",
+    "volume_anomaly": 0.03972350604366546
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {}
+  },
+  "forecast_metadata": {
+    "reference_price": 5.485,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 0,
+    "forecast_generated_at": "2026-12-28T18:07:58.251Z",
+    "llm_model": "unknown",
+    "validation_status": "failed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 21
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 34
+    },
+    "forecast": {
+      "status": "failed"
+    },
+    "llm": {
+      "status": "failed",
+      "error": {
+        "code": "CONTEXT_TOO_LARGE",
+        "message": "Estimated input tokens (3204) exceeds LLM_MAX_INPUT_TOKENS (3200)",
+        "ticker": "SNAP",
+        "stage": "token_budget_guard"
+      },
+      "metadata": {}
+    }
+  },
+  "generatedAt": "2026-12-28T18:07:58.251Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 5.485,
+        "actual": 5.485
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": false,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-28T18:08:01.566Z",
+        "actual": "2026-12-25T05:58:39.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 0 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": false,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": false,
+        "expected": [
+          null,
+          null,
+          null
+        ],
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 0.3492",
+        "actual": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:07:58.251Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:08:01.566Z",
+    "newestArticleAt": "2026-12-25T05:58:39.000Z",
+    "articleCount": 34,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.831
+    }
+  }
+}

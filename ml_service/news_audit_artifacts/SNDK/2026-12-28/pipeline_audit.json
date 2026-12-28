@@ -1,0 +1,37 @@
+{
+  "testMetadata": {
+    "symbol": "SNDK",
+    "executedAt": "2026-12-28T18:14:03.754Z"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 20
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 469
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 248
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 3418,
+        "inputTokens": 3152,
+        "outputTokens": 1675,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  }
+}

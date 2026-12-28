@@ -1,0 +1,16 @@
+{
+  "analysisDate": "2026-12-28",
+  "tickerCount": 1,
+  "completed": 1,
+  "successful": 0,
+  "skippedFresh": 0,
+  "partial": 0,
+  "insufficientData": 0,
+  "failed": 1,
+  "tickers": {
+    "ANT": {
+      "status": "FAILED",
+      "durationMs": 90672
+    }
+  }
+}

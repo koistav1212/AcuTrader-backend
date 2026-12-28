@@ -1,5 +1,6 @@
-import dotenv from "dotenv";
-dotenv.config();
+// Must be the first import: ES modules run their imports before this file's own code, and the
+// providers read their API keys from the environment when they load.
+import "dotenv/config";
 
 import mongoose from "mongoose";
 import { runDailyResearchBatch } from "../src/jobs/dailyForecastJob.js";

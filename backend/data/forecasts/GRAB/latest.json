@@ -1,0 +1,491 @@
+{
+  "success": true,
+  "symbol": "GRAB",
+  "raw_article_count": 13,
+  "valid_article_count": 13,
+  "deduplicated_count": 0,
+  "relevant_count": 11,
+  "final_article_count": 11,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 2.71,
+      "high": 2.72,
+      "low": 2.67,
+      "previousClose": 2.75,
+      "change": -0.055,
+      "changePercent": -2.0000000000000058,
+      "volume": 2506830,
+      "averageVolume": 54817793,
+      "marketCap": 10899000000,
+      "trailingPE": 27,
+      "priceToSales": 2.7964,
+      "priceToBook": 1.8845,
+      "revenue": 3970000000,
+      "netIncome": 587000000,
+      "profitMargin": 14.79,
+      "operatingMargin": 4.76,
+      "returnOnEquity": 7.64,
+      "totalCash": 5900000000,
+      "debtToEquity": 0.3066,
+      "industry": "Road & Rail"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "pegRatio",
+      "evToEBITDA",
+      "totalDebt",
+      "sector"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 2.695,
+    "sma20": 2.75975,
+    "sma50": 2.9067000000000007,
+    "sma200": 3.3718250000000025,
+    "ema9": 2.7189645218581244,
+    "ema21": 2.7755479230461835,
+    "rsi14": 42.4778761061947,
+    "macd": {
+      "macdLine": -0.06853583736867952,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 2.881589033154404,
+      "middle": 2.75975,
+      "lower": 2.637910966845596
+    },
+    "atr14": 0.09257142857142843,
+    "volatility": 0.23995190419093657,
+    "momentum": -0.034050179211469606,
+    "volumeRatio": 0.0394202540108681
+  },
+  "numerical_evidence": {
+    "news_volume": 11,
+    "current_price": 2.695,
+    "current_volatility": 0.23995190419093657,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.0394202540108681
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "GRAB",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "neutral",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": []
+      },
+      "market_context": {
+        "daily_change": -0.055,
+        "daily_change_percent": -2,
+        "volume": 2506830,
+        "volume_vs_average": 0.04573022485600615
+      },
+      "technical_context": {
+        "currentPrice": 2.695,
+        "sma20": 2.75975,
+        "sma50": 2.9067,
+        "sma200": 3.371825,
+        "ema9": 2.7189645218581244,
+        "ema21": 2.7755479230461835,
+        "rsi14": 42.4778761061947,
+        "macd": {
+          "macdLine": -0.06853583736867952,
+          "signalLine": 0,
+          "histogram": 0
+        },
+        "bollingerBands": {
+          "upper": 2.881589033154404,
+          "middle": 2.75975,
+          "lower": 2.637910966845596
+        },
+        "atr14": 0.09257142857142843,
+        "volatility": 0.23995190419093657,
+        "momentum": -0.034050179211469606,
+        "volumeRatio": 0.0394202540108681
+      },
+      "fundamental_context": {
+        "open": 2.71,
+        "high": 2.72,
+        "low": 2.67,
+        "previousClose": 2.75,
+        "change": -0.055,
+        "changePercent": -2,
+        "volume": 2506830,
+        "averageVolume": 54817793,
+        "marketCap": 10899000000,
+        "trailingPE": 27,
+        "priceToSales": 2.7964,
+        "priceToBook": 1.8845,
+        "revenue": 3970000000,
+        "netIncome": 587000000,
+        "profitMargin": 14.79,
+        "operatingMargin": 4.76,
+        "returnOnEquity": 7.64,
+        "totalCash": 5900000000,
+        "debtToEquity": 0.3066,
+        "industry": "Road & Rail"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {},
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 2.65,
+          "expected_return_percent": -1.67,
+          "scenarios": {
+            "bull": {
+              "target": 2.78,
+              "drivers": [
+                "Price approaching lower Bollinger Band may attract short‑term buying",
+                "RSI still above oversold threshold"
+              ],
+              "evidence_ids": [
+                "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0",
+                "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277",
+                "00bf4722f89e74ef494db2e6e6726158fc1afd135541ce6d193682f70fc294cb",
+                "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed"
+              ]
+            },
+            "base": {
+              "target": 2.65,
+              "drivers": [
+                "Continued pressure below SMA20 and SMA50",
+                "Low volume suggests limited buying support"
+              ],
+              "evidence_ids": [
+                "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0"
+              ]
+            },
+            "bear": {
+              "target": 2.55,
+              "drivers": [
+                "Negative momentum and MACD below zero",
+                "Daily decline of 2% reinforces bearish bias"
+              ],
+              "evidence_ids": [
+                "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Price below all major moving averages",
+            "Negative daily change and weak volume",
+            "Neutral news sentiment with no material catalyst"
+          ],
+          "risk_flags": [
+            "Potential short‑term rebound if buyback execution accelerates",
+            "Macro volatility could reverse trend"
+          ],
+          "confidence": 0.55,
+          "evidence_ids": [
+            "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0",
+            "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277",
+            "00bf4722f89e74ef494db2e6e6726158fc1afd135541ce6d193682f70fc294cb",
+            "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.35,
+            "bear_case": 0.45
+          },
+          "expected_price": 2.62,
+          "expected_return_percent": -2.71,
+          "scenarios": {
+            "bull": {
+              "target": 2.75,
+              "drivers": [
+                "Potential support near lower Bollinger Band"
+              ],
+              "evidence_ids": [
+                "00bf4722f89e74ef494db2e6e6726158fc1afd135541ce6d193682f70fc294cb"
+              ]
+            },
+            "base": {
+              "target": 2.62,
+              "drivers": [
+                "Continuation of downtrend below SMA20"
+              ],
+              "evidence_ids": [
+                "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277"
+              ]
+            },
+            "bear": {
+              "target": 2.5,
+              "drivers": [
+                "Further erosion of momentum, MACD staying negative"
+              ],
+              "evidence_ids": [
+                "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Sustained price pressure under SMA20 and SMA50",
+            "Low trading volume relative to average",
+            "Absence of positive news catalysts"
+          ],
+          "risk_flags": [
+            "Unexpected positive earnings guidance could reverse bias"
+          ],
+          "confidence": 0.53,
+          "evidence_ids": [
+            "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277",
+            "00bf4722f89e74ef494db2e6e6726158fc1afd135541ce6d193682f70fc294cb",
+            "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed"
+          ]
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.18,
+            "neutral_case": 0.32,
+            "bear_case": 0.5
+          },
+          "expected_price": 2.58,
+          "expected_return_percent": -4.3,
+          "scenarios": {
+            "bull": {
+              "target": 2.73,
+              "drivers": [
+                "Potential floor at lower Bollinger Band"
+              ],
+              "evidence_ids": [
+                "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0"
+              ]
+            },
+            "base": {
+              "target": 2.58,
+              "drivers": [
+                "Continued weakness relative to all moving averages"
+              ],
+              "evidence_ids": [
+                "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277"
+              ]
+            },
+            "bear": {
+              "target": 2.45,
+              "drivers": [
+                "Further decline in momentum, ATR suggests possible move of ~0.1 per day"
+              ],
+              "evidence_ids": [
+                "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Price entrenched below SMA20/50/200",
+            "Negative daily change persists",
+            "No material news to offset bearish technical stance"
+          ],
+          "risk_flags": [
+            "End‑of‑year portfolio rebalancing could add volatility"
+          ],
+          "confidence": 0.51,
+          "evidence_ids": [
+            "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277",
+            "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed",
+            "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "Technical indicators and market data point to a short‑term bearish bias for Grab over the next three trading days. News sentiment is neutral with no material catalyst, reinforcing the modest confidence level.",
+        "confidence_overall": 0.53
+      },
+      "evidence": [
+        {
+          "evidence_id": "43d2f988272395351cb3aa174be041ad305a285fa2ae846c2201742c67277cf0",
+          "type": "news",
+          "summary": "Grab down 46% YTD, new 52‑week low, outlook raised."
+        },
+        {
+          "evidence_id": "a6f69d6a419f414b8a3b16602d54368a1e506fbb378facd84662292a19829277",
+          "type": "news",
+          "summary": "Rating downgrade, but ads lift margins."
+        },
+        {
+          "evidence_id": "00bf4722f89e74ef494db2e6e6726158fc1afd135541ce6d193682f70fc294cb",
+          "type": "news",
+          "summary": "13% drop in a month, outlook raised, $500M buyback remaining."
+        },
+        {
+          "evidence_id": "d2b0edd33b6ecd19f1b3fc8899b8653905ea73c824cdc3c50e3bda5039d0c9ed",
+          "type": "news",
+          "summary": "Bull case: mobility, delivery, ads, loan flywheel support FY2028 targets."
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 2.695,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-12-28T18:17:39.525Z",
+    "llm_model": "openai/gpt-oss-120b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 20
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1300
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 11
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 18226,
+        "inputTokens": 3095,
+        "outputTokens": 2131,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:17:39.525Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 2.695,
+        "actual": 2.695
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": false,
+        "expected": "<= 48h before 2026-12-28T18:17:42.823Z",
+        "actual": "2026-12-18T15:09:39.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 22 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": true,
+        "expected": ">= 0.0706",
+        "actual": [
+          0.23,
+          0.25,
+          0.28
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:17:39.525Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:17:42.823Z",
+    "newestArticleAt": "2026-12-18T15:09:39.000Z",
+    "articleCount": 11,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo"
+      ],
+      "completeness": 0.783
+    }
+  }
+}

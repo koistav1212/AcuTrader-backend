@@ -32,6 +32,8 @@ jobs:
           MONGODB_URI:        ${{ secrets.MONGODB_URI }}
           GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Last LLM fallback after Groq and OpenRouter (gemini-3.5-flash by default).
+          GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
           # Market-data providers. Yahoo rate-limits GitHub runner IPs (429), so quotes,
           # news and fundamentals in CI must come from these.
           FINNHUB_API_KEY:    ${{ secrets.FINNHUB_API_KEY }}

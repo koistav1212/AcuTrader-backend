@@ -57,11 +57,51 @@ class LLMProvider {
       },
     });
     
-    const rawPrimaryModels = process.env.LLM_PRIMARY_MODEL || process.env.OPENROUTER_MODEL || "";
+    // Gemini through its OpenAI-compatible endpoint, as the last fallback. Gemini 3.x models also
+    // think before answering, so the same low reasoning effort keeps them fast and in budget.
+    this.gemini = createOpenAI({
+      baseURL: "https://generativelanguage.googleapis.com/v1beta/openai",
+      apiKey: process.env.GEMINI_API_KEY || "",
+      fetch: async (url, init) => {
+        if (groqReasoningEffort !== "default" && typeof init?.body === "string") {
+          try {
+            const body = JSON.parse(init.body);
+            if (!body.reasoning_effort) {
+              body.reasoning_effort = groqReasoningEffort;
+              init = { ...init, body: JSON.stringify(body) };
+            }
+          } catch {
+            // Not JSON: send unchanged.
+          }
+        }
+        return fetch(url, init);
+      },
+    });
+
+    // The backend's LLM serves only the forecast pipeline. FORECAST_LLM_* lets it use a different
+    // model from the agent, which reads LLM_PRIMARY_MODEL from the same .env: Groq's free tier
+    // allows 100 requests a day per model, and research-desk questions use them up quickly.
+    const rawPrimaryModels = process.env.FORECAST_LLM_PRIMARY_MODEL || process.env.LLM_PRIMARY_MODEL || process.env.OPENROUTER_MODEL || "";
     this.primaryModels = rawPrimaryModels.split(",").map(s => s.trim()).filter(Boolean);
     this.primaryModelName = this.primaryModels[0] || "";
     this.primaryModelIndex = 0;
-    this.fallbackModelName = process.env.LLM_FALLBACK_MODEL || process.env.GROQ_MODEL || "";
+    this.fallbackModelName = process.env.FORECAST_LLM_FALLBACK_MODEL || process.env.LLM_FALLBACK_MODEL || process.env.GROQ_MODEL || "";
+
+    // Optional last resort. Defaults to Gemini when a GEMINI_API_KEY is present.
+    this.secondFallbackProvider = (process.env.LLM_SECOND_FALLBACK_PROVIDER || (process.env.GEMINI_API_KEY ? "GEMINI" : "")).toUpperCase();
+    this.secondFallbackModelName = process.env.LLM_SECOND_FALLBACK_MODEL || (this.secondFallbackProvider === "GEMINI" ? "gemini-3.5-flash" : "");
+
+    // Providers tried in order for every request.
+    this.chain = [
+      { provider: this.fallbackProvider, model: this.fallbackModelName },
+      ...(this.secondFallbackProvider && this.secondFallbackModelName
+        ? [{ provider: this.secondFallbackProvider, model: this.secondFallbackModelName }]
+        : []),
+    ].filter((c) => c.model);
+
+    // provider -> epoch ms until which it is out of quota and skipped without a request.
+    this.exhaustedUntil = {};
+    this.QUOTA_COOLDOWN_MS = parseInt(process.env.LLM_QUOTA_COOLDOWN_MS ?? String(30 * 60 * 1000), 10);
 
     // Per-model trailing 60s token usage: modelName -> Array<{ ts: number, tokens: number }>
     this.tokenBuckets = new Map();
@@ -79,7 +119,15 @@ class LLMProvider {
         resolvedAtPreflight: false,
         lastSuccessAt: null,
         lastFailureCode: null
-      }
+      },
+      ...(this.secondFallbackProvider ? {
+        [this.secondFallbackProvider]: {
+          configuredModel: this.secondFallbackModelName || null,
+          resolvedAtPreflight: false,
+          lastSuccessAt: null,
+          lastFailureCode: null
+        }
+      } : {})
     };
     
     // Queue state
@@ -90,6 +138,8 @@ class LLMProvider {
     this.DELAY_MS = 60000;
     this.MAX_RETRIES = 3;
     this.REQUEST_TIMEOUT_MS = 90000; // 90 seconds
+    // Gemini's free tier is often slow under load (a trivial request took 113s on 2026-12-28).
+    this.PROVIDER_TIMEOUT_MS = { GEMINI: parseInt(process.env.GEMINI_TIMEOUT_MS ?? "240000", 10) };
 
     this.preflightPromise = this.runPreflight().catch(err => {
       console.error(`[LLMProvider][Preflight] Fatal preflight error: ${err.message}`);
@@ -98,6 +148,7 @@ class LLMProvider {
 
   _getProviderClient(providerName, modelName) {
     if (providerName === "GROQ") return this.groq(modelName);
+    if (providerName === "GEMINI") return this.gemini(modelName);
     return this.openrouter(modelName);
   }
 
@@ -169,6 +220,28 @@ class LLMProvider {
     return this.providerHealth;
   }
 
+  _isExhausted(provider) {
+    return (this.exhaustedUntil[provider] || 0) > Date.now();
+  }
+
+  _markFailure(provider, err) {
+    if (this.providerHealth[provider]) this.providerHealth[provider].lastFailureCode = err.type || "UNKNOWN_LLM_ERROR";
+    if (err.type === LLM_ERRORS.PROVIDER_QUOTA_EXHAUSTED) {
+      const retryMs = this._parseRetryAfterMs(err.message);
+      const until = Date.now() + Math.max(retryMs ?? 0, this.QUOTA_COOLDOWN_MS);
+      this.exhaustedUntil[provider] = until;
+      console.warn(`[LLMProvider][${provider}] Out of quota. Skipping it until ${new Date(until).toISOString()}.`);
+    }
+  }
+
+  /**
+   * True when every provider in the chain is currently out of quota, so further forecast requests
+   * would only fail. The batch job checks this to stop early instead of failing ticker after ticker.
+   */
+  allProvidersExhausted() {
+    return [this.primaryProvider, ...this.chain.map((c) => c.provider)].every((p) => this._isExhausted(p));
+  }
+
   _sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
@@ -177,7 +250,10 @@ class LLMProvider {
     const errString = (error.message || "").toLowerCase();
     const status = error.statusCode || error.status;
     
-    if (status === 402 || errString.includes("payment required") || errString.includes("insufficient credits")) {
+    // A daily cap (Groq "requests per day (RPD)", Gemini "...PerDay" quota) won't clear by retrying
+    // in a few seconds, so it counts as exhausted rather than a rate limit.
+    const dailyCap = /requests per day|\(rpd\)|per ?day|daily (limit|quota)|free-models-per-day/.test(errString);
+    if (status === 402 || dailyCap || errString.includes("payment required") || errString.includes("insufficient credits")) {
       return new LLMError(LLM_ERRORS.PROVIDER_QUOTA_EXHAUSTED, error.message, provider);
     }
     if (status === 429 || errString.includes("rate limit") || errString.includes("too many requests")) {
@@ -239,6 +315,8 @@ class LLMProvider {
     if (!errorMessage) return null;
     const msMatch = errorMessage.match(/try again in\s+([\d.]+)\s*ms/i);
     if (msMatch) return Math.ceil(parseFloat(msMatch[1])) + 200;
+    const mMatch = errorMessage.match(/try again in\s+(\d+)m([\d.]+)s/i);
+    if (mMatch) return (parseInt(mMatch[1], 10) * 60 + parseFloat(mMatch[2])) * 1000 + 250;
     const sMatch = errorMessage.match(/try again in\s+([\d.]+)\s*s/i);
     if (sMatch) return Math.ceil(parseFloat(sMatch[1]) * 1000) + 250;
     return null;
@@ -250,7 +328,7 @@ class LLMProvider {
     while (attempt <= maxRetries) {
       attempt++;
       const abortController = new AbortController();
-      const timeout = setTimeout(() => abortController.abort(), this.REQUEST_TIMEOUT_MS);
+      const timeout = setTimeout(() => abortController.abort(), this.PROVIDER_TIMEOUT_MS[providerName] || this.REQUEST_TIMEOUT_MS);
       
       try {
         const { text, finishReason, usage } = await generateText({
@@ -315,43 +393,37 @@ class LLMProvider {
       let fallbackUsed = false;
       let finalError = null;
 
-      try {
-        await this._waitForTokenBucket(activePrimaryModel, inputTokens + maxTokens);
-        resultObj = await this._executeWithTimeoutAndRetry(
-          this._getProviderClient(this.primaryProvider, activePrimaryModel), 
-          task.systemPrompt, 
-          task.userPrompt, 
-          this.primaryProvider, 
-          this.MAX_RETRIES,
-          maxTokens
-        );
-        const actualOut = Math.ceil(resultObj.text.length / 4);
-        this._recordTokens(activePrimaryModel, inputTokens + actualOut);
-        this.providerHealth[this.primaryProvider].lastSuccessAt = new Date().toISOString();
-      } catch (err) {
-        this.providerHealth[this.primaryProvider].lastFailureCode = err.type || "UNKNOWN_LLM_ERROR";
-        if (err.type === LLM_ERRORS.CONTEXT_TOO_LARGE) {
+      const attempts = [{ provider: this.primaryProvider, model: activePrimaryModel }, ...this.chain];
+      for (let i = 0; i < attempts.length; i++) {
+        const { provider, model } = attempts[i];
+        if (this._isExhausted(provider)) {
+          console.warn(`[LLM][${task.ticker}] ${provider} is out of quota until ${new Date(this.exhaustedUntil[provider]).toISOString()}. Skipping.`);
+          finalError = finalError || new LLMError(LLM_ERRORS.PROVIDER_QUOTA_EXHAUSTED, `${provider} out of quota`, provider);
+          continue;
+        }
+        providerUsed = provider;
+        modelUsed = model;
+        fallbackUsed = i > 0;
+        try {
+          if (i === 0) await this._waitForTokenBucket(model, inputTokens + maxTokens);
+          resultObj = await this._executeWithTimeoutAndRetry(
+            this._getProviderClient(provider, model),
+            task.systemPrompt,
+            task.userPrompt,
+            provider,
+            this.MAX_RETRIES,
+            maxTokens
+          );
+          if (i === 0) this._recordTokens(model, inputTokens + Math.ceil(resultObj.text.length / 4));
+          if (this.providerHealth[provider]) this.providerHealth[provider].lastSuccessAt = new Date().toISOString();
+          finalError = null;
+          break;
+        } catch (err) {
+          this._markFailure(provider, err);
           finalError = err;
-        } else {
-          console.warn(`[LLM][${task.ticker}] ${this.primaryProvider} failed (${err.type || err.message}). Falling back to ${this.fallbackProvider}.`);
-          
-          try {
-            providerUsed = this.fallbackProvider;
-            modelUsed = this.fallbackModelName;
-            fallbackUsed = true;
-            resultObj = await this._executeWithTimeoutAndRetry(
-              this._getProviderClient(this.fallbackProvider, this.fallbackModelName),
-              task.systemPrompt,
-              task.userPrompt,
-              this.fallbackProvider,
-              this.MAX_RETRIES,
-              maxTokens
-            );
-            this.providerHealth[this.fallbackProvider].lastSuccessAt = new Date().toISOString();
-          } catch (fallbackErr) {
-            this.providerHealth[this.fallbackProvider].lastFailureCode = fallbackErr.type || "UNKNOWN_LLM_ERROR";
-            finalError = fallbackErr;
-          }
+          if (err.type === LLM_ERRORS.CONTEXT_TOO_LARGE) break;
+          const next = attempts.slice(i + 1).find((a) => !this._isExhausted(a.provider));
+          if (next) console.warn(`[LLM][${task.ticker}] ${provider} failed (${err.type || err.message}). Falling back to ${next.provider}.`);
         }
       }
 

@@ -1,0 +1,495 @@
+{
+  "success": true,
+  "symbol": "IREN",
+  "raw_article_count": 314,
+  "valid_article_count": 314,
+  "deduplicated_count": 0,
+  "relevant_count": 157,
+  "final_article_count": 157,
+  "market_context": {
+    "AVAILABLE": {
+      "open": 13.04,
+      "high": 14.07,
+      "low": 13.025,
+      "previousClose": 13.74,
+      "change": -0.21999977,
+      "changePercent": -1.60116,
+      "volume": 1575197,
+      "averageVolume": 68625000,
+      "marketCap": 5733000000,
+      "priceToSales": 8.3929,
+      "priceToBook": 3.2331,
+      "revenue": 228000000,
+      "netIncome": -263000000,
+      "profitMargin": -1.9433,
+      "operatingMargin": -182.54,
+      "returnOnEquity": -33.8,
+      "totalCash": 3522000000,
+      "totalDebt": 9897000000,
+      "debtToEquity": 1.9345,
+      "sector": "Technology",
+      "industry": "Technology"
+    },
+    "MISSING": [
+      "currentPrice",
+      "pe",
+      "forwardPE",
+      "trailingPE",
+      "pegRatio",
+      "evToEBITDA"
+    ],
+    "DERIVED": {},
+    "NOT_APPLICABLE": [],
+    "STALE": []
+  },
+  "technical_context": {
+    "currentPrice": 13.52,
+    "sma20": 13.660499999999999,
+    "sma50": 17.99840002,
+    "sma200": 38.3621000355,
+    "ema9": 13.224982693213889,
+    "ema21": 14.075008544059399,
+    "rsi14": 51.26646403242149,
+    "macd": {
+      "macdLine": -1.4573183112545323,
+      "signalLine": 0,
+      "histogram": 0
+    },
+    "bollingerBands": {
+      "upper": 16.36641555670165,
+      "middle": 13.660499999999999,
+      "lower": 10.954584443298348
+    },
+    "atr14": 1.2759999999999998,
+    "volatility": 1.047743341062443,
+    "momentum": 0.01273408239700374,
+    "volumeRatio": 0.021828400938743036
+  },
+  "numerical_evidence": {
+    "news_volume": 157,
+    "current_price": 13.52,
+    "current_volatility": 1.047743341062443,
+    "trend_regime": "Bearish",
+    "volume_anomaly": 0.021828400938743036
+  },
+  "models": {
+    "xgboost": null,
+    "newsLstm": null,
+    "llmSynthesis": {
+      "symbol": "IREN",
+      "asOf": "2026-12-28",
+      "status": "ready",
+      "data_validation": {
+        "issues": []
+      },
+      "news_regime": "mixed",
+      "news_summary": {
+        "weighted_sentiment": null,
+        "material_events": [
+          "IREN: A Top AI Turnaround Bet For 2027",
+          "Why Is IREN Stock Falling on Monday?",
+          "Top 3 Tech Stocks Which Could Blast Off This month",
+          "“At Least Four Neocloud Acquisitions” Are Coming in 2027, per SemiAnalysis. So Where Does That Leave Nebius and IREN?"
+        ]
+      },
+      "market_context": {
+        "daily_change": -0.21999977,
+        "daily_change_percent": -1.60116,
+        "volume": 1575197,
+        "volume_vs_average": 0.02295369034608379
+      },
+      "technical_context": {
+        "currentPrice": 13.52,
+        "sma20": 13.6605,
+        "sma50": 17.9984,
+        "sma200": 38.3621,
+        "ema9": 13.224982693213889,
+        "ema21": 14.075008544059399,
+        "rsi14": 51.27,
+        "macd": {
+          "macdLine": -1.4573183112545323,
+          "signalLine": 0,
+          "histogram": 0
+        },
+        "bollingerBands": {
+          "upper": 16.36641555670165,
+          "middle": 13.6605,
+          "lower": 10.954584443298348
+        },
+        "atr14": 1.276,
+        "volatility": 1.047743341062443,
+        "momentum": 0.01273408239700374,
+        "volumeRatio": 0.021828400938743036
+      },
+      "fundamental_context": {
+        "open": 13.04,
+        "high": 14.07,
+        "low": 13.025,
+        "previousClose": 13.74,
+        "priceToSales": 8.3929,
+        "priceToBook": 3.2331,
+        "revenue": 228000000,
+        "netIncome": -263000000,
+        "profitMargin": -1.9433,
+        "operatingMargin": -182.54,
+        "returnOnEquity": -33.8,
+        "totalCash": 3522000000,
+        "totalDebt": 9897000000,
+        "debtToEquity": 1.9345,
+        "sector": "Technology",
+        "industry": "Technology"
+      },
+      "model_context": {
+        "xgboost": {
+          "available": false,
+          "output": null
+        },
+        "downstream_model": {
+          "available": false,
+          "output": null
+        },
+        "model_agreement": "unavailable",
+        "model_disagreements": []
+      },
+      "news_market_interaction": {
+        "summary": "News is mixed: bullish AI‑cloud contract narrative contrasts with profit‑taking pressure and broader crypto‑related risk. Market sentiment is weak, reflected in low volume and a modest price decline."
+      },
+      "forecast": {
+        "day_1": {
+          "date": "2026-12-29",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.25,
+            "neutral_case": 0.35,
+            "bear_case": 0.4
+          },
+          "expected_price": 13.3,
+          "expected_return_percent": -1.63,
+          "scenarios": {
+            "bull": {
+              "target": 14,
+              "drivers": [
+                "Potential AI‑cloud contract acceleration (SeekingAlpha)",
+                "Oversold technical condition (RSI near 50, EMA9 below price)"
+              ],
+              "evidence_ids": [
+                "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10"
+              ]
+            },
+            "base": {
+              "target": 13.3,
+              "drivers": [
+                "Current price near EMA9, modest downside momentum",
+                "Low volume relative to average"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            },
+            "bear": {
+              "target": 12.5,
+              "drivers": [
+                "Weak fundamentals (negative earnings, high debt)",
+                "Profit‑taking pressure and broader crypto sell‑off"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Negative earnings and high debt load",
+            "Low trading volume",
+            "Mixed news sentiment"
+          ],
+          "risk_flags": [
+            "Execution risk on AI‑cloud buildout",
+            "Potential macro‑crypto volatility"
+          ],
+          "confidence": 0.45,
+          "evidence_ids": [
+            "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10",
+            "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+          ]
+        },
+        "day_2": {
+          "date": "2026-12-30",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.2,
+            "neutral_case": 0.3,
+            "bear_case": 0.5
+          },
+          "expected_price": 13.15,
+          "expected_return_percent": -2.73,
+          "scenarios": {
+            "bull": {
+              "target": 13.8,
+              "drivers": [
+                "Continued AI‑cloud optimism",
+                "Potential short‑term bounce from oversold condition"
+              ],
+              "evidence_ids": [
+                "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10"
+              ]
+            },
+            "base": {
+              "target": 13.15,
+              "drivers": [
+                "Persisting low volume",
+                "SMA20 still above price"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            },
+            "bear": {
+              "target": 12.3,
+              "drivers": [
+                "Deteriorating sentiment from crypto pull‑back",
+                "High debt burden limiting upside"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Continued earnings weakness",
+            "Low relative volume",
+            "Negative macro backdrop"
+          ],
+          "risk_flags": [
+            "Liquidity pressure",
+            "Potential further AI‑buildout cost overruns"
+          ],
+          "confidence": 0.42,
+          "evidence_ids": [
+            "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10",
+            "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+          ]
+        },
+        "day_3": {
+          "date": "2026-12-31",
+          "direction": "bearish",
+          "probabilities": {
+            "bull_case": 0.15,
+            "neutral_case": 0.3,
+            "bear_case": 0.55
+          },
+          "expected_price": 13,
+          "expected_return_percent": -3.96,
+          "scenarios": {
+            "bull": {
+              "target": 13.7,
+              "drivers": [
+                "Potential end‑of‑year buying on AI narrative"
+              ],
+              "evidence_ids": [
+                "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10"
+              ]
+            },
+            "base": {
+              "target": 13,
+              "drivers": [
+                "Continued pressure from fundamentals",
+                "ATR‑based downside range"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            },
+            "bear": {
+              "target": 12.1,
+              "drivers": [
+                "Escalating debt concerns",
+                "Broader market risk from crypto sell‑off"
+              ],
+              "evidence_ids": [
+                "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+              ]
+            }
+          },
+          "key_drivers": [
+            "Negative earnings trend",
+            "High debt‑to‑equity ratio",
+            "Mixed news with no decisive catalyst"
+          ],
+          "risk_flags": [
+            "Execution risk on $6B AI buildout",
+            "Potential further volume compression"
+          ],
+          "confidence": 0.4,
+          "evidence_ids": [
+            "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10",
+            "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0"
+          ]
+        }
+      },
+      "overall_assessment": {
+        "summary": "IREN faces a bearish short‑term outlook driven by weak fundamentals, low trading volume, and mixed news. Technicals show price below key moving averages and modest downside momentum. While AI‑cloud contract potential offers a modest upside, the high debt load and recent profit‑taking pressure dominate the near‑term risk profile.",
+        "confidence_overall": 0.43
+      },
+      "evidence": [
+        {
+          "evidence_id": "e9b99f483b6099af3bf81b0a7f68a9786bf3ffccc4edf41acb6fe0ca99ae4b10",
+          "type": "news",
+          "summary": "Bullish AI‑cloud contract narrative for 2027."
+        },
+        {
+          "evidence_id": "6e2ea0dcffba1decab238fd4847523d0341b5513b9757818a3e65eb443c7a5e0",
+          "type": "news",
+          "summary": "Profit‑taking pressure linked to Bitcoin slide."
+        },
+        {
+          "evidence_id": "53d38ee44e1fb183fd2b2c948b74d80434a355a9b3a11cddbcfd94bed00ef353",
+          "type": "news",
+          "summary": "Oversold technical view (RSI below 30 claim, though actual RSI ~51)."
+        },
+        {
+          "evidence_id": "d094f340cbf09452e45a5b7c997453b57d8bb519322326739deadc5c27760b76",
+          "type": "news",
+          "summary": "Industry outlook of multiple neocloud acquisitions in 2027."
+        }
+      ]
+    }
+  },
+  "forecast_metadata": {
+    "reference_price": 13.52,
+    "reference_date": "2026-12-28",
+    "forecast_horizon": "3_trading_days",
+    "news_evidence_count": 4,
+    "forecast_generated_at": "2026-12-28T18:14:30.529Z",
+    "llm_model": "openai/gpt-oss-120b",
+    "validation_status": "passed"
+  },
+  "pipelineStatus": {
+    "market": {
+      "status": "ready",
+      "featureCount": 21
+    },
+    "ohlcv": {
+      "status": "ready",
+      "recordCount": 1282
+    },
+    "technicals": {
+      "status": "ready",
+      "featureCount": 13
+    },
+    "news": {
+      "status": "ready",
+      "recordCount": 157
+    },
+    "forecast": {
+      "status": "ready"
+    },
+    "llm": {
+      "status": "ready",
+      "metadata": {
+        "durationMs": 4365,
+        "inputTokens": 3098,
+        "outputTokens": 2144,
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b"
+      }
+    }
+  },
+  "generatedAt": "2026-12-28T18:14:30.529Z",
+  "verification": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "reference_date_is_last_trading_day",
+        "passed": false,
+        "expected": "2026-12-24",
+        "actual": "2026-12-28"
+      },
+      {
+        "name": "current_price_matches_ohlcv_close",
+        "passed": true,
+        "expected": 13.52,
+        "actual": 13.52
+      },
+      {
+        "name": "forecast_dates_match_next_3_trading_days",
+        "passed": true,
+        "expected": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ],
+        "actual": [
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31"
+        ]
+      },
+      {
+        "name": "newest_article_within_48h",
+        "passed": true,
+        "expected": "<= 48h before 2026-12-28T18:14:33.656Z",
+        "actual": "2026-12-28T10:41:22.000Z"
+      },
+      {
+        "name": "no_future_article_leakage",
+        "passed": true,
+        "expected": "0 articles > analysis_cutoff",
+        "actual": "0 leaked"
+      },
+      {
+        "name": "evidence_ids_resolve",
+        "passed": true,
+        "expected": "0 unresolved evidence_ids",
+        "actual": "all 15 resolved"
+      },
+      {
+        "name": "probabilities_sum_to_one",
+        "passed": true,
+        "expected": "1.0 +/- 0.01 for all 3 days",
+        "actual": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "direction_matches_probabilities",
+        "passed": true,
+        "expected": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ],
+        "actual": [
+          "bearish",
+          "bearish",
+          "bearish"
+        ]
+      },
+      {
+        "name": "target_spread_at_least_1_sigma",
+        "passed": false,
+        "expected": ">= 1.5456",
+        "actual": [
+          1.5,
+          1.5,
+          1.6
+        ]
+      }
+    ],
+    "generatedAt": "2026-12-28T18:14:30.529Z",
+    "referenceDate": "2026-12-28",
+    "newsCutoff": "2026-12-28T18:14:33.656Z",
+    "newestArticleAt": "2026-12-28T10:41:22.000Z",
+    "articleCount": 157,
+    "providers": {
+      "responded": [
+        "twelvedata",
+        "finnhub",
+        "yahoo",
+        "sec"
+      ],
+      "completeness": 0.831
+    }
+  }
+}
