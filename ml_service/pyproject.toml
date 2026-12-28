@@ -10,6 +10,13 @@ requires-python = ">=3.10"
 dependencies = [
     "pandas>=2",
     "numpy>=1.26",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# Run FinBERT and the embedding model locally with PyTorch (about 1.5-2 GB of RAM).
+# Without this extra the scorers call Hugging Face's Inference API instead (needs HF_TOKEN).
+local = [
     "torch>=2",
     "transformers>=4.40",
     "sentence-transformers>=2.7",

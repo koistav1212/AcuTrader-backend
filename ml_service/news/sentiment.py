@@ -1,12 +1,19 @@
 import os
-import torch
-from transformers import pipeline
+
+from ml_service.news.hf_api import HostedFinBERT, model_mode
 
 _finbert_pipeline = None
 
 def get_finbert():
     global _finbert_pipeline
+    if _finbert_pipeline is None and model_mode() == "hf_api":
+        # No local PyTorch (e.g. Render's 512 MB free tier): score through the hosted API.
+        _finbert_pipeline = HostedFinBERT()
     if _finbert_pipeline is None:
+        # Imported here so the hosted mode never needs PyTorch installed.
+        import torch
+        from transformers import pipeline
+
         device = 0 if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else -1)
         if str(device) == "mps": device = "mps" 
         elif device == 0: device = 0

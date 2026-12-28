@@ -9,24 +9,43 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # Public URL of the agent web service below (https://<name>.onrender.com).
       - key: AGENT_SERVICE_URL
-        fromService:
-          type: pserv
-          name: acutrader-agent
-          property: hostport
+        sync: false
 
-  # The Python Private Service (LangGraph "why did X move" agent)
-  - type: pserv
+  # The LangGraph agent. A free web service: Render's private services are paid. The slim install
+  # (agent/requirements.txt) has no PyTorch and scores news through Hugging Face's Inference API,
+  # which fits the free tier's 512 MB.
+  - type: web
     name: acutrader-agent
+    plan: free
     env: python
     rootDir: agent
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn acutrader_agent.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: acutrader-backend
-          property: hostport
+        value: https://acutrader-backend.onrender.com
+      - key: HF_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_PRIMARY_PROVIDER
+        value: groq
+      - key: LLM_PRIMARY_MODEL
+        value: openai/gpt-oss-20b
+      - key: LLM_FALLBACK_PROVIDER
+        value: openrouter
+      - key: LLM_FALLBACK_MODEL
+        value: google/gemma-4-31b-it:free
+      - key: ASK_DESK_LOCAL_FALLBACK_PROVIDER
+        value: GEMINI
+      - key: ASK_DESK_LOCAL_FALLBACK_MODEL
+        value: gemini-3.5-flash

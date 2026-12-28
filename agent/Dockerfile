@@ -7,7 +7,7 @@ WORKDIR /app
 COPY ml_service/ ./ml_service/
 COPY agent/ ./agent/
 
-RUN pip install --no-cache-dir -e ./ml_service && \
+RUN pip install --no-cache-dir -e "./ml_service[local]" && \
     pip install --no-cache-dir fastapi uvicorn pydantic httpx langgraph langchain-core && \
     pip install --no-cache-dir -e ./agent
 

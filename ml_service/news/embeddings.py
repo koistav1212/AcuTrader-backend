@@ -1,12 +1,19 @@
-import torch
 import numpy as np
-from sentence_transformers import SentenceTransformer
+
+from ml_service.news.hf_api import HostedEmbeddings, model_mode
 
 _embedding_model = None
 
 def get_embedding_model():
     global _embedding_model
+    if _embedding_model is None and model_mode() == "hf_api":
+        # No local PyTorch (e.g. Render's 512 MB free tier): embed through the hosted API.
+        _embedding_model = HostedEmbeddings()
     if _embedding_model is None:
+        # Imported here so the hosted mode never needs PyTorch installed.
+        import torch
+        from sentence_transformers import SentenceTransformer
+
         device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
         try:
             _embedding_model = SentenceTransformer('all-MiniLM-L6-v2', device=device)

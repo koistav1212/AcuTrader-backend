@@ -1,3 +1,5 @@
+# Slim install (used on Render): FinBERT and embeddings go through Hugging Face's Inference API
+# and need HF_TOKEN. For local models instead, run: pip install -e "../ml_service[local]"
 -e ../ml_service
 fastapi==0.137.2
 uvicorn==0.40.0
